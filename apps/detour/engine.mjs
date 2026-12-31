@@ -27,7 +27,16 @@ export function choose(lib,prefs,seen,current,step,rand=Math.random){
  if(!preferred)lane=pool
  const diversity=lane.filter(n=>n.id[0]!==current[0])
  if(!random&&diversity.length)lane=diversity
- const weighted=lane.map(n=>[n,random||!prefs.learn?1:Math.max(.25,1+(prefs.weights[n.id[0]]||0)/5)])
+ if(!random){
+ const fresh=lane.filter(n=>!n.group||!prefs.recent?.includes(n.group))
+ if(fresh.length)lane=fresh
+ const fields=[...new Set(lane.map(n=>n.id[0]))]
+ const odds=fields.map(k=>[k,prefs.learn?Math.max(.25,1+(prefs.weights[k]||0)/5):1])
+ let draw=rand()*odds.reduce((s,p)=>s+p[1],0)
+ const k=(odds.find(([,w])=>(draw-=w)<0)||odds.at(-1))[0]
+ lane=lane.filter(n=>n.id[0]===k)
+}
+const weighted=lane.map(n=>[n,random||!prefs.learn?1:Math.max(.25,1+(prefs.weights[n.id[0]]||0)/5)])
  let x=rand()*weighted.reduce((a,b)=>a+b[1],0)
  const id=(weighted.find(([n,w])=>(x-=w)<0)||weighted[weighted.length-1])[0].id
  let reason=random?'Random pick':!preferred?'Across the atlas':Number(target)===0?(prefs.fav.includes(id[0])?'Your interests':'From your saves'):Number(target)===1?'Related interest':'A wild card'
@@ -63,5 +72,5 @@ export function missing(goals,known){
   if(set.size===1)(matches[[...set][0]]??=[]).push(id)
   if(set.size) paths.push({goal:id,gaps:[...set].reverse()})
  }
- return {unlock:Object.entries(matches).sort((a,b)=>b[1].length-a[1].length),paths:paths.sort((a,b)=>a.gaps.length-b.gaps.length)}
+ return {unlock:Object.entries(matches).sort((a,b)=>b[1].length-a[1].length||goals.indexOf(a[1][0])-goals.indexOf(b[1][0])),paths:paths.sort((a,b)=>a.gaps.length-b.gaps.length)}
 }

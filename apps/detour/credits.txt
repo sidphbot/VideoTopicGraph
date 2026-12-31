@@ -1,0 +1,157 @@
+Detour knowledge atlas • 31 December 2026
+Each idea lists its source. Catalog comparisons and changes are by Detour.
+World Development Indicators via DataHub. World Bank. CC BY 4.0
+US American Community Survey 2010–2012 via FiveThirtyEight. CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/
+AVONET by Tobias et al. (2022). CC BY 4.0
+Grambank v1.0.3. See individual record attribution.
+World Factbook 2020 archive. Public domain
+Tate open collection metadata. CC0
+Smithsonian Global Volcanism Program. Volcanoes of the World, 2020 snapshot
+NASA Exoplanet Archive, Caltech / IPAC
+IMA mineral formulae via RRUFF and hurricane observations via NOAA
+Lichess chess-openings and OpenFootball are CC0. https://creativecommons.org/publicdomain/zero/1.0/
+Web reference cards incorporate contributions from MDN authors through Microsoft Web Custom Data, condensed and arranged for this edition. The adapted MDN cards are available under CC BY-SA 4.0. The URL on each record links to the corresponding reference.
+https://creativecommons.org/licenses/by-sa/2.5/ • https://creativecommons.org/licenses/by-sa/4.0/
+https://github.com/microsoft/vscode-custom-data/tree/main/web-data
+https://github.com/github-linguist/linguist
+    MIT License
+
+    Copyright (c) Microsoft Corporation.
+
+    Permission is hereby granted, free of charge, to any person obtaining a copy
+    of this software and associated documentation files (the "Software"), to deal
+    in the Software without restriction, including without limitation the rights
+    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the Software is
+    furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in all
+    copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+    SOFTWARE
+Copyright (c) 2017 GitHub, Inc.
+
+Permission is hereby granted, free of charge, to any person
+obtaining a copy of this software and associated documentation
+files (the "Software"), to deal in the Software without
+restriction, including without limitation the rights to use,
+copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
+OTHER DEALINGS IN THE SOFTWARE.
+## VS Code Web Custom Data
+
+This repository pulls data from multiple channels and massage them into the Custom Data Format. The data is then published to [@vscode/web-custom-data](https://www.npmjs.com/package/@vscode/web-custom-data) package and consumed in VS Code's [HTML](https://github.com/Microsoft/vscode-html-languageservice) and [CSS](https://github.com/Microsoft/vscode-css-languageservice) Language Services.
+
+Run `npm test` from this directory after updating CSS data to check that property values are unique in both the schema and the generated data.
+
+## License
+
+- `css/chromestatus/attributeRelevance.js` is built upon content from [Chrome Status](https://www.chromestatus.com/metrics/css/popularity) and distributed under CC Attribution 2.5.
+- `css/mdn/mdn-documentation.js` is built upon content from [Mozilla Developer Network](https://developer.mozilla.org/en-US/docs/Web)
+and distributed under CC BY-SA 2.5.Heritage site measurements and comparisons are an independently adapted collection based on UNESCO DataHub, World Heritage List. Licensed under CC BY-SA 4.0. https://creativecommons.org/licenses/by-sa/4.0/
+Deep sky records adapt OpenNGC. Licensed separately under CC BY-SA 4.0. https://github.com/mattiaverga/OpenNGC
+AVONET, Grambank, PanTHERIA and USDA table source locators appear with their respective records.
+# Detour science atlas
+
+These 3,077 draft learning cards draw on eight collections of historical observations, scientific measurements and reference facts. Each card identifies its record by name, number, or date. The cards use original questions and explanations and calculated comparisons. They include no catalogue images, user videos, raw catalogues or third-party narrative descriptions. Catalogue values can change. Direct links sometimes show revised measurements or classifications.
+
+## Earth and sky references
+
+- **552 volcanoes.** Smithsonian Institution, Global Volcanism Program, [Volcanoes of the World](https://volcano.si.edu/), via the [12 May 2020 TidyTuesday release](https://github.com/rfordatascience/tidytuesday/tree/main/data/2020/2020-05-12). The [GVP terms](https://volcano.si.edu/gvp_termsofuse.cfm) designate GVP material as [CC0](https://creativecommons.org/publicdomain/zero/1.0/) unless otherwise marked. Records pair a volcano with its tectonic setting, elevation and rock types. Eruptions use reported positive calendar years, confirmed status and an available explosivity index. Shape and tectonic context draw on [USGS volcano explanations](https://pubs.usgs.gov/gip/volc/text.html). An eruption example does not identify a volcano's last or largest event.
+- **652 exoplanets.** This project uses the NASA Exoplanet Archive, operated by Caltech for NASA's Exoplanet Exploration Program. See [Christiansen et al. (2025)](https://doi.org/10.3847/PSJ/ade3c2), the [Planetary Systems Composite Parameters table](https://doi.org/10.26133/NEA13) and [documentation](https://exoplanetarchive.ipac.caltech.edu/docs/pscp_about.html). Values came via a [12 July 2026 extract](https://github.com/hamza-ali-shahjahan/thousandworlds-explorer/tree/main/public). A composite record may draw parameters from separate papers or models. Size and energy estimates illustrate simple models. Equilibrium temperature gives no surface forecast. Detection dates and facilities follow this snapshot. Source credit follows the [archive guidance](https://exoplanetarchive.ipac.caltech.edu/docs/acknowledge.html).
+- **455 minerals.** [RRUFF Project and IMA mineral list](https://www.rruff.net/ima-mineral-list/), University of Arizona, via the [25 October 2019 export](https://github.com/sagarsy2050/IMA-Database-of-Mineral-Properties/blob/main/RRUFF_Export_20191025_022204.csv). Numerical atomic weights and symbols come from [Bowserinator's Periodic Table JSON](https://github.com/Bowserinator/Periodic-Table-JSON). Calculations use ideal chemical formulas checked against the list of elements in each record. They include hydration terms. Actual specimens may contain variable substitutions, impurities and isotope ratios. Formula calculations follow ordinary stoichiometry, as in [OpenStax Chemistry 2e, §3.2](https://openstax.org/books/chemistry-2e/pages/3-2-determining-empirical-and-molecular-formulas). Only factual identifiers, compositions and measurements are used. No reuse licence for the full IMA export is claimed.
+- **336 Atlantic hurricanes.** [NOAA National Hurricane Center HURDAT2](https://www.nhc.noaa.gov/data/#hurdat), 1975–2024 [dplyr data extract](https://github.com/tidyverse/dplyr/blob/main/data-raw/storms.csv). These are historical US government best-track facts. No dplyr code is included. When multiple observations tie, the first maximum sustained wind during the hurricane stage supplies the peak time and corresponding pressure. Calculations use kilometres per hour equal to knots times 1.852. Point-to-point distances are lower bounds on the path travelled, and observations can be sparse, especially before 1979. These examples do not describe current hazards.
+- **498 deep-sky objects.** Adapted from [OpenNGC](https://github.com/mattiaverga/OpenNGC) by Mattia Verga, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The adapted deep-sky records, identified by the prefix `sxsky-`, are shared under that same licence. Changes include selection, display names, derived angular separations, photometry comparisons, questions, explanatory prose and related-object links. When redistributing these records keep the attribution, licence link and modification notice. OpenNGC draws on NASA/IPAC Extragalactic Database (NED), HyperLEDA, SIMBAD at CDS Strasbourg, HEASARC and Harold Corwin's NGC/IC observations. See the [underlying sources and field definitions](https://github.com/mattiaverga/OpenNGC/blob/master/NGC_guide.txt). A representative Moon diameter of half a degree is used as an angular ruler. A catalogued extent depends on the observation and the definition of the boundary.
+- **281 named stars.** Anderson and Francis (2012), [XHIP, VizieR V/137D](https://vizier.cds.unistra.fr/viz-bin/VizieR?-source=V/137D), via [D3-Celestial by Olaf Frohn](https://github.com/ofrohn/d3-celestial). Star labels, visual magnitude, B−V colour index and positions use that snapshot. Its cross-indices include Kostjuk (2002), Smith (1996), Samus et al. (2007–2013) and Gliese et al. (1991). Latin constellation names in both astronomy sets use the D3-Celestial mapping to IAU constellations. Its BSD notice follows below. Relative visual flux is ten to the power 0.4 times the magnitude difference. The geometry ignores atmospheric bending, time evolution of positions, weather and light pollution.
+- **220 meteorite falls.** [Meteoritical Society, Meteoritical Bulletin Database](https://www.lpi.usra.edu/meteor/), historical NASA Meteorite Landings extract via [TidyTuesday, 11 June 2019](https://github.com/rfordatascience/tidytuesday/tree/main/data/2019/2019-06-11). Cards link to the individual record using its numerical code. Only selected fall dates, locations, classifications and recorded masses are used. Reported mass is the material in the catalogue. It can change with later recoveries. No reuse licence for the full bulletin or its text is claimed.
+- **83 elements.** Original application and history questions keyed to the [Royal Society of Chemistry Periodic Table](https://periodic-table.rsc.org/), atomic numbers 1 through 83, with optional links to IMA mineral examples. Each card names its reference and links to the relevant element page. The source pages and artwork remain with their rights holders.
+
+## How to read these cards
+
+Most records combine a checked catalogue entry with one of several explanations, geometric comparisons or unit conversions. The element questions were written individually. Discovery flags prioritise teaching value and contrasts within this selection. They do not measure scientific importance. An adjacent card might share a material, discovery method or position in the sky. A comparison can use the nearest example in the selected cards, independently of other uncatalogued or omitted objects.
+
+Earth distances use a spherical Earth with radius 6,371 km. Apparent separations on the sky use the corresponding spherical angle. Angular proximity carries no implication that objects share a physical origin. Output is rounded, sometimes after computing the comparison at higher precision.
+
+Automated checks cover source-file identity, record membership, cross-links, unique text fields and required metadata. These checks do not constitute independent scientific review of every sentence. The examples are a prototype for exploratory learning. Historical values and later revisions should be distinguished during editorial review. Where no open reuse licence is specified, this project cites factual references only and does not sublicense the underlying publications, tables or media.
+
+## D3-Celestial licence
+
+Copyright (c) 2015, Olaf Frohn
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+# Living world, food and mind profiles
+
+This release candidate contains 3,358 source-backed profiles. The final atlas may select a subset. IDs and source locators travel with each record.
+
+| Collection | Candidate nodes | Discovery starts | Source locator | Change from source |
+| --- | ---: | ---: | --- | --- |
+| Bird shape and size | 875 | 263 | AVONET BirdLife sequence and binomial | Thresholds, ratios, matched sample and family medians |
+| Mammal life history | 710 | 210 | PanTHERIA MSW93 binomial | Comparisons, ratios and unit conversions |
+| Pantry | 527 | 158 | Two USDA NDB numbers and table row | Equal-mass comparisons and dry matter |
+| Language and thought | 535 | 161 | Grambank language ID and two feature codes | Paired features, explanatory examples |
+| Words and the senses | 711 | 199 | Lancaster headwords in uppercase | Ranked means, rounded scores and contrasts |
+
+All figures are derived from published or archived data. Questions, explanations, examples, rankings and graph connections were created for this project. The original researchers and hosts do not endorse the app. Preserve attribution, the changes notice and the original license links with the app.
+
+## Bird profiles
+
+Tobias et al. (2022), [AVONET](https://doi.org/10.6084/m9.figshare.16586228), [paper](https://doi.org/10.1111/ele.13898), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The BirdLife table was mirrored in bmaitner/biometry_course. English names were matched to the [Cornell Lab/eBird taxonomy](https://www.birds.cornell.edu/clementschecklist/) via the auk reference file. A record must match by scientific name and Avibase ID, appear as an extant species in the checklist, and have at least three complete measurements with the inference flag set to NO. The comparison pool has 7,882 eligible rows after filtering for available descriptors, usable wing and tail lengths, and display-name length. The published sample highlights unusual proportions and measurements across families. Medians refer to that pool or the named family in that pool. Selection for unusual proportions means the profile list itself is unrepresentative.
+
+## Mammal profiles
+
+Jones et al. (2009), [PanTHERIA](https://doi.org/10.6084/m9.figshare.c.3301274.v1), [license record](https://opentraits.org/datasets/pan-theria.html), Creative Commons Attribution. Data via the sensiPhy raw MSW93 table. Common names from the [American Society of Mammalogists’ Mammal Diversity Database](https://www.mammaldiversity.org/) were matched by scientific name. Attributes refer to the older taxonomic concept and historical samples. A current name match does not resolve a later split. Missing or nonpositive entries were excluded from calculations. A species estimate for longevity, group size or range can differ considerably between animals and sites. Ratios compare summary measurements, which need not have been recorded from the same animal.
+
+## Food profiles
+
+USDA Agricultural Research Service, [Food Composition Database](https://fdc.nal.usda.gov/), historical Nutrient Data Bank numbers via [the archived CORGIS food table](https://github.com/RealTimeWeb/datasets/blob/2fe5befd251c783744d000bd4763e277616a152f/datasets/csv/food/food.csv), USDA public-domain food data. [USDA units and documentation](https://www.ars.usda.gov/ARSUserFiles/80400525/Data/SR26/sr26_doc.pdf). Values use an equal 100 g basis. Total carbohydrate includes fiber. Dry matter is 100 g less the listed water mass. A per-100 g spice comparison can be much larger than a culinary pinch. The displayed ingredient label is shortened. The original abbreviated name and IDs preserve distinctions between preparations and varieties. This material describes a historical table and makes no dietary recommendations.
+
+## Language profiles
+
+Skirgård et al. (2023), [Grambank v1.0.3](https://zenodo.org/records/7844558), [paper](https://doi.org/10.1126/sciadv.adg6175), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Data via R for Data Science TidyTuesday. For each distinct language, two positively coded features from different groups are selected. Each pair is used only once. Zeroes and missing data are not interpreted as evidence for another feature. The short explanations illustrate grammar using English. They are neither translations nor claims about how every speaker talks or thinks. Consult the entry and its underlying grammars for context and variability.
+
+## Perception and action profiles
+
+Lynott, Connell, Brysbaert, Brand and Carney (2020), [Lancaster Sensorimotor Norms](https://www.lancaster.ac.uk/psychology/lsnorms/), [paper](https://doi.org/10.3758/s13428-019-01316-z), [authors’ licensing note](https://www.research.lancs.ac.uk/portal/services/downloadRegister/276974660/Lynott_etAl_Perceptual_Norms_Paper.Preprint.pdf#page=2), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The profiles use English headwords chosen for this project and the original average ratings for six perceptual and five motor dimensions on a 0–5 scale. Scores are rounded and compared. The interpretation concerns the study sample and word meanings. Small differences in group means do not establish significant effects or universal experiences. A candidate neighbor may be selected by the squared distance between the eleven original means in a different theme.
+
+The original Lancaster means were checked via the Concepticon NoRaRe mirror. The mirror as a collection has separate noncommercial terms. No mirror software, concept mappings, derived variables or source tables are part of the release. For independent republication and future rebuilds, prefer the authors’ original CC BY files and verify rights for any changed inputs.
+
+## Validation boundaries
+
+The automated audit checks source IDs, unique identities and copy, citation locators, local links, scale bounds, feature pairs, food values and units, and replay against the frozen extracts. It does not show that every publication is correct, every interpretation received expert review, or every URL is live. Treat this as a test pool requiring editorial sampling before broad release.
+
+Historical collections and images
+UNESCO World Heritage List. Selected site facts from the 2019 extract at https://github.com/n-kl/UNESCO_Site_Tracker . No UNESCO photographs, logos or site essays are included.
+Geographical comparisons use historical snapshots of The World Factbook via https://github.com/iancoleman/cia_world_factbook_api
+Tate data via https://github.com/tategallery/collection . Metadata only.
+Crew comparisons use Stavnichuk & Corlett (2020) https://doi.org/10.17632/86tsnnbv2w.1 via TidyTuesday, 14 July 2020, and NASA roster records via https://github.com/DataResponsibly/FairPrep/blob/master/datasets/raw/astronauts.csv
+Mars sunset preview from NASA/JPL-Caltech/MSSS/Texas A&M Univ. https://science.nasa.gov/resource/sunset-in-mars-gale-crater/
+Earthrise preview from NASA/Bill Anders. https://science.nasa.gov/resource/apollo-8s-iconic-earthrise/

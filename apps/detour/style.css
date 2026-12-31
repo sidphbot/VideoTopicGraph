@@ -71,3 +71,26 @@ html{scrollbar-width:none}::-webkit-scrollbar{display:none}.top .btn{white-space
 .level1 .vertex{width:45%;max-width:198px}.level0 .vertex{width:31.7%;padding:5px 2px}.large .level1,.large .level2{min-height:520px}
 @media(max-width:820px){header{position:sticky;top:0;z-index:6;background:var(--paper);box-shadow:0 5px var(--paper)}}
 @media(max-width:400px){.large .vertex{font-size:.77rem;padding:5px 2px}.large .vertex.center{font-size:.8rem}.large .level0 .vertex{font-size:.69rem}}
+
+.atlasline{width:100%;margin:6px 0 0;justify-content:flex-start;font-size:.81rem;min-height:36px;color:var(--sea);gap:8px}.atlasline span{color:var(--sub);margin-left:auto}.atlasline i{width:7px;height:7px;border-radius:20px;background:#1f9478}.atlasline svg{width:17px}
+.chart{padding:14px;background:var(--soft);border-radius:16px;margin:12px 0}.chart svg{width:100%}.packrow{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:10px 0}.packrow small{display:block}.reading h1{margin-top:5px}.vertex{overflow-wrap:anywhere;line-height:1.16}.level1 .vertex{font-size:.77rem;max-height:19%;overflow:hidden}.level2 .vertex{font-size:.76rem;max-height:23%;overflow:hidden}
+@media(max-width:385px){.atlasline{font-size:.74rem;gap:4px}.vertex{padding:5px}.level2 .vertex{font-size:.7rem}}
+.notice{position:sticky;z-index:10;top:0;padding:14px 18px;font-size:.95rem;background:var(--dark);color:white;border-radius:12px}
+#dialog .dialogHead + .gap{padding-bottom:20px}.projectBar{padding-top:8px}.projectBar .btn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:48vw}
+.privateLink{margin:10px 0}.privateLink .branch{width:100%}.lower{margin:12px 0;gap:14px}.lower .small{min-height:42px}
+input[type=password],input[type=file],input[type=number]{display:block;width:100%;padding:12px;min-height:48px;color:var(--ink);border:1px solid #afc4bb;border-radius:12px;background:white}
+video,figure img{max-width:100%;border-radius:14px}figure{margin:16px 0}figcaption{font-size:.84rem;margin-top:8px;color:var(--sub)}
+.step{display:flex;align-items:flex-start;gap:14px;padding:13px 0;border-bottom:1px solid var(--line)}.step b{min-width:31px;height:31px;border-radius:100%;background:var(--soft);display:grid;place-items:center}.step small{display:block;color:var(--sea)}
+.routeBar{padding:10px 16px;margin-bottom:12px;background:var(--soft)}.routeBar button{text-align:left}
+html.still *,html.still *:before,html.still *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+html.contrast{--paper:#fff;--ink:#071414;--sub:#172121;--sea:#004638;--line:#6d8582;--dark:#002522}
+.contrast .vertex:not(.center,.cross){background:#092320;border:1px solid #b6dace}.contrast .vertex{font-weight:bold}
+h1,h2,h3,.answer,.branch,.box,dialog p,.hint,.formula{overflow-wrap:anywhere}
+.board{width:min(100%,360px);display:grid;grid-template-columns:repeat(8,1fr);margin:10px auto;overflow:hidden;border-radius:12px}.board div{display:grid;place-items:center;color:#142e31;font-family:serif;font-size:clamp(22px,6.9vw,33px);aspect-ratio:1;line-height:1}.pale{background:#e5efcc}.darkSq{background:#91b7a5}.board .spot{background:#ffbc9b}
+.plot{touch-action:pan-y}.vertex{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:480px){.large .atlasline{font-size:.68rem}.large .branch img{width:37px;height:37px}.large .tools{flex-wrap:wrap}.large .top{gap:0}.large #brand{font-size:1.28rem}.large .top .round{width:38px}}
+@media(min-width:821px){html.large nav{width:365px;transform:translateX(-22px)}html.large nav button{flex-direction:column}.large header .top .btn{width:44px}}
+
+.grays{display:flex}.grays i{width:50%;height:124px;display:grid;place-items:center;background:#202020}.grays i+i{background:#fff}.grays i:after{content:'';background:#888;width:62px;height:62px}.matches{color:var(--sea);font-weight:bold}#constraints{padding:10px 0}.lower{margin-top:12px}.wrap .smallBtn{max-width:100%;overflow-wrap:anywhere}.plotLegend{line-height:1.35}.mode span{line-height:1.18}
+.gap label select{max-width:100%}.step div{min-width:0;overflow-wrap:anywhere}.step small{display:block}
+@media(max-width:450px){.mode img{width:74px}.projectBar button:first-child{max-width:64%}}
