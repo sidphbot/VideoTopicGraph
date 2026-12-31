@@ -1,3 +1,7 @@
+import {mountImage,updateMinis} from './open-media.mjs'
+import {miniature,sample,tone,photos} from './portraits.mjs'
+import {levels, level, fits, levelMeaning} from './levels.mjs'
+import {visual,extra,version,visualCount} from './gallery.mjs'
 import {subjects as sub,presets,mixes,taught,defaults,choose,experiments,hidden,missing,syllabus} from './engine.mjs'
 const $=q=>document.querySelector(q), root=$('#root'),dlg=$('dialog')
 import {lib,nodes,reverse,loaded,manifest,network,durable,switchNetwork,ensure,ready,pack,refresh,download,remove,rebuild,store} from './packs.mjs'
@@ -23,7 +27,7 @@ const round=(act,ico,label,on=false)=>btn(act,icon(ico,on),'round'+(on?' on':'')
 const small=(act,txt,ico)=>btn(act,(ico?icon(ico):'')+txt,'smallBtn')
 const pill=(act,t,yes)=>btn(act,t,'filter',`aria-pressed="${!!yes}"`)
 const action=(act,t,sec=false)=>btn(act,t,'btn'+(sec?' light':''))
-const img=k=>`<img src="${k[0]}.webp" alt="">`
+const img=k=>miniature(nodes[k],lib)||`<img src="${k[0]}.webp" alt="">`
 const unique=a=>[...new Set(a)]
 const change=(arr,k)=>arr.includes(k)?arr.filter(i=>i!==k):[...arr,k]
 const one=()=>({prefs:defaults(),trail:[],saved:[],known:[],seen:[],notes:{},goals:[],history:[],current:'s0',step:0})
@@ -278,8 +282,9 @@ function validateImport(data){
  clean.archived=!!p.archived
  const f=p.prefs
  if(!Object.hasOwn(presets,f.preset)||!Object.hasOwn(mixes,f.mix)||!['Quick','Guided','In depth'].includes(f.depth))throw Error('Settings')
- for(let key of ['large','learn','history','contrast','still'])clean.prefs[key]=!!f[key]
+ for(let key of ['large','learn','history','contrast','still','autoPics'])clean.prefs[key]=!!f[key]
  for(let key of ['preset','mix','depth','fav','exclude'])clean.prefs[key]=checked(f[key])
+ clean.prefs.difficulty=[1,2,3].includes(f.difficulty)?f.difficulty:0
  if(['teen','kid'].includes(f.preset))clean.prefs.learn=false
  if([...f.fav+f.exclude].some(t=>!keys.includes(t))||keys.every(t=>f.exclude.includes(t)))throw Error('Settings')
  clean.goals=clean.goals.filter(k=>Object.hasOwn(syllabus,k))
@@ -521,33 +526,10 @@ function navAction(act,k){
  if(!voice){toast('An English voice installed on this device is required.');break}
  s.voice=voice;s.rate=P().preset==='calm'?.85:1;speechSynthesis.speak(s);break}
  case 'board':$('#position').innerHTML=chess(nodes[current].board,k==='1');break
- case 'media':showMedia(k);break
- case 'hideMedia':case 'dropMedia':if(act==='dropMedia')store('media:'+nodes[current].media.file,null);if(currentMedia)URL.revokeObjectURL(currentMedia);currentMedia=null;$('#mediaSlot').innerHTML=small('media:'+current,'Load illustration');break
  default:return false
  }
  return true
 }
-let currentMedia=null
-for(let id of ['s0','s4','s5','a7'])nodes[id].media={file:'mars.png',credit:'NASA/JPL-Caltech/MSSS/Texas A&M Univ.',alt:'The small Sun near the horizon appears in a blue haze over the surface of Mars.',page:'https://science.nasa.gov/resource/sunset-in-mars-gale-crater/'}
-for(let id of ['s1','s7','s8'])nodes[id].media={file:'earth.png',credit:'NASA/Bill Anders',alt:'Earth seen above the lunar horizon from Apollo 8.',page:'https://science.nasa.gov/resource/apollo-8s-iconic-earthrise/'}
-async function showMedia(id){
- let m=nodes[id]?.media
- if(!m)return
- try{
- let b=await store('media:'+m.file)
- if(!b){
- if(!network||wifiBlocked()){toast('Check network settings to load this image');return}
- let r=await fetch('./'+m.file)
- if(!r.ok||!r.headers.get('Content-Type')?.startsWith('image/'))throw Error()
- b=await r.blob();await store('media:'+m.file,b)
- }
- if(!$('#mediaSlot')||id!==current)return
- if(currentMedia)URL.revokeObjectURL(currentMedia)
- currentMedia=URL.createObjectURL(b)
- $('#mediaSlot').innerHTML=`<figure><img src="${currentMedia}" alt="${m.alt}"><figcaption>${m.alt} <a href="${m.page}" rel="noopener noreferrer" target="_blank">${m.credit}</a> · ${kb(b.size)}</figcaption></figure><div class="wrap">${small('hideMedia','Hide image')+small('dropMedia','Remove image')}</div>`
- }catch{toast('Image unavailable. Check your connection.')}
-}
-
 function pinch(e){return Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY)}
 root.addEventListener('touchstart',e=>{if(e.touches.length===2&&page==='map'&&e.target.closest('.plot')){zoomStart=pinch(e);clearTimeout(holdTimer)}},{passive:true})
 root.addEventListener('touchmove',e=>{
@@ -709,7 +691,7 @@ function collectionPicker(area=''){
 }
 document.addEventListener('input',e=>{if(e.target.id==='groupFind')for(let t of $('#glist').children)t.style.display=t.textContent.toLowerCase().includes(e.target.value.toLowerCase())?'':'none'})
 function revisions(){
- modal('Release notes',`<div class="box gap"><h3>1.5 · Personal atlas</h3><p>Private projects, seven route modes, guided navigation and portable backups. Added a more direct route from machine learning to visual detection.</p><h3>1.4 · 12,000 ideas</h3><p>3,600 discovery cards. New chemistry, astronaut biographies, World Cup comparisons and machine-learning examples. Clarified an artwork that shares its name with a food.</p><h3>Previous editions</h3><p>1.3 · 11,000 ideas<br>1.2 · 6,864 ideas<br>1.1 · 1,974 ideas<br>Starter · 120 ideas</p></div><p>Public records have automated source and consistency checks. The expanded atlas still needs editorial review. A connection can suggest a comparison without implying cause.</p><a href="./credits.txt" target="_blank" rel="noopener">Data credits &amp; licenses</a>`)
+ modal('Release notes',`<div class="box gap"><h3>1.5 · Personal atlas</h3><p>Private projects, seven route modes, guided navigation and portable backups. Added a more direct route from machine learning to visual detection.</p><h3>1.4 · 12,000 ideas</h3><p>3,600 discovery cards. New chemistry, astronaut biographies, World Cup comparisons and machine-learning examples. Clarified an artwork that shares its name with a food.</p><h3>Previous editions</h3><p>1.3 · 11,000 ideas<br>1.2 · 6,864 ideas<br>1.1 · 1,974 ideas<br>Starter · 120 ideas</p></div><p>Public records have automated source and consistency checks. The expanded atlas still needs editorial review. A connection can suggest a comparison without implying cause.</p><a href="./credits.txt" target="_blank" rel="noopener">Data credits &amp; licenses</a><a href="./media-credits.txt" target="_blank" rel="noopener">Image credits &amp; usage</a><a href="./geo-credits.txt" target="_blank" rel="noopener">Map &amp; flag credits</a>`)
 }
 function noPath(k){
  const backup=filters.offline||!network
@@ -784,16 +766,29 @@ function catalogue(keep=false){
  <div>${fmt(readyN)} on this device · ${counted(loaded.size,'extra pack')}</div>
  <small class="muted">${durable?'Text packs are stored in this browser. Your private notes stay separate.':'Temporary session. Persistent storage unavailable.'}</small></div>
  <div class="wrap">${btn('off',network?'Network on':'Offline only','btn light')+btn('update','Check for updates')}</div>
- <small>${network?'New editions appear automatically. An opened idea loads its text pack. Extra media requires a tap.':'Pack downloads and update checks are paused. Source links open external websites.'}</small>
+ <div><b>Visuals · 1.${version}</b><br>${fmt(visualCount)} illustrated ideas in the full atlas. Diagrams work offline with downloaded text. ${availableArt>version?'<b>Refresh to load new visuals.</b>':''}</div>
+ <small>${network?'New editions appear automatically. An opened idea loads its text pack. '+(P().autoPics?'Automatic Wikimedia lookups are on.':'Extra media requires a tap.'):'Pack downloads and update checks are paused. Source links open external websites.'}</small>
  <div class="wrap">${pill('packtopic:','All',!packTopic)+keys.map(k=>pill('packtopic:'+k,sub[k]+' '+(manifest?.subjects[k]||10),packTopic===k)).join('')}</div>
  <div class="wrap">${action('downall','Download '+(packTopic?sub[packTopic]:'all')+' · '+kb(sel.reduce((n,p)=>n+(loaded.has(p.file)?0:p.bytes),0)),true)}${small('browsepack','Explore','search')}</div>
  ${connectivity()}<div id="progress" role="status"></div>
  <div>${sel.map((p,i)=>`<div class="packrow"><div><b>${esc(p.group)} · ${i+1}</b><small>${sub[p.subject]} · ${p.count} ideas · ${kb(p.bytes)}</small></div>${loaded.has(p.file)?small('unpin:'+p.file,'Remove'):small('pin:'+p.file,'Get')}</div>`).join('')}</div>`,keep)
 }
+let availableArt=0
+async function checkArt(){
+ try{
+ const r=await fetch('./visual-release.json',{cache:'no-store'})
+ if(!r.ok)return
+ const v=await r.json()
+ if(Number.isInteger(v.version)&&v.version>version&&v.version>availableArt){
+ availableArt=v.version
+ toast('New visuals available. Refresh to see them.')
+ }
+ }catch{}
+}
 async function checkUpdates(manual=false){
  if(wifiBlocked()){if(manual)toast('Wi-Fi could not be confirmed');return}
  if(!network){if(manual)toast('Turn on the network to update');return}
- if(manual)toast('Checking for a new edition…')
+ checkArt();if(manual)toast('Checking for a new edition…')
  try{
  let before=manifest?.count||120
  if(await refresh()){
@@ -885,8 +880,8 @@ function go(name,push=true){
 }
 function surprise(){
  const next=choose(lib.filter(n=>!n.local&&canOpen(n)),{...P(),recent:state.trail.slice(-5).map(k=>nodes[k]?.group)},state.seen,current,state.step++)
- if(!next){toast('Unmute another subject in preferences.');return}
- if(!lib.some(n=>n.discovery&&!P().exclude.includes(n.id[0])&&!state.seen.includes(n.id)))state.seen=nodes[current].discovery?[current]:[]
+ if(!next){toast('Try a different difficulty, subject or offline pack.');return}
+ if(!lib.some(n=>fits(n,P().difficulty)&&n.discovery&&!P().exclude.includes(n.id[0])&&!state.seen.includes(n.id)))state.seen=nodes[current].discovery?[current]:[]
  visit(next.id,next.reason)
 }
 function branch(id,extra='',act='read',showQ=true){
@@ -894,21 +889,32 @@ function branch(id,extra='',act='read',showQ=true){
  if(!n)return '';n=state.changes[id]?{...n,...state.changes[id]}:n;return btn(act+':'+id,`${img(id)}<span>${showQ?esc(n.q):esc(n.title)}${extra?`<small class="hint">${esc(extra)}</small>`:''}</span>`+icon(state.saved.includes(id)?'bookmark':extra?'map':'book',state.saved.includes(id)),'branch'+(extra?' bridge':''))
 }
 function row(title,fn){return `<div class="summary"><span class="eyebrow">${title}</span>${fn||''}</div>`}
+function collectionVisual(n){
+ if(!n.group||n.local)return ''
+ const example=lib.find(m=>m.id!==n.id&&m.group===n.group&&m.a&&!m.local&&m.id[0]===n.id[0])
+ const view=example&&visual(example)
+ return view?view+'<small>Collection example · '+esc(example.title)+'</small>':''
+}
 function article(){
  let n=state.changes[current]?{...nodes[current],...state.changes[current]}:nodes[current],saved=state.saved.includes(current),detail=openDetail||P().depth==='In depth'&&openDetail!==false
  if(!n.a)return `<article class="reading">${statusLine()}${loadMessage(n)}<div class="wrap lower">${small('last','Back','back')+small('lead','Lead me to…')}</div></article>`
- return `<article class="reading">
- <div class="art">${img(n.id)}<span class="chip">${sub[current[0]]}</span>${round('save','bookmark',saved?'Remove bookmark':'Save idea',saved)}</div>
+ const plate=visual(nodes[current])||collectionVisual(nodes[current]),note=extra(nodes[current])
+ return `<article class="reading"><section class="activePanel" data-base="${tone(n.id)}" style="--tone:${tone(n.id)}">
+ <div class="spread topinfo"><span class="eyebrow">${sub[current[0]]}${n.local?'':' · '+levels[level(nodes[current])]}</span>${round('save','bookmark',saved?'Remove bookmark':'Save idea',saved)}</div>
+ ${plate?`<div class="visual">${plate}</div>`:`<div class="art"><img alt="" src="${n.id[0]}.webp"></div>`}
+ <div id="imageSlot"></div>
  ${statusLine()}${pathNext()}${state.changes[current]?'<small>Personal version · Original in Source</small>':n.local?`<small>Private · ${esc(groupOf(n))}</small>`:''}<h1>${esc(n.q)}</h1>
  ${n.board?`<details><summary>Try the position</summary><div id="position">${chess(n.board)}</div></details>`:''}
  <p class="answer">${esc(n.a)}</p>
- ${definition(current)}${n.media?`<div id="mediaSlot">${small('media:'+current,'Load illustration')}</div>`:''}
+ ${definition(current)}
  ${state.clips.map((m,i)=>m.ids.includes(current)?small('clip:'+i,esc(m.title)):'').join('')}
- ${detail?`<div class="more"><p class="answer">${esc(n.detail)}</p>${graphSeries(n.chart)}${n.formula?`<div class="formula">${esc(n.formula)}</div>`:''}</div>`:''}
- <div class="tools">${small('detail',detail?'Less':n.formula?'Example & math':'Go deeper',detail?'minus':'plus')}${small('source:'+current,'Source','book')}${small('options','My idea','more')}</div>
+ ${detail?`<div class="more"><p class="answer">${esc(n.detail)}</p>${n.formula?`<div class="formula">${esc(n.formula)}</div>`:''}
+ ${note?`<div class="explain"><h3>${esc(note.title)}</h3><p>${esc(note.text)}</p>${note.formula?`<div class="formula">${esc(note.formula)}</div>`:''}</div>`:''}</div>`:''}
+ <div class="tools">${small('detail',detail?'Less':(n.formula||note?.formula)?'Example & math':'Go deeper',detail?'minus':'plus')}${small('source:'+current,'Source','book')}${small('options','My idea','more')}</div>
  ${P().depth==='Guided'||['kid','teen'].includes(P().preset)?storyPrompt(n):''}
-${row('Where next?',small('map','View map','map'))}
- ${n.links.map((id,i)=>branch(id,i===2?n.why:relation(n.id,id))).join('')}
+</section>
+ ${row('Where next?',small('map','View map','map'))}
+ <div class="nextList">${n.links.map((id,i)=>branch(id,i===2?n.why:relation(n.id,id))).join('')}</div>
  ${syllabus[n.id]?`<details><summary>Background ideas</summary>${syllabus[n.id].map(k=>branch(k,'Prerequisite','read',false)).join('')}</details>`:''}
  ${linksHTML(n.id)}
  <div class="wrap lower">${(state.trail.length>1||returnStack.length)?small('last','Back','back'):''}${small('lead','Lead me to…','map')+small('speak','Listen')+small('saveRoute','Save trail')+small('connect','Connect')}</div>
@@ -931,7 +937,7 @@ function graph(id,level){
  return `<div class="plot level${level}" aria-label="Interactive map of related ideas"><svg class="network" aria-hidden="true">${lines}</svg>${items.map((v,i)=>{
  const center=level===0?v===focusKey:v===id,cross=level===2&&nodes[id].bridge===v
  let label=level===0?sub[v]:shownName(nodes[v])
- return btn(level===0?'subject:'+v:level===2&&center?'read:'+v:'focus:'+v,esc(label.length>32?label.slice(0,30)+'…':label),'vertex '+(center?'center ':cross?'cross ':'')+(state.trail.includes(v)?'visited':''),`style="left:${xy[i][0]}%;top:${xy[i][1]}%" aria-label="${center&&level===2?'Read ':'Explore '}${esc(label)}"`)
+ return btn(level===0?'subject:'+v:level===2&&center?'read:'+v:'focus:'+v,(level===2&&center?img(v):'')+esc(label.length>32?label.slice(0,30)+'…':label),'vertex '+(center?'center ':cross?'cross ':'')+(state.trail.includes(v)?'visited':''),`style="left:${xy[i][0]}%;top:${xy[i][1]}%" aria-label="${center&&level===2?'Read ':'Explore '}${esc(label)}"`)
  }).join('')}</div>`
 }
 function mapView(side=false){
@@ -942,7 +948,7 @@ function mapView(side=false){
  ${!side?`<div class="spread">${z===1?small('previousGroup','Previous')+small('groups:'+id[0],'Collections')+small('nextGroup','Next ten'):small('near:'+id,'List links','book')}${small('lead','Lead me to…','map')}</div>`:''}
  <div class="plotLegend">${z===2?'<i class="flag"></i>Cross-link · Tap a neighbor to recenter':z===1?'Selected ideas · Tap to focus':'12 subjects · Tap to zoom in'}</div></div>
  ${side?`<div class="box gap section"><div class="spread"><h3>Your trail</h3>${small('trail','History')}</div>${trailHTML()}<div class="wrap">${action('modes','Try Pro modes',true)}${small('prefs','Discovery mix','tune')}</div></div>`:
- `<div><div class="box gap"><div class="spread"><span class="eyebrow">${sub[id[0]]}</span>${id!==current?small('here','Recenter'):''}</div><h2>${esc(n.q)}</h2>${n.a?`<p>${esc(n.a)}</p>`:loadMessage(n)}<div class="wrap">${action('read:'+id,'Read idea')+small('source:'+id,'Source','book')}</div></div>
+ `<div><div class="box gap mapPanel" style="--tone:${tone(n.id)}"><div class="spread">${img(n.id)}<span class="eyebrow">${sub[id[0]]}</span>${id!==current?small('here','Recenter'):''}</div><h2>${esc(n.q)}</h2>${n.a?`<p>${esc(n.a)}</p>`:loadMessage(n)}<div class="wrap">${action('read:'+id,'Read idea')+small('source:'+id,'Source','book')}</div></div>
  <div class="section">${row('Connections · '+adjacent(id).length)}${adjacent(id).slice(0,14).map(t=>branch(t,relation(id,t),'focus',false)).join('')}</div></div>`}`
 }
 function trailHTML(){return state.trail.length>1?`<div class="path">${state.trail.slice(-6).reverse().map(v=>btn('read:'+v,esc(nodes[v].title))).join('')}</div>`:`<p class="muted">${P().history?'Follow a question to start a trail.':'History is paused.'}</p>`}
@@ -1007,6 +1013,13 @@ function render(reset=true){
  $('#tools').innerHTML=action('surprise',icon('spark')+'<span>Surprise me</span>').replace('data-do','aria-label="Surprise me" data-do')+round('search','search','Search')+round('prefs','tune','Preferences')
  $('#tabs').innerHTML=['discover','map','modes','library'].map((k,i)=>btn(k,icon(k)+['Discover','Map',['kid','teen'].includes(P().preset)?'Play':'Pro','Library'][i],k===page?'active':'',k===page?'aria-current="page"':'')).join('')
  root.innerHTML=page==='discover'?`<div class="flow">${article()}<aside class="aside">${mapView(true)}</aside></div>`:page==='map'?`<div class="map-layout">${mapView()}</div>`:page==='modes'?modes():library()
+ const first=$('.activePanel img.pic,.activePanel .art img')
+ if(first)sample(first,$('.activePanel'))
+ if(page==='map'&&photos[focus]&&$('.mapPanel')){
+ const pic=new Image();pic.src=photos[focus].file;sample(pic,$('.mapPanel'))
+ }
+ if(page==='discover'||page==='map')mountImage(nodes[current],lib,store,()=>network&&!wifiBlocked()&&navigator.onLine,!!P().autoPics&&!state.changes[current],['kid','teen'].includes(P().preset)).catch(()=>{})
+ updateMinis(lib,store)
  if($('#variable'))compute()
  if(reset)window.scrollTo(0,0)
  if(page==='discover'||page==='map')warm(page==='map'?focus:current)
@@ -1015,20 +1028,21 @@ function modal(title,body,stay=false){
  let top=stay?dlg.scrollTop:0
  dlg.innerHTML=`<div class="dialogHead spread"><h2 id="modalName">${title}</h2>${round('close','close','Close dialog')}</div><div class="gap">${body}</div>`
  if(!dlg.open)dlg.showModal()
- dlg.scrollTop=top
+ dlg.scrollTop=top;updateMinis(lib,store)
 }
 const aliases = {s:'space astronomy planet',p:'physics waves',b:'brain biology neuroscience behavior behaviour',n:'biology nature',a:'art perception',e:'weather earth',c:'computer science computing',m:'economics psychology',r:'math probability sport',f:'biology perception',g:'geography maps',h:'history archaeology'}
 function tags(id){
  return aliases[id[0]]+(('p2 p6 p7 p9'.split(' ').includes(id))?' quantum mechanics':'')+(['c0','c2','c6','c7','c8','c9'].includes(id)?' machine learning artificial intelligence deep learning AI':'')
 }
-let query='',topic='',onlyOpen=false,editing=[]
+let searchDifficulty=0,query='',topic='',onlyOpen=false,editing=[]
 function results(reset=true){
  if(reset)moreCount=30
- let results=lib.filter(n=>(!n.local||owned(n.id))&&(!watchedGroup||groupOf(n)===watchedGroup)&&(!onlyOpen||n.discovery)&&(!topic||n.id[0]===topic)&&query.toLowerCase().trim().split(/\s+/).every(t=>(n.title+' '+n.q+' '+(n.a||'')+' '+(n.detail||'')+' '+(state.notes[n.id]||'')+' '+(state.changes[n.id]?.title||'')+' '+(n.tags||[]).join(' ')+' '+(n.group||'')+' '+sub[n.id[0]]+' '+tags(n.id)).toLowerCase().includes(t)))
- $('#matches').innerHTML=`<div class="eyebrow">${results.length} results</div>`+results.slice(0,moreCount).map(n=>branch(n.id,'','read')).join('')+(results.length>moreCount?btn('moreResults','Show more','btn full'):'')+(results.length?'':'<p>Try a shorter search or another subject.</p>')
+ let results=lib.filter(n=>(n.local||fits(n,searchDifficulty))&&(!n.local||owned(n.id))&&(!watchedGroup||groupOf(n)===watchedGroup)&&(!onlyOpen||n.discovery)&&(!topic||n.id[0]===topic)&&query.toLowerCase().trim().split(/\s+/).every(t=>(n.title+' '+n.q+' '+(n.a||'')+' '+(n.detail||'')+' '+(state.notes[n.id]||'')+' '+(state.changes[n.id]?.title||'')+' '+(n.tags||[]).join(' ')+' '+(n.group||'')+' '+sub[n.id[0]]+' '+tags(n.id)).toLowerCase().includes(t)))
+ $('#matches').innerHTML=`<div class="eyebrow">${results.length} results</div>`+results.slice(0,moreCount).map(n=>branch(n.id,n.local?'Private':levels[level(n)],'read')).join('')+(results.length>moreCount?btn('moreResults','Show more','btn full'):'')+(results.length?'':'<p>Try a shorter search or another subject.</p>');updateMinis(lib,store)
 }
 function search(){
- modal('Find an idea',`${groupHeader()}<input type="search" id="query" aria-label="Search ideas" placeholder="Search ${fmt(lib.length)} ideas" value="${esc(query)}"><select id="topic" aria-label="Subject"><option value="">All subjects</option>${keys.map(k=>`<option value="${k}" ${topic===k?'selected':''}>${sub[k]}</option>`).join('')}</select><label class="check"><input type="checkbox" id="only" ${onlyOpen?'checked':''}>Only the ${fmt(manifest?.openers||36)} discoveries</label><div id="matches"></div>`)
+ searchDifficulty=P().difficulty||0
+ modal('Find an idea',`${groupHeader()}<input type="search" id="query" aria-label="Search ideas" placeholder="Search ${fmt(lib.length)} ideas" value="${esc(query)}"><select id="topic" aria-label="Subject"><option value="">All subjects</option>${keys.map(k=>`<option value="${k}" ${topic===k?'selected':''}>${sub[k]}</option>`).join('')}</select><label><span>Difficulty</span><select id="searchDifficulty" aria-label="Difficulty filter">${levels.map((t,i)=>`<option value="${i}" ${i===searchDifficulty?'selected':''}>${t}</option>`).join('')}</select></label><label class="check"><input type="checkbox" id="only"  ${onlyOpen?'checked':''}>Only the ${fmt(manifest?.openers||36)} discoveries</label><div id="matches"></div>`)
  results();$('#query').focus()
 }
 function proof(id){
@@ -1052,10 +1066,11 @@ function prefs(stay=false){
  const mix=mixes[p.mix],noFav=!taught(p).length,child=['kid','teen'].includes(p.preset)
  modal('Preferences',`<label><span>Starting point</span><select id="preset">${Object.entries(presets).map(([v,d])=>`<option value="${v}" ${v===p.preset?'selected':''}>${d[0]}</option>`).join('')}</select></label>
  <div><div class="label">Interests</div><div class="wrap">${topics}</div></div>
+ <div><div class="label">Difficulty</div><div class="wrap">${levels.map((t,i)=>pill('level:'+i,t,(p.difficulty||0)===i)).join('')}</div><small>${levelMeaning[p.difficulty||0]} Estimated by topic and question. Applies to Surprise and starts each search. Follow links and explore private ideas at any level.</small></div>
  <div><div class="label">Reading depth</div><div class="wrap">${['Quick','Guided','In depth'].map(k=>pill('depth:'+k,k,k===p.depth)).join('')}</div></div>
  <div class="field"><div class="label">Discovery mix</div><div class="wrap">${Object.keys(mixes).map(k=>pill('mix:'+k,k,k===p.mix)).join('')}</div>
  ${noFav||p.mix==='Random'?`<small>${p.mix==='Random'?'Shuffle unseen discoveries across unmuted subjects.':'Choose an interest for a personalized mix. Until then, explore broadly.'}</small>`:`<div class="dots">${mix.map((n,i)=>`<span style="flex:${n};background:${['#197462','#c47c4c','#7866a5'][i]}"></span>`).join('')}</div><small>Target per ten · ${mix[0]} favorites, ${mix[1]} related, ${mix[2]} wild cards. Fresh questions come first.</small>`}</div>
- <div><label class="check"><input type="checkbox" id="large" ${p.large?'checked':''}>Larger text</label><label class="check"><input type="checkbox" id="learn" ${child?'disabled':''} ${p.learn?'checked':''}>Learn from saves on this device</label><small>${child?'Off for child and teen starting points.':'Two saves can add a topic to your interests. Repeated skips do not block a topic.'}</small><label class="check"><input type="checkbox" id="history" ${p.history?'checked':''}>Remember reading history</label></div>
+ <div><label class="check"><input type="checkbox" id="large" ${p.large?'checked':''}>Larger text</label><label class="check"><input type="checkbox" id="learn" ${child?'disabled':''} ${p.learn?'checked':''}>Learn from saves on this device</label><small>${child?'Off for child and teen starting points.':'Two saves can add a topic to your interests. Repeated skips do not block a topic.'}</small>${child?'':`<label class="check"><input type="checkbox" id="autoPics" ${p.autoPics?'checked':''}>Look up open images as I read</label><small>On supported public ideas, send the public topic name to Wikimedia and save a matching open image on this device. Off by default. Offline and Wi-Fi settings apply. Private cards and notes stay on your device.</small>`}<label class="check"><input type="checkbox" id="history"  ${p.history?'checked':''}>Remember reading history</label></div>
  <div class="wrap">${pill('contrast','High contrast',p.contrast)+pill('still','Reduce motion',p.still)+small('speak','Read aloud')}</div><details><summary>Mute subjects in Surprise</summary><div class="wrap section">${muted}</div></details>
  <div class="wrap">${small('forget','Forget learned interests')+small('clear','Clear trail')+small('reset','Reset settings')}</div>
  <div style="position:sticky;bottom:0;background:var(--paper);padding:8px 0;box-shadow:0 40px var(--paper)">${btn('apply','Save preferences','btn full')}</div>`,stay)
@@ -1093,6 +1108,7 @@ document.addEventListener('click',e=>{
  case 'source':proof(k);break
  case 'search':watchedGroup='';query='';topic='';onlyOpen=false;search();break
  case 'prefs':draft=JSON.parse(JSON.stringify(p));prefs();break
+ case 'level':draft.difficulty=+k;prefs(true);break
  case 'depth':case 'mix':draft[act]=k;prefs(true);break
  case 'mute':case 'fav':{
  const f=act==='mute'?'exclude':'fav',other=act==='mute'?'fav':'exclude'
@@ -1136,7 +1152,8 @@ document.addEventListener('change',e=>{
  draft={...defaults(),preset:k,fav:v[1],depth:v[2],large:k==='calm'||k==='older',history:!['kid','teen'].includes(k)}
  prefs()
  }
- if(['large','learn','history'].includes(name)){draft[name]=e.target.checked;if(name==='learn')prefs(true)}
+ if(['large','learn','history','autoPics'].includes(name)){draft[name]=e.target.checked;if(name==='learn')prefs(true)}
+ if(name==='searchDifficulty'){searchDifficulty=+e.target.value;results()}
  if(name==='topic'){topic=e.target.value;results()}
  if(name==='only'){onlyOpen=e.target.checked;results()}
  if(name==='experiment'){pickAt=optionsNow.indexOf(Number(e.target.value));resetCase();render(false)}

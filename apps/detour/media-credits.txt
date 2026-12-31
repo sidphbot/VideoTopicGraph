@@ -1,0 +1,27 @@
+Detour visual atlas
+The diagrams and list previews are derived from the public records on each card. See credits.txt and geo-credits.txt for the source terms, including OpenNGC and UNESCO adaptations under CC BY-SA 4.0, flags under MIT and Natural Earth maps in the public domain. The art cards show scale diagrams calculated from Tate metadata, without reproductions of the works. Illustrative examples are separate from observations. Levels are estimates.
+
+Bundled public educational previews
+photo-rover.png · NASA/JPL-Caltech · Martian terrain seen by Curiosity’s mast camera.
+https://www.jpl.nasa.gov/news/new-online-exploring-tools-bring-nasas-journey-to-mars-to-new-generation/
+photo-phase.png · NASA/Bill Dunford · How the Moon appears from Earth at different points in its orbit.
+https://science.nasa.gov/resource/phases-of-the-moon-2/
+photo-sun.png · NASA, Expedition 15 · The setting Sun and colored atmospheric layers viewed from the space station.
+https://science.nasa.gov/resource/the-skys-the-limit/
+photo-earth2.png · NASA Johnson Space Center, Apollo 17 · Africa, the Arabian Peninsula and Antarctica on the sunlit globe.
+https://science.nasa.gov/resource/the-blue-marble/
+photo-aerial.jpg · USGS / MODIS · Hurricane Katrina over the Gulf Coast on August 29, 2005.
+https://www.usgs.gov/media/images/hurricane-katrina-august-29-2005
+NASA usage guidance https://www.nasa.gov/nasa-brand-center/images-and-media/
+USGS usage guidance https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits
+No agency endorsement is implied.
+
+Optional Wikimedia images
+The app queries English Wikipedia for a free lead image and requests licensing metadata from Wikimedia Commons. Only a public-domain, CC0, CC BY or CC BY-SA label is supported. Image authors, source pages and license links are included with the image. Previews are resized for display. Wikimedia metadata and automated topic matches can be wrong. Check the linked file for details before reuse. No private notes or search strings are submitted.
+
+Optional bird illustrations
+Illustration: Bird Album (birdalbum.com) / huashu-bird-sticker, CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/
+https://github.com/alchaincyf/huashu-bird-sticker
+https://birdalbum.com/developers/
+The index uses an exact scientific-name match against the project’s AVONET cards. Individual illustrations are retrieved on request from jsDelivr. AI-generated artwork can have errors. Use the measured diagrams for comparisons.

@@ -1,3 +1,4 @@
+import {fits} from './levels.mjs'
 // No network, model calls or storage. The UI passes only the local state.
 export const subjects={s:"Astronomy",p:"Physics",b:"Mind",n:"Nature",f:"Senses",h:"History",g:"Geography",a:"Arts",r:"Puzzles",c:"Computing",m:"Society",e:"Earth"}
 export const presets={
@@ -5,7 +6,7 @@ export const presets={
  learn:["Learners · STEM","spcb","Guided"],work:["Professionals · Broad mix","","Guided"],
  older:["Later life · World & culture","nhga","Guided"],calm:["80+ · Quiet curiosity","bfnha","Quick"]}
 export const mixes={Close:[7,2,1],Balanced:[5,3,2],Roam:[2,3,5],Random:[0,0,10]}
-export function defaults(){return {preset:'open',fav:'',exclude:'',depth:'Quick',mix:'Balanced',learn:false,large:false,history:true,weights:{}}}
+export function defaults(){return {preset:'open',difficulty:0,fav:'',exclude:'',depth:'Quick',mix:'Balanced',learn:false,large:false,history:true,weights:{}}}
 const neighbors={s:'epg',p:'ser',b:'nfac',n:'fbse',f:'bna',h:'gma',g:'hem',a:'bhf',r:'pcm',c:'rbp',m:'hgr',e:'sng'}
 export function bucket(k,fav){
  if(fav.includes(k))return 0
@@ -17,7 +18,7 @@ export function taught(prefs){
 }
 export function choose(lib,prefs,seen,current,step,rand=Math.random){
  const fav=taught(prefs),random=prefs.mix==='Random',active=fav.length&&!random
- const allowed=lib.filter(n=>n.discovery&&!prefs.exclude.includes(n.id[0])&&n.id!==current)
+ const allowed=lib.filter(n=>fits(n,prefs.difficulty)&&n.discovery&&!prefs.exclude.includes(n.id[0])&&n.id!==current)
  if(!allowed.length)return null
  const eligible=allowed.filter(n=>!seen.includes(n.id))
  let pool=eligible.length?eligible:allowed

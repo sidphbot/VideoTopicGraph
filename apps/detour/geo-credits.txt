@@ -1,0 +1,64 @@
+Detour • location diagrams and flag icons
+
+Natural Earth provides public domain maps. This edition simplifies and projects 1:110m land polygons on a rectangular latitude and longitude grid. Names use 1:50m country label points. Cities use 1:50m or 1:10m populated place records where available. Several small islands are smaller than the coastline resolution. The map is a locator only. Label points do not imply borders, ownership or geographic centers.
+https://www.naturalearthdata.com/about/terms-of-use/
+https://github.com/nvkelso/natural-earth-vector/tree/master/geojson
+ne_110m_land, ne_50m_admin_0_countries, ne_50m_populated_places_simple, ne_10m_populated_places_simple
+
+Selected supplementary location facts from REST Countries, countriesV3.1.json. REST Countries source data is available under the Mozilla Public License 2.0. This release uses individual coordinate and region facts for small islands and cities that are absent at the map scale.
+https://github.com/restcountries/restcountries/blob/master/src/main/resources/countriesV3.1.json
+https://www.mozilla.org/en-US/MPL/2.0/
+
+Heritage site markers and inscription years derive from the UNESCO World Heritage List. The 2019 extract was matched by UNESCO number, rounded to five decimal places and adapted into locator maps and spherical comparisons. UNESCO marker data and its adaptations are shared under Creative Commons Attribution-ShareAlike 4.0. Dates record first inscription. Reference markers can cover sites with multiple locations. UNESCO does not endorse this project.
+https://data.unesco.org/explore/dataset/whc001/
+https://github.com/n-kl/UNESCO_Site_Tracker/blob/main/whc-sites-2019.csv
+https://creativecommons.org/licenses/by-sa/4.0/
+
+166 Flag Icons illustrations by Panayiotis Lipiridis and contributors. The collection uses the 4×3 versions except for the square Swiss design. SVG references were scoped for display. Two regional symbols for Saint Pierre and Miquelon and Wallis and Futuna are Circle Flags icons by HatScripts. Symbols illustrate simplified designs and may differ in proportion, color and date from the 2020 World Factbook descriptions.
+https://github.com/lipis/flag-icons
+https://github.com/HatScripts/circle-flags
+https://github.com/iconify/icon-sets/blob/master/json/flag.json
+https://github.com/iconify/icon-sets/blob/master/json/circle-flags.json
+
+The MIT License (MIT)
+
+Copyright (c) 2013 Panayiotis Lipiridis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies
+of the Software, and to permit persons to whom the Software is furnished to do
+so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+# MIT License
+
+Copyright (c) 2026 HatScripts
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
