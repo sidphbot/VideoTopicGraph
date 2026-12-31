@@ -1,0 +1,35 @@
+1
+00:00:00,100 --> 00:00:04,723
+A passing siren, a distant planet, and rain
+on radar. What connects them?
+
+2
+00:00:05,100 --> 00:00:09,614
+The Doppler shift. Each signal reveals
+motion toward us or away from us.
+
+3
+00:00:10,100 --> 00:00:14,489
+Now try the radar yourself. The rain moves
+at twenty meters per second.
+
+4
+00:00:15,100 --> 00:00:19,760
+Turn the motion sideways. The radial speed
+drops to zero. The rain keeps moving.
+
+5
+00:00:20,100 --> 00:00:24,381
+Which idea helps explain both a wobbling
+star and that sideways rain?
+
+6
+00:00:25,100 --> 00:00:29,556
+Uncheck stellar spectra. Now only the radar
+question is one step away.
+
+7
+00:00:30,100 --> 00:00:34,066
+Open Pro in Detour. All three modes are
+unlocked in this preview.
+

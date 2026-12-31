@@ -1,0 +1,2055 @@
+[
+ {
+  "id": "s0",
+  "title": "Blue sunsets on Mars",
+  "q": "Why can a sunset look blue on Mars?",
+  "a": "On Mars, dust paints a blue halo around the setting Sun. The tiny grains scatter blue light close to the Sun’s direction while spreading warmer colors across more of the sky.",
+  "detail": "Imagine a photo with the Sun cropped out. Most of the sky could still look rusty. The blue near the Sun can fade when there’s less dust in the air.",
+  "source": "NASA Science · Martian sunsets, “So what’s with the blue twilight?”",
+  "url": "https://science.nasa.gov/solar-system/planets/mars/what-does-a-sunrise-sunset-look-like-on-mars/",
+  "links": [
+   "s9",
+   "s4",
+   "a7"
+  ],
+  "bridge": "a7",
+  "why": "See the same landscape through a camera",
+  "discovery": true
+ },
+ {
+  "id": "s1",
+  "title": "The daytime Moon",
+  "q": "How can the Moon be out in the daytime?",
+  "a": "The Moon can be above your horizon while the Sun is up. Sunlight bouncing off its surface makes it visible even against the bright daytime sky.",
+  "detail": "The Moon spends nearly as much time above the horizon during daylight as it does at night. It’s easier to overlook by day because the contrast with the surrounding sky is weaker.",
+  "source": "NASA · Astronomy Picture of the Day, Moon Near the Edge, 12 April 2025",
+  "url": "https://science.nasa.gov/image-article/apod-2025-april-12-moon-near-the-edge/",
+  "links": [
+   "s7",
+   "e8",
+   "h2"
+  ],
+  "bridge": "h2",
+  "why": "Navigate with objects in the sky",
+  "discovery": true
+ },
+ {
+  "id": "s2",
+  "title": "A star’s wobble",
+  "q": "How could a star give away a planet we cannot see?",
+  "a": "An orbiting planet tugs on its star. When that tug moves the star toward us and away again, lines in its spectrum shift back and forth. A repeating pattern can reveal a hidden companion.",
+  "detail": "Astronomers split starlight into a band of colors and track tiny changes in the positions of dark lines. This method helped reveal a planet orbiting the Sun-like star 51 Pegasi.",
+  "source": "NASA Science · How Do We Find Exoplanets? The Wobble Method",
+  "url": "https://science.nasa.gov/solar-system/skywatching/night-sky-network/may2025-night-sky-notes/",
+  "links": [
+   "s3",
+   "p4",
+   "p3"
+  ],
+  "bridge": "p3",
+  "why": "See how motion shifts a wave",
+  "discovery": true
+ },
+ {
+  "id": "s3",
+  "title": "Stellar spectra",
+  "q": "How can missing colors tell us what a star is made of?",
+  "a": "Spread starlight into a rainbow and you can find dark lines at particular wavelengths. Their pattern gives astronomers clues about the elements in the star.",
+  "detail": "Think of a barcode printed on a moving strip. The arrangement of the lines helps identify the material. Movement of the entire pattern toward red or blue can reveal the star’s motion.",
+  "source": "NASA Science · How Do We Find Exoplanets? The Wobble Method",
+  "url": "https://science.nasa.gov/solar-system/skywatching/night-sky-network/may2025-night-sky-notes/",
+  "links": [
+   "p3",
+   "s2",
+   "a3"
+  ],
+  "bridge": "a3",
+  "why": "Compare instruments with human vision",
+  "discovery": false
+ },
+ {
+  "id": "s4",
+  "title": "Rover vision",
+  "q": "Can a rover see colors that we cannot?",
+  "a": "A rover can record wavelengths our eyes miss. NASA can adjust camera colors to approximate a human view, but some filter combinations make certain colors look more intense.",
+  "detail": "In a sunset panorama from the rover Spirit, the blue near the Sun is real. The camera’s sensitivity to infrared made parts of the sky farther away look redder than a person would see.",
+  "source": "NASA Science · Martian sunsets, Spirit at Gusev crater, 19 May 2005",
+  "url": "https://science.nasa.gov/solar-system/planets/mars/what-does-a-sunrise-sunset-look-like-on-mars/",
+  "links": [
+   "s0",
+   "s5",
+   "a7"
+  ],
+  "bridge": "a7",
+  "why": "Reprocess the colors of the same view",
+  "discovery": false
+ },
+ {
+  "id": "s5",
+  "title": "Martian twilight",
+  "q": "Why can Mars glow long after the Sun disappears?",
+  "a": "Dust high above Mars can still catch sunlight when the ground below is dark. Some of that light scatters over the horizon into the night sky.",
+  "detail": "Rover images have recorded a fading glow as much as two hours after sunset. How long the light lingers helps researchers investigate how high dust reaches in the atmosphere.",
+  "source": "NASA Science · Martian sunsets, Science Behind the Scenery",
+  "url": "https://science.nasa.gov/solar-system/planets/mars/what-does-a-sunrise-sunset-look-like-on-mars/",
+  "links": [
+   "s0",
+   "s8",
+   "e8"
+  ],
+  "bridge": "e8",
+  "why": "Trace light through a different atmosphere",
+  "discovery": false
+ },
+ {
+  "id": "s6",
+  "title": "Planet transits",
+  "q": "How could a regular dip in starlight reveal a planet?",
+  "a": "A planet crossing in front of its star hides a small patch of light. Repeated dips in brightness can reveal how long the planet takes to orbit.",
+  "detail": "Viewing angle matters. Tilt the orbit enough and the planet appears to pass above or below the star. Even a large planet can then escape this particular search.",
+  "source": "NASA Science · How Do We Find Exoplanets? The Transit Method",
+  "url": "https://science.nasa.gov/solar-system/skywatching/night-sky-network/may2025-night-sky-notes/",
+  "links": [
+   "s2",
+   "s7",
+   "r8"
+  ],
+  "bridge": "r8",
+  "why": "Consider the chances of missing an event",
+  "discovery": false
+ },
+ {
+  "id": "s7",
+  "title": "Lunar phases",
+  "q": "Is Earth’s shadow responsible for a crescent Moon?",
+  "a": "The Sun usually lights half the Moon. From Earth we see a changing fraction of that bright half as the Moon orbits us. A thin visible slice forms a crescent.",
+  "detail": "At crescent phase, much of the Moon’s far side is in daylight. Earth’s shadow falls on the Moon during a lunar eclipse, a separate event from the ordinary cycle of phases.",
+  "source": "NASA Science · Top Moon Questions, “Are Moon phases caused by shadows from Earth?”",
+  "url": "https://science.nasa.gov/moon/top-moon-questions/",
+  "links": [
+   "s8",
+   "s1",
+   "s6"
+  ],
+  "bridge": "s6",
+  "why": "See a planet cross its star",
+  "discovery": false
+ },
+ {
+  "id": "s8",
+  "title": "Earthshine",
+  "q": "Why can you faintly see the dark part of a crescent Moon?",
+  "a": "Earth acts like a giant reflector. Some sunlight bounces off Earth onto the Moon’s night side, then bounces back to our eyes as a faint glow.",
+  "detail": "The illuminated crescent has a much shorter light path. Its sunlight travels straight to the Moon before reflecting toward you. The dim remainder gets an extra reflection here on Earth first.",
+  "source": "NASA Earth Observatory · Earthshine, 29 May 2014",
+  "url": "https://science.nasa.gov/earth/earth-observatory/earthshine-83782/",
+  "links": [
+   "s7",
+   "s5",
+   "a8"
+  ],
+  "bridge": "a8",
+  "why": "Compare how light reaches the eye",
+  "discovery": false
+ },
+ {
+  "id": "s9",
+  "title": "Red sunsets on Earth",
+  "q": "Why does the Sun look redder near Earth’s horizon?",
+  "a": "Near sunset, sunlight has to cross more air to reach you. More of the blue light gets scattered out of the direct beam, leaving a warmer mix of reds and yellows.",
+  "detail": "The same air that makes a clear daytime sky look blue helps the Sun look red at sunset. Dust and other tiny airborne particles can also make the colorful region spread across the sky.",
+  "source": "NASA Space Place · Why Is the Sky Blue? What makes a red sunset?",
+  "url": "https://spaceplace.nasa.gov/blue-sky/en/",
+  "links": [
+   "e8",
+   "s0",
+   "a2"
+  ],
+  "bridge": "a2",
+  "why": "Consider how context changes a color",
+  "discovery": false
+ },
+ {
+  "id": "p0",
+  "title": "Sound around corners",
+  "q": "Why can you hear someone around a corner?",
+  "a": "Sound waves spread around edges. Some of a speaker’s voice can reach you past a wall even when you have no direct view of the speaker. Physicists call this diffraction.",
+  "detail": "A reflection off another wall can also bring sound to you. Diffraction explains how a voice could still reach the hidden side of a corner even without that extra bounce.",
+  "source": "University of Illinois · LaValle, Virtual Reality, §11.1, Fig. 11.2",
+  "url": "https://msl.cs.uiuc.edu/vr/vrbook.pdf#page=165",
+  "links": [
+   "p5",
+   "p9",
+   "n7"
+  ],
+  "bridge": "n7",
+  "why": "Try following a sound that returns",
+  "discovery": true
+ },
+ {
+  "id": "p1",
+  "title": "A passing siren",
+  "q": "Why does a siren sound lower as it passes?",
+  "a": "Even a steady siren sounds higher as it approaches and lower as it recedes. The waves arrive closer together on the way in and farther apart on the way out.",
+  "detail": "Imagine the siren sending out one pulse every second. As the vehicle approaches, the second pulse starts closer to you. It has less distance to travel, shrinking the gap between arrivals.",
+  "source": "NASA Science · The Exoplanet Sky So Far, Digging into the Doppler data",
+  "url": "https://science.nasa.gov/universe/exoplanets/whats-out-there-the-exoplanet-sky-so-far/",
+  "links": [
+   "p3",
+   "p8",
+   "b7"
+  ],
+  "bridge": "b7",
+  "why": "Follow a pitch change into your ear",
+  "discovery": true
+ },
+ {
+  "id": "p2",
+  "title": "The double slit",
+  "q": "If you send one photon at a time through two slits, what builds up on the screen?",
+  "a": "Each photon leaves a single spot. In a suitable two-slit experiment, many such spots build up alternating bands of high and low counts. This is an interference pattern.",
+  "detail": "A detector can scan across the pattern and count arrivals at each position. The bands appear in the accumulated counts even when photons pass through the apparatus one at a time.",
+  "source": "UNSW Physclips · Young’s experiment with single photons, Double slit interference pattern",
+  "url": "https://www.animations.physics.unsw.edu.au/jw/light/youngs-experiment-single-photons.html",
+  "links": [
+   "p7",
+   "p9",
+   "r1"
+  ],
+  "bridge": "r1",
+  "why": "Compare a pattern with a single event",
+  "discovery": true
+ },
+ {
+  "id": "p3",
+  "title": "The Doppler effect",
+  "q": "What connects a changing siren pitch to a shift in starlight?",
+  "a": "Relative motion can change the frequency at which waves arrive. A listener hears a change in pitch. An astronomer sees a shift in the wavelengths of starlight.",
+  "detail": "For a star approaching us, a familiar feature in its spectrum shifts toward shorter, bluer wavelengths. For a receding star, it shifts toward longer, redder wavelengths. The feature need only move a tiny amount.",
+  "source": "NASA Science · The Exoplanet Sky So Far, Digging into the Doppler data",
+  "url": "https://science.nasa.gov/universe/exoplanets/whats-out-there-the-exoplanet-sky-so-far/",
+  "links": [
+   "p1",
+   "s3",
+   "e0"
+  ],
+  "bridge": "e0",
+  "why": "Use a change in frequency to measure rain",
+  "discovery": false
+ },
+ {
+  "id": "p4",
+  "title": "Radial velocity",
+  "q": "Which part of motion can a single Doppler radar measure?",
+  "a": "Picture a line from the radar to a moving target. Radial velocity measures the part of its motion along that line, toward or away from the antenna.",
+  "detail": "Take an object moving at 20 metres per second. Turn its motion 60 degrees away from the outward beam and the outward component drops to 10 metres per second. The object itself is still just as fast.",
+  "source": "National Weather Service · Radar Products, Velocity, slide 21",
+  "url": "https://www.weather.gov/media/tbw/workouts/2022jan25_ww_radarSatellite.pdf#page=21",
+  "links": [
+   "e0",
+   "s2",
+   "h7"
+  ],
+  "formula": "vᵣ = v cos θ   ·   v in m/s, θ from the outward beam",
+  "bridge": "h7",
+  "why": "Compare two ways of tracking motion",
+  "discovery": false
+ },
+ {
+  "id": "p5",
+  "title": "Bass notes",
+  "q": "Why can bass notes carry around an obstacle better than higher notes?",
+  "a": "At the same sound speed, lower notes have longer wavelengths. Long waves spread around an obstacle more readily, which can give the bass an advantage around corners.",
+  "detail": "Imagine two tones in the same air. At a sound speed of 340 metres per second, a 100 hertz tone spans 3.4 metres per cycle. A 1,000 hertz tone spans only 34 centimetres.",
+  "source": "University of Illinois · LaValle, Virtual Reality, §11.1, wavelength and diffraction",
+  "url": "https://msl.cs.uiuc.edu/vr/vrbook.pdf#page=165",
+  "links": [
+   "p8",
+   "p0",
+   "a1"
+  ],
+  "bridge": "a1",
+  "why": "Hear the same note on two instruments",
+  "discovery": false
+ },
+ {
+  "id": "p6",
+  "title": "Superposition",
+  "q": "Can two passing waves briefly make a string look still?",
+  "a": "At a point on a string, small wave displacements add. If one pulse lifts the string exactly as far as the other pushes it down, the net displacement there is zero.",
+  "detail": "A crest of three millimetres meeting a trough of two millimetres leaves a one-millimetre rise. Change the trough to three millimetres and the string reaches its resting position at that spot.",
+  "source": "Oregon State University · Wave Notes, Principle of Superposition",
+  "url": "https://boxsand.physics.oregonstate.edu/files/genphys/Media-3/Waves-and-Oscillations/standing-wave-resonance/PDF/content/content_WaveNotes.pdf#page=8",
+  "links": [
+   "p2",
+   "p8",
+   "a4"
+  ],
+  "formula": "y = y₁ + y₂   ·   small displacements at one place and time",
+  "bridge": "a4",
+  "why": "Listen to several frequencies together",
+  "discovery": false
+ },
+ {
+  "id": "p7",
+  "title": "Counting photons",
+  "q": "How can a detector turn a single photon into a measurable click?",
+  "a": "In a photomultiplier tube, a photon can knock an electron out of a surface. The tube accelerates it into another surface, freeing more electrons and building a detectable electrical pulse.",
+  "detail": "Connect the amplified output to a speaker and an arrival can produce a click. In a two-slit experiment, changing the detector’s position changes how quickly the clicks accumulate.",
+  "source": "UNSW Physclips · Young’s experiment with single photons, Single slit diffraction pattern",
+  "url": "https://www.animations.physics.unsw.edu.au/jw/light/youngs-experiment-single-photons.html",
+  "links": [
+   "p2",
+   "p9",
+   "s3"
+  ],
+  "bridge": "s3",
+  "why": "Explore another way of measuring light",
+  "discovery": false
+ },
+ {
+  "id": "p8",
+  "title": "Wavelength",
+  "q": "How can the spacing between waves tell you their frequency?",
+  "a": "Measure the distance between successive crests. Divide the wave speed by that distance to find how many complete cycles pass a stationary point each second.",
+  "detail": "Imagine waves moving six metres each second, with crests two metres apart. Three cycles pass you per second. If you double the spacing while keeping speed fixed, only one and a half cycles pass per second.",
+  "source": "University of Oregon · The relation between wavelength and frequency",
+  "url": "https://pages.uoregon.edu/soper/Light/frequency.html",
+  "links": [
+   "p1",
+   "p5",
+   "a9"
+  ],
+  "formula": "f = v / λ   ·   speed in m/s, wavelength in m, frequency in Hz",
+  "bridge": "a9",
+  "why": "Draw a picture of changing frequency",
+  "discovery": false
+ },
+ {
+  "id": "p9",
+  "title": "Single-slit diffraction",
+  "q": "What happens if you cover one slit in the photon experiment?",
+  "a": "Cover one opening and the characteristic two-slit interference bands disappear. The remaining slit still spreads the light, producing its own pattern of brighter and darker regions.",
+  "detail": "You can compare the two cases with the same apparatus. Count photons across the screen, uncover the second slit and repeat. The two-slit pattern contains additional peaks and dips within a broader spread.",
+  "source": "UNSW Physclips · Young’s experiment with single photons, Single and double slit patterns",
+  "url": "https://www.animations.physics.unsw.edu.au/jw/light/youngs-experiment-single-photons.html",
+  "links": [
+   "p6",
+   "p0",
+   "a3"
+  ],
+  "bridge": "a3",
+  "why": "Look at the range of visible wavelengths",
+  "discovery": false
+ },
+ {
+  "id": "e0",
+  "title": "Sideways rain",
+  "q": "Can rain move fast while weather radar reads zero radial speed?",
+  "a": "Yes. At the instant raindrops move exactly across a radar beam, their distance from the antenna is neither increasing nor decreasing. The radar can register zero radial speed even during fast motion.",
+  "detail": "Consider a drop moving at 20 metres per second. Turn its motion from directly away to exactly sideways. Its measured radial speed falls from 20 to zero while its actual speed stays fixed.",
+  "source": "National Weather Service · Radar Products, Velocity, slide 21",
+  "url": "https://www.weather.gov/media/tbw/workouts/2022jan25_ww_radarSatellite.pdf#page=21",
+  "links": [
+   "p4",
+   "e6",
+   "p3"
+  ],
+  "bridge": "p3",
+  "why": "Connect rain and a passing siren",
+  "discovery": true
+ },
+ {
+  "id": "e1",
+  "title": "Magnetic rocks",
+  "q": "How do rocks preserve a record of Earth’s magnetic field?",
+  "a": "As molten rock at an ocean ridge cools, it can acquire magnetization aligned with Earth’s field at that time. The solid rock can retain this direction long afterward.",
+  "detail": "At first, the lava is too hot to hold a magnetic record. As new lava cools at different times, each new belt of seafloor can record a different chapter of the field’s history.",
+  "source": "US Geological Survey · Magnetic Record of Seafloor Spreading, p. 11 of PDF",
+  "url": "https://pubs.usgs.gov/cp/41/report.pdf#page=11",
+  "links": [
+   "e3",
+   "e4",
+   "h4"
+  ],
+  "bridge": "h4",
+  "why": "Explore another natural record of the past",
+  "discovery": true
+ },
+ {
+  "id": "e2",
+  "title": "Lightning’s head start",
+  "q": "Why do we see a flash of lightning before we hear thunder?",
+  "a": "Light travels far faster than sound. A distant flash reaches your eyes almost immediately, while thunder from the same event takes several seconds to reach your ears.",
+  "detail": "Sound needs roughly five seconds to cover a mile in air. For an example three miles away, that makes about a fifteen-second gap between the flash and its first sound.",
+  "source": "National Weather Service · Understanding Lightning, Thunder, delay example",
+  "url": "https://www.weather.gov/safety/lightning-science-thunder",
+  "links": [
+   "e5",
+   "e7",
+   "b3"
+  ],
+  "bridge": "b3",
+  "why": "Follow thunder into the ear",
+  "discovery": true
+ },
+ {
+  "id": "e3",
+  "title": "Magnetic reversals",
+  "q": "Has Earth’s magnetic field always pointed the same way?",
+  "a": "Earth’s magnetic polarity has reversed many times at irregular intervals. Rocks can preserve a sequence of these changes, giving geologists a timeline to compare across different locations.",
+  "detail": "One magnetic direction alone could match many periods. A sequence of reversals is more distinctive. Geologists compare the sequence in the rocks with a dated record to estimate when they formed.",
+  "source": "US Geological Survey · Magnetic Polarity, Details",
+  "url": "https://www.usgs.gov/media/images/magneticpolrevgif",
+  "links": [
+   "e4",
+   "s3",
+   "h0"
+  ],
+  "bridge": "h0",
+  "why": "Look for a date preserved in the ground",
+  "discovery": false
+ },
+ {
+  "id": "e4",
+  "title": "Seafloor spreading",
+  "q": "Where do the matching magnetic stripes on the ocean floor come from?",
+  "a": "As plates separate along an ocean ridge, fresh rock forms in the gap. Older rock moves away on both sides, carrying its magnetic record with it.",
+  "detail": "Imagine a single band splitting down the middle. Fresh lava fills the space between the halves. If Earth’s magnetic field has reversed, the new central band records the opposite polarity from its two neighbors.",
+  "source": "US Geological Survey · Magnetic Record of Seafloor Spreading, p. 11 of PDF",
+  "url": "https://pubs.usgs.gov/cp/41/report.pdf#page=11",
+  "links": [
+   "e3",
+   "e1",
+   "g2"
+  ],
+  "bridge": "g2",
+  "why": "Put the ocean floor on a flat map",
+  "discovery": false
+ },
+ {
+  "id": "e5",
+  "title": "Thunder’s shock wave",
+  "q": "How can a flash of lightning produce a shock wave?",
+  "a": "Lightning rapidly heats the air along its path. As that air expands, it compresses the cooler air around it. The resulting pressure wave travels outward as thunder.",
+  "detail": "Think of a long line of sudden pushes on the surrounding air. Each section of the lightning channel launches a disturbance, so the sound reaching you can come from many parts of the same flash.",
+  "source": "National Weather Service · JetStream, The Sound of Thunder, opening section",
+  "url": "https://www.weather.gov/source/zhu/ZHU_Training_Page/lightning_stuff/lightning2/thunder.html",
+  "links": [
+   "e7",
+   "p0",
+   "r4"
+  ],
+  "bridge": "r4",
+  "why": "Explore how moving things disturb air",
+  "discovery": false
+ },
+ {
+  "id": "e6",
+  "title": "Radar reflectivity",
+  "q": "What does a bright patch on a radar reflectivity map measure?",
+  "a": "A weather radar sends out energy and listens for echoes. Reflectivity describes the strength of the returning signal. The velocity display answers a different question about motion.",
+  "detail": "A strong echo can come from a region where almost nothing moves toward the antenna. To read a storm, ask which map shows the strength of the echo and which shows movement along the beam.",
+  "source": "National Weather Service · Radar Products, Reflectivity and Velocity, slides 15 and 21",
+  "url": "https://www.weather.gov/media/tbw/workouts/2022jan25_ww_radarSatellite.pdf#page=15",
+  "links": [
+   "e0",
+   "e9",
+   "n7"
+  ],
+  "bridge": "n7",
+  "why": "Compare radar with an animal’s echoes",
+  "discovery": false
+ },
+ {
+  "id": "e7",
+  "title": "Rolling thunder",
+  "q": "Why can a brief flash produce a long rumble?",
+  "a": "A bolt stretches across the sky. Sound from its nearest section arrives first, followed by sounds from more distant sections. Together they can turn one flash into a rolling rumble.",
+  "detail": "Picture the bolt as a row of loudspeakers firing together at different distances. Even if every speaker starts at once, the farthest one reaches your ears last.",
+  "source": "National Weather Service · Understanding Lightning, Thunder, lightning channel",
+  "url": "https://www.weather.gov/safety/lightning-science-thunder",
+  "links": [
+   "e2",
+   "p8",
+   "a9"
+  ],
+  "bridge": "a9",
+  "why": "Picture sound across time",
+  "discovery": false
+ },
+ {
+  "id": "e8",
+  "title": "Blue skies",
+  "q": "Why does Earth’s clear sky look blue away from the Sun?",
+  "a": "Air molecules scatter sunlight in many directions. They scatter short blue wavelengths more readily than longer red ones, so blue light reaches your eyes from across the sky.",
+  "detail": "Look at a clear sky overhead and compare it with the horizon. Light coming from near the horizon passes through more air and can scatter repeatedly. That part of the sky often looks paler.",
+  "source": "NASA Space Place · Why Is the Sky Blue? Scattering and the horizon",
+  "url": "https://spaceplace.nasa.gov/blue-sky/en/",
+  "links": [
+   "s9",
+   "s0",
+   "a3"
+  ],
+  "bridge": "a3",
+  "why": "See how the eye interprets light",
+  "discovery": false
+ },
+ {
+  "id": "e9",
+  "title": "Radar layers",
+  "q": "Why might a weather map show rain that never reaches the ground?",
+  "a": "A radar can detect precipitation high in a cloud. Some of it can evaporate while falling, so a strong echo overhead need not mean rain at street level.",
+  "detail": "A composite map selects the strongest return across several scan angles. A lower scan may show a weaker echo or none at the same location. Comparing the layers helps explain such differences.",
+  "source": "National Weather Service · Base vs. Composite Reflectivity, slides 18–20",
+  "url": "https://www.weather.gov/media/tbw/workouts/2022jan25_ww_radarSatellite.pdf#page=18",
+  "links": [
+   "e6",
+   "c5",
+   "h9"
+  ],
+  "bridge": "h9",
+  "why": "Compare probing the sky with sounding the ocean",
+  "discovery": false
+ },
+ {
+  "id": "c0",
+  "title": "Face detection",
+  "q": "How does a camera find a face in a crowd?",
+  "a": "A face detector can scan an image with a trained model and return a box around each likely face. Some models also locate features such as eyes and the nose.",
+  "detail": "Google’s MediaPipe detector can work on a still photo or successive camera frames. Its outputs tell you where a face appears in the picture. The box itself tells you nothing about the person’s name.",
+  "source": "Google AI Edge · MediaPipe Face Detector, Overview and outputs",
+  "url": "https://ai.google.dev/edge/mediapipe/solutions/vision/face_detector",
+  "links": [
+   "c6",
+   "c7",
+   "b1"
+  ],
+  "bridge": "b1",
+  "why": "Compare detection with remembering a person",
+  "discovery": true
+ },
+ {
+  "id": "c1",
+  "title": "Fastest routes",
+  "q": "How does a maps app decide which road is fastest?",
+  "a": "A maps app can compare likely travel times across routes. Google Maps combines recent traffic information with historical patterns to predict how busy each road may be when you arrive.",
+  "detail": "A shortcut past a school might be clear when you leave home and crowded by the time you reach it. A useful prediction looks ahead to that point in your trip.",
+  "source": "Google Maps 101 · Predicting traffic and selecting routes",
+  "url": "https://blog.google/products-and-platforms/products/maps/google-maps-101-how-ai-helps-predict-traffic-and-determine-routes/",
+  "links": [
+   "c3",
+   "c4",
+   "h2"
+  ],
+  "bridge": "h2",
+  "why": "Find a route without electronics",
+  "discovery": true
+ },
+ {
+  "id": "c2",
+  "title": "Learning shortcuts",
+  "q": "Can a neural network get the answer right for the wrong reason?",
+  "a": "Yes. An image classifier can use surface texture as a shortcut for object shape. When both clues agree, a correct answer can hide which clue actually drove the choice.",
+  "detail": "Researchers gave people and several ImageNet-trained networks images with conflicting shape and texture cues. The networks tested leaned more toward texture than people did. That result applies to those models and conditions.",
+  "source": "Geirhos et al. · ImageNet-trained CNNs are biased towards texture, abstract",
+  "url": "https://arxiv.org/abs/1811.12231",
+  "links": [
+   "c8",
+   "c9",
+   "a2"
+  ],
+  "bridge": "a2",
+  "why": "Compare two different kinds of visual error",
+  "discovery": true
+ },
+ {
+  "id": "c3",
+  "title": "Roads as graphs",
+  "q": "What does a traffic jam look like to a graph neural network?",
+  "a": "In one DeepMind traffic model, each stretch of road becomes a node. Links connect adjoining stretches. Nodes pass information to their neighbors to help predict travel times.",
+  "detail": "A queue on a side road can matter to an intersection on your route. Connecting adjacent roads lets the model consider traffic off the route as well as traffic directly ahead.",
+  "source": "Google DeepMind · Traffic prediction with advanced Graph Neural Networks, road graph",
+  "url": "https://deepmind.google/blog/traffic-prediction-with-advanced-graph-neural-networks/",
+  "links": [
+   "c4",
+   "c5",
+   "g9"
+  ],
+  "bridge": "g9",
+  "why": "Trace the shape of a transport network",
+  "discovery": false
+ },
+ {
+  "id": "c4",
+  "title": "Route cost",
+  "q": "Can a route with more turns still be the shortest path?",
+  "a": "Yes, if you measure the path by total travel time. Give each road segment a cost in minutes, add the costs along each route and compare the totals.",
+  "detail": "A direct trip taking nine minutes loses to three legs taking two minutes each. With fixed, nonnegative costs, Dijkstra’s algorithm can find a path with the lowest total cost.",
+  "source": "Cornell CS 2110 · Lecture 23, Dijkstra’s algorithm and weighted graphs",
+  "url": "https://courses.cs.cornell.edu/courses/cs2110/2026sp/lectures/lec23/",
+  "links": [
+   "c1",
+   "c3",
+   "m6"
+  ],
+  "formula": "2 + 2 + 2 = 6 minutes, assuming fixed costs and no extra delays",
+  "bridge": "m6",
+  "why": "Explore choosing between competing goals",
+  "discovery": false
+ },
+ {
+  "id": "c5",
+  "title": "Traffic forecasts",
+  "q": "Why can a map predict a traffic jam that hasn’t started yet?",
+  "a": "Some roads slow down at similar times on many days. A traffic model can combine those recurring patterns with current conditions to forecast the next part of your trip.",
+  "detail": "If working hours change across a city, older patterns can become misleading. In 2020, Google described giving more weight to recent weeks as travel patterns shifted rapidly.",
+  "source": "Google Maps 101 · Predicting traffic with machine learning and history",
+  "url": "https://blog.google/products-and-platforms/products/maps/google-maps-101-how-ai-helps-predict-traffic-and-determine-routes/",
+  "links": [
+   "c3",
+   "c9",
+   "m1"
+  ],
+  "bridge": "m1",
+  "why": "Compare predicted time with perceived time",
+  "discovery": false
+ },
+ {
+  "id": "c6",
+  "title": "Facial keypoints",
+  "q": "What can six dots tell a camera about a face?",
+  "a": "A face box tells you roughly where to look. A set of points can also locate individual features inside the image, such as the eyes, mouth and nose tip.",
+  "detail": "MediaPipe’s example uses six markers. Count two eyes, one nose tip, one mouth and one point near each ear. A detector can return those positions alongside a rectangle.",
+  "source": "Google AI Edge · MediaPipe Face Detector, facial key points and outputs",
+  "url": "https://ai.google.dev/edge/mediapipe/solutions/vision/face_detector",
+  "links": [
+   "c0",
+   "s4",
+   "b1"
+  ],
+  "bridge": "b1",
+  "why": "Move from landmarks to memory",
+  "discovery": false
+ },
+ {
+  "id": "c7",
+  "title": "Detection thresholds",
+  "q": "Why might a face box disappear after one setting changes?",
+  "a": "A detector can assign each candidate a confidence score. Increase the minimum accepted score and the app can hide a box even if the image stays exactly the same.",
+  "detail": "Imagine a proposed face with a score of 0.62. A cutoff of 0.50 lets it through. A cutoff of 0.70 rejects the same proposal. The numbers here illustrate the rule.",
+  "source": "Google AI Edge · MediaPipe Face Detector, minDetectionConfidence",
+  "url": "https://ai.google.dev/edge/mediapipe/solutions/vision/face_detector",
+  "links": [
+   "c0",
+   "c2",
+   "r8"
+  ],
+  "formula": "Accept a candidate if score ≥ cutoff, both on a 0–1 scale",
+  "bridge": "r8",
+  "why": "Look at the chance of a miss",
+  "discovery": false
+ },
+ {
+  "id": "c8",
+  "title": "Conflicting clues",
+  "q": "How could you test whether a model sees a shape or a texture?",
+  "a": "Give the model an image where the outline suggests one object and the surface pattern suggests another. Which cue wins when the two disagree?",
+  "detail": "Imagine a cat silhouette filled with elephant skin. A cat answer follows the shape. An elephant answer follows the texture. Researchers repeat such tests across many images to look for a pattern.",
+  "source": "Geirhos et al. · Shape and texture cue conflicts, abstract",
+  "url": "https://arxiv.org/abs/1811.12231",
+  "links": [
+   "c2",
+   "c9",
+   "a2"
+  ],
+  "bridge": "a2",
+  "why": "Test another conflict between visual clues",
+  "discovery": false
+ },
+ {
+  "id": "c9",
+  "title": "Training examples",
+  "q": "Can a model learn to rely on a different clue without a redesign?",
+  "a": "Yes. In one experiment, researchers trained the same kind of neural network on differently styled images. With that change, the model learned to rely more on shape.",
+  "detail": "The researchers used a network design called ResNet-50. Comparing training on ImageNet with training on Stylized-ImageNet showed how the choice of examples can influence which visual clues become useful.",
+  "source": "Geirhos et al. · ResNet-50 and Stylized-ImageNet, abstract",
+  "url": "https://arxiv.org/abs/1811.12231",
+  "links": [
+   "c2",
+   "s4",
+   "b5"
+  ],
+  "bridge": "b5",
+  "why": "Contrast training with human recall",
+  "discovery": false
+ },
+ {
+  "id": "b0",
+  "title": "Your name in a crowd",
+  "q": "Why do I hear my name in a noisy room?",
+  "a": "Your own name can briefly capture attention even when you’re following another voice. A laboratory test shows how easily this moment can also pass unnoticed.",
+  "detail": "People repeated one message while ignoring another. When the second message included their own name, 29% reported hearing it. Those who noticed also stumbled more often over the words they were trying to repeat.",
+  "source": "Röer & Cowan, 2021 · Selective listening replication, abstract",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/32833466/",
+  "links": [
+   "b4",
+   "b1",
+   "p0"
+  ],
+  "bridge": "p0",
+  "why": "Follow a voice around a corner",
+  "discovery": true
+ },
+ {
+  "id": "b1",
+  "title": "Faces and names",
+  "q": "How do researchers test whether we recognize faces better than names?",
+  "a": "They give both the same memory test. After studying unfamiliar faces and names, people decide which ones they’ve seen before. In three experiments, names had the edge.",
+  "detail": "That advantage appeared even when researchers reused the exact photos. It disappeared for familiar people. Recognizing someone at a party while struggling to supply a name poses a different challenge.",
+  "source": "Burton et al., 2019 · Recognition memory for names and faces, abstract",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/30369295/",
+  "links": [
+   "b5",
+   "b0",
+   "c0"
+  ],
+  "bridge": "c0",
+  "why": "Compare recognizing a name with finding a face",
+  "discovery": true
+ },
+ {
+  "id": "b2",
+  "title": "Your recorded voice",
+  "q": "Why does my recorded voice sound like someone else?",
+  "a": "When you speak, your ears receive sound through the air and vibrations through your skull. A loudspeaker plays back the airborne part, changing the mix you hear.",
+  "detail": "Both routes reach the cochlea in your inner ear. Vibrations through the temporal bone can reach it directly. That helps explain why you can still hear yourself speaking with your ears covered.",
+  "source": "University of Tokyo · Q11, air and bone transmission",
+  "url": "https://www.u-tokyo.ac.jp/focus/en/features/z1304_00237.html",
+  "links": [
+   "b3",
+   "a4",
+   "p1"
+  ],
+  "bridge": "p1",
+  "why": "Explore a different change in sound",
+  "discovery": true
+ },
+ {
+  "id": "b3",
+  "title": "The middle ear",
+  "q": "What do the three tiny bones behind my eardrum do?",
+  "a": "They pass on and amplify vibrations from your eardrum. The last bone transfers that motion to the fluid-filled cochlea in your inner ear.",
+  "detail": "The three bones are called the malleus, incus and stapes. Trace the journey of a spoken word and you’ll find a wave in air, movement in bone and then ripples in fluid.",
+  "source": "NIH NIDCD · How Do We Hear? Steps 1–4",
+  "url": "https://www.nidcd.nih.gov/health/how-do-we-hear",
+  "links": [
+   "b6",
+   "b2",
+   "p8"
+  ],
+  "bridge": "p8",
+  "why": "Trace the wave before it reaches your ear",
+  "discovery": false
+ },
+ {
+  "id": "b4",
+  "title": "Selective attention",
+  "q": "Can an odd word steal attention as easily as your name?",
+  "a": "In one listening study, a surprising word in an ignored sentence rarely caught listeners’ attention. A personally relevant word, their name, broke through more often.",
+  "detail": "Researchers checked two clues. They asked what listeners noticed and counted mistakes in a simultaneous speaking task. Unexpected words produced little evidence of disruption on either measure.",
+  "source": "Röer & Cowan, 2021 · Selective listening replication, abstract",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/32833466/",
+  "links": [
+   "b0",
+   "a0",
+   "c2"
+  ],
+  "bridge": "c2",
+  "why": "Compare the clues people and models use",
+  "discovery": false
+ },
+ {
+  "id": "b5",
+  "title": "Recall and recognition",
+  "q": "Why can a name look familiar when I couldn’t think of it?",
+  "a": "Picking a familiar name from a list tests recognition. Producing the name without seeing it tests recall. The two tasks give memory different amounts of help.",
+  "detail": "Imagine meeting an old classmate. Their face is right there to recognize. To make a fair comparison, you could offer several printed names and ask which one looks familiar, too.",
+  "source": "Burton et al., 2019 · Comparing recognition with recall, abstract",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/30369295/",
+  "links": [
+   "b1",
+   "b4",
+   "h1"
+  ],
+  "bridge": "h1",
+  "why": "Decode a message using familiar clues",
+  "discovery": false
+ },
+ {
+  "id": "b6",
+  "title": "Hearing’s hair cells",
+  "q": "How does a vibration become an electrical signal in the ear?",
+  "a": "Sound moves tiny sensory cells inside the cochlea. Bending the hairlike projections on these cells opens channels, allowing charged particles to flow in.",
+  "detail": "The projections are called stereocilia. They bend as the cells ride a traveling wave. The resulting electrical response helps send information about the sound along the auditory nerve toward your brain.",
+  "source": "NIH NIDCD · How Do We Hear? Steps 4–6",
+  "url": "https://www.nidcd.nih.gov/health/how-do-we-hear",
+  "links": [
+   "b7",
+   "b8",
+   "e5"
+  ],
+  "bridge": "e5",
+  "why": "Follow a pressure wave from a storm",
+  "discovery": false
+ },
+ {
+  "id": "b7",
+  "title": "A map of pitch",
+  "q": "Where does a high note land inside the ear?",
+  "a": "Different parts of the spiral-shaped cochlea respond best to different pitches. High notes mainly stimulate cells near the entrance, low notes farther inside.",
+  "detail": "Think of a baby’s high cry and the deep bark of a big dog. Both set fluid in motion, but the strongest responses occur in different places along the same flexible membrane.",
+  "source": "NIH NIDCD · How Do We Hear? Step 4",
+  "url": "https://www.nidcd.nih.gov/health/how-do-we-hear",
+  "links": [
+   "a6",
+   "n7",
+   "p1"
+  ],
+  "bridge": "p1",
+  "why": "Hear a changing pitch in the street",
+  "discovery": false
+ },
+ {
+  "id": "b8",
+  "title": "The sense of balance",
+  "q": "How can my ears tell when my head turns?",
+  "a": "Three fluid-filled loops in each inner ear detect rotations. As your head begins to turn, fluid shifts relative to the loops and bends tiny sensory structures.",
+  "detail": "These semicircular canals point in roughly perpendicular directions. Inside each, a flexible structure catches the moving fluid like a sail. The brain combines these signals with information from your eyes, muscles and skin.",
+  "source": "NIH NIDCD · Balance Disorders, balance and the vestibular system",
+  "url": "https://www.nidcd.nih.gov/health/balance-disorders",
+  "links": [
+   "b6",
+   "n1",
+   "r0"
+  ],
+  "bridge": "r0",
+  "why": "See what rotation does to a ball",
+  "discovery": false
+ },
+ {
+  "id": "b9",
+  "title": "The body clock",
+  "q": "How does daylight help different organs keep time?",
+  "a": "Light reaching your eyes helps set a master clock in your brain. That clock coordinates daily rhythms in organs and tissues throughout your body.",
+  "detail": "The master clock is a group of nerve cells called the suprachiasmatic nucleus. It helps regulate melatonin production. Plants have daily rhythms too, although they keep time without a brain.",
+  "source": "NIH NIGMS · Circadian Rhythms, how rhythms are controlled",
+  "url": "https://nigms.nih.gov/education/fact-sheets/Pages/circadian-rhythms",
+  "links": [
+   "n2",
+   "a3",
+   "s1"
+  ],
+  "bridge": "s1",
+  "why": "Follow the rhythm of daylight",
+  "discovery": false
+ },
+ {
+  "id": "n0",
+  "title": "Octopus camouflage",
+  "q": "How does an octopus change its appearance?",
+  "a": "Tiny muscles spread or shrink sacs of pigment in its skin, changing the visible pattern. An octopus can also raise bumps to imitate rough surroundings.",
+  "detail": "Each pigment unit is called a chromatophore. Pulling on its elastic sac exposes more color. Separate projections called papillae can make the surface resemble anything from a smooth patch to jagged coral.",
+  "source": "Smithsonian Ocean · How Octopuses and Squids Change Color, camouflage",
+  "url": "https://ocean.si.edu/ocean-life/invertebrates/how-octopuses-and-squids-change-color",
+  "links": [
+   "n3",
+   "n4",
+   "a2"
+  ],
+  "bridge": "a2",
+  "why": "See how surroundings change what you see",
+  "discovery": true
+ },
+ {
+  "id": "n1",
+  "title": "Sleeping on a perch",
+  "q": "How do birds sleep on a branch without falling?",
+  "a": "In sleeping European starlings, researchers found a surprising balancing act. Each foot draped over the perch like a saddle, with weight resting on its central pad.",
+  "detail": "On a narrow perch, the birds kept much of each toe relaxed and made occasional adjustments. The researchers saw more active gripping by day. Other species and branch sizes could tell a different story.",
+  "source": "Galton & Shepherd · European starling perching study, abstract",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/22539208/",
+  "links": [
+   "b8",
+   "b9",
+   "r5"
+  ],
+  "bridge": "r5",
+  "why": "Consider the forces behind balance",
+  "discovery": true
+ },
+ {
+  "id": "n2",
+  "title": "Following the Sun",
+  "q": "How does a sunflower keep track of the Sun?",
+  "a": "Young sunflowers turn by growing unevenly. An internal clock and the direction of light help one side of the stem grow faster, bending the plant.",
+  "detail": "Researchers marked stems with ink dots and filmed them. The gaps widened faster on the east side by day, bending the plant west. At night the west side grew faster, turning it back east.",
+  "source": "UC Davis · Sunflowers Move by the Clock, growth measurements",
+  "url": "https://www.ucdavis.edu/news/sunflowers-move-clock",
+  "links": [
+   "n5",
+   "n6",
+   "s7"
+  ],
+  "bridge": "s7",
+  "why": "Compare two cycles linked to sunlight",
+  "discovery": true
+ },
+ {
+  "id": "n3",
+  "title": "Living mirrors",
+  "q": "How can skin look metallic without metallic paint?",
+  "a": "Some squid and octopuses have stacks of tiny reflecting plates in cells called iridophores. These create shimmering colors such as silver, green and blue.",
+  "detail": "Pigment sacs change how much color shows. Reflective structures add a second effect by redirecting incoming light. Other cells called leucophores scatter light from the surroundings, helping an animal blend in.",
+  "source": "Smithsonian Ocean · How Octopuses and Squids Change Color, reflecting plates",
+  "url": "https://ocean.si.edu/ocean-life/invertebrates/how-octopuses-and-squids-change-color",
+  "links": [
+   "a3",
+   "n0",
+   "s8"
+  ],
+  "bridge": "s8",
+  "why": "Follow reflected light across space",
+  "discovery": false
+ },
+ {
+  "id": "n4",
+  "title": "Warning colors",
+  "q": "Why would an animal good at hiding suddenly stand out?",
+  "a": "Color can also send a warning. A threatened blue-ringed octopus can display conspicuous, shimmering blue circles against darker patches of skin.",
+  "detail": "A disguise can make an animal hard to spot. A warning display can make the same animal easy to notice. The little octopus in this example carries powerful venom.",
+  "source": "Smithsonian Ocean · How Octopuses and Squids Change Color, warning displays",
+  "url": "https://ocean.si.edu/ocean-life/invertebrates/how-octopuses-and-squids-change-color",
+  "links": [
+   "n8",
+   "n9",
+   "c8"
+  ],
+  "bridge": "c8",
+  "why": "Investigate how a cue is interpreted",
+  "discovery": false
+ },
+ {
+  "id": "n5",
+  "title": "A plant’s inner clock",
+  "q": "Can a sunflower keep turning under a lamp that stays still?",
+  "a": "Yes, for a while. When researchers moved young sunflowers under fixed overhead lighting, the stems kept swinging back and forth for several days.",
+  "detail": "With lamps simulating a moving sun, the plants tracked a cycle near 24 hours more reliably than one near 30 hours. That difference points to an internal sense of timing.",
+  "source": "UC Davis · Sunflowers Move by the Clock, growth chamber tests",
+  "url": "https://www.ucdavis.edu/news/sunflowers-move-clock",
+  "links": [
+   "b9",
+   "n2",
+   "s1"
+  ],
+  "bridge": "s1",
+  "why": "Connect body clocks to the sky",
+  "discovery": false
+ },
+ {
+  "id": "n6",
+  "title": "Warm flower heads",
+  "q": "Why do so many mature sunflowers face east?",
+  "a": "As growth slows, mature flower heads tend to settle facing sunrise. East-facing heads warmed sooner in a field experiment and attracted more pollinating insects.",
+  "detail": "Researchers turned some pots west, then compared flower temperatures with an infrared camera. Warming the west-facing flowers brought more visitors back, suggesting that morning warmth helps explain the difference.",
+  "source": "UC Davis · Sunflowers Move by the Clock, Why face the sun?",
+  "url": "https://www.ucdavis.edu/news/sunflowers-move-clock",
+  "links": [
+   "n2",
+   "f0",
+   "s9"
+  ],
+  "bridge": "s9",
+  "why": "Look at sunlight low on the horizon",
+  "discovery": false
+ },
+ {
+  "id": "n7",
+  "title": "Echolocation",
+  "q": "How can a bat find a flying insect in the dark?",
+  "a": "Many bats call at frequencies above our hearing range and listen for echoes. When an insect comes within reach, a hunting bat can speed up its calls.",
+  "detail": "That rapid sequence is known as a feeding buzz. Each returning echo supplies another clue about where the insect is, helping the bat close in on a moving target.",
+  "source": "US National Park Service · Echolocation, feeding buzz",
+  "url": "https://www.nps.gov/subjects/bats/echolocation.htm",
+  "links": [
+   "a9",
+   "b7",
+   "e6"
+  ],
+  "bridge": "e6",
+  "why": "Compare a bat with radar",
+  "discovery": false
+ },
+ {
+  "id": "n8",
+  "title": "Jet propulsion",
+  "q": "How can an octopus launch itself backward?",
+  "a": "It pushes water out through a funnel. Powerful muscles squeeze water from a cavity inside the body, propelling the animal in the opposite direction.",
+  "detail": "Many octopuses that live on the seabed save this burst of speed for escapes. To travel along the bottom, they often walk using their arms instead.",
+  "source": "Smithsonian Ocean · Cephalopods, movement and jet propulsion",
+  "url": "https://ocean.si.edu/ocean-life/invertebrates/octopuses-squids-and-relatives",
+  "links": [
+   "n0",
+   "n4",
+   "r4"
+  ],
+  "bridge": "r4",
+  "why": "Compare moving through water and air",
+  "discovery": false
+ },
+ {
+  "id": "n9",
+  "title": "Two signals at once",
+  "q": "Can one squid send different signals to two neighbors at the same time?",
+  "a": "A male Caribbean reef squid can show different colors on opposite sides of its body, directing one display toward a female and another toward a rival.",
+  "detail": "A red display can attract a female, while a white one discourages another male. Two animals looking at the same squid from opposite sides could see very different patterns.",
+  "source": "Smithsonian Ocean · How Octopuses and Squids Change Color, communication",
+  "url": "https://ocean.si.edu/ocean-life/invertebrates/how-octopuses-and-squids-change-color",
+  "links": [
+   "n4",
+   "n3",
+   "b4"
+  ],
+  "bridge": "b4",
+  "why": "Follow one signal among many",
+  "discovery": false
+ },
+ {
+  "id": "f0",
+  "title": "Mint’s cooling effect",
+  "q": "Why does mint feel cold?",
+  "a": "Menthol in mint activates a sensor called TRPM8 that also responds to cooling. A mint sweet can therefore trigger a cold sensation at room temperature.",
+  "detail": "Menthol shifts the temperature at which some sensory cells respond. They can start signaling cold at a warmer temperature than usual. The feeling alone tells you little about the actual temperature of the sweet.",
+  "source": "NCBI Bookshelf · The Cold and Menthol Receptor, chapter 13",
+  "url": "https://www.ncbi.nlm.nih.gov/books/NBK5238/",
+  "links": [
+   "f3",
+   "f8",
+   "a2"
+  ],
+  "bridge": "a2",
+  "why": "Compare what you sense with what you measure",
+  "discovery": true
+ },
+ {
+  "id": "f1",
+  "title": "Onion tears",
+  "q": "Why do onions make you cry?",
+  "a": "Cutting an onion breaks open cells and mixes compounds that were stored separately. A reaction releases an airborne irritant that makes your eyes water.",
+  "detail": "Inside an intact onion, an enzyme and sulfur-containing compounds occupy separate compartments. When they meet, the resulting chemistry can irritate nerve endings in the eye. Tears help flush the irritant away.",
+  "source": "UW–Madison · Curiosities, why cutting onions causes tears",
+  "url": "https://news.wisc.edu/curiosities-why-do-onions-make-us-cry-when-we-cut-them/",
+  "links": [
+   "f8",
+   "f5",
+   "b6"
+  ],
+  "bridge": "b6",
+  "why": "Explore a different kind of sensory cell",
+  "discovery": true
+ },
+ {
+  "id": "f2",
+  "title": "Smell and flavor",
+  "q": "Why does a blocked nose make food taste different?",
+  "a": "Chewing releases aromas that travel from the back of your mouth into your nose. When congestion blocks that route, much of a food’s distinctive flavor disappears.",
+  "detail": "You might still detect sweetness in a pear and an apple. Telling the two apart by flavor also draws on smell, texture and temperature, all of which contribute to the experience of eating.",
+  "source": "NIH NIDCD · Taste Disorders, how taste works",
+  "url": "https://www.nidcd.nih.gov/health/taste-disorders",
+  "links": [
+   "f5",
+   "f4",
+   "a8"
+  ],
+  "bridge": "a8",
+  "why": "Compare sensory information across the senses",
+  "discovery": true
+ },
+ {
+  "id": "f3",
+  "title": "The heat of chili",
+  "q": "How can a cold bowl of salsa feel hot?",
+  "a": "Chilies contain capsaicin, a substance that activates a sensor called TRPV1. The same sensor responds to heat intense enough to feel painful.",
+  "detail": "A chemical in the salsa and a high temperature can both start a signal through this channel. That overlap explains how a burning sensation can arise from food straight out of the refrigerator.",
+  "source": "Nobel Assembly · 2021 medicine prize, TRPV1 and Figure 1",
+  "url": "https://www.nobelprize.org/uploads/2021/10/advanced-medicine-2021.pdf",
+  "links": [
+   "f0",
+   "f8",
+   "c7"
+  ],
+  "bridge": "c7",
+  "why": "Explore how a threshold changes a response",
+  "discovery": false
+ },
+ {
+  "id": "f4",
+  "title": "Taste buds",
+  "q": "Are all your taste buds on your tongue?",
+  "a": "Taste buds also sit on the roof of the mouth and along the throat. Each contains groups of sensory cells that respond to molecules from food and drink.",
+  "detail": "As you chew, released molecules stimulate these cells. Messages travel to the brain along three specialized nerves. That chain of events turns contact with a food into a recognizable taste.",
+  "source": "NIH NIDCD · Taste Disorders, gustatory cells and nerves",
+  "url": "https://www.nidcd.nih.gov/health/taste-disorders",
+  "links": [
+   "f6",
+   "f7",
+   "b6"
+  ],
+  "bridge": "b6",
+  "why": "Compare taste and hearing receptors",
+  "discovery": false
+ },
+ {
+  "id": "f5",
+  "title": "The code for smell",
+  "q": "How can a nose recognize more smells than it has receptor types?",
+  "a": "An odor molecule can stimulate several kinds of receptors. The brain identifies a smell using the pattern of signals that these receptors produce together.",
+  "detail": "Imagine three lights that can switch on in different combinations. Each pattern can stand for something different. Likewise, a single odor can activate a combination of sensory neurons high inside the nose.",
+  "source": "NIH NIDCD · Smell Disorders, olfactory neurons and receptors",
+  "url": "https://www.nidcd.nih.gov/health/smell-disorders",
+  "links": [
+   "a3",
+   "f2",
+   "c0"
+  ],
+  "bridge": "c0",
+  "why": "Explore recognition in another system",
+  "discovery": false
+ },
+ {
+  "id": "f6",
+  "title": "The tongue map",
+  "q": "Is the tip of your tongue reserved for sweetness?",
+  "a": "No. Cells sensitive to different tastes are scattered across the tongue. The familiar classroom diagram with a separate territory for each taste is misleading.",
+  "detail": "A taste cell can still be selective even when its neighbors respond to different tastes. Picture several kinds of sensors sharing one neighborhood on the tongue.",
+  "source": "NIH NIDCD · Taste Disorders, tongue regions",
+  "url": "https://www.nidcd.nih.gov/health/taste-disorders",
+  "links": [
+   "f4",
+   "f7",
+   "g2"
+  ],
+  "bridge": "g2",
+  "why": "Investigate another misleading map",
+  "discovery": false
+ },
+ {
+  "id": "f7",
+  "title": "Umami",
+  "q": "What links the taste of broth and some cheeses?",
+  "a": "Both can contain glutamate, which gives food a savory quality called umami. It belongs alongside sweet, sour, salty and bitter among the basic tastes.",
+  "detail": "“Savory” describes just one part of a mouthful of broth. Its aroma, temperature and texture combine with that taste to produce a much more specific experience.",
+  "source": "NIH NIDCD · Taste Disorders, basic taste qualities and flavor",
+  "url": "https://www.nidcd.nih.gov/health/taste-disorders",
+  "links": [
+   "f9",
+   "f4",
+   "m2"
+  ],
+  "bridge": "m2",
+  "why": "Compare sensory judgments with choices",
+  "discovery": false
+ },
+ {
+  "id": "f8",
+  "title": "Chemical sensations",
+  "q": "What do watery eyes from onions and a cool mint have in common?",
+  "a": "Both involve the common chemical sense. Nerve endings on moist surfaces in your eyes, nose, mouth and throat respond to chemicals you encounter.",
+  "detail": "A mint can have a recognizable smell, a sweet taste and a cooling sensation at the same time. Different types of sensory signals contribute to those three parts of the experience.",
+  "source": "NIH NIDCD · Smell Disorders, common chemical sense",
+  "url": "https://www.nidcd.nih.gov/health/smell-disorders",
+  "links": [
+   "f1",
+   "f0",
+   "n4"
+  ],
+  "bridge": "n4",
+  "why": "Explore another kind of warning",
+  "discovery": false
+ },
+ {
+  "id": "f9",
+  "title": "The sound of crunch",
+  "q": "Can a louder crunch make a potato chip seem fresher?",
+  "a": "In a listening experiment, people rated chips as crisper and fresher when researchers turned up the sounds participants heard as they bit down.",
+  "detail": "Even boosting just the higher frequencies of the crunch changed the ratings. The experiment measured how fresh the chips seemed to the people eating them. It couldn’t tell how long a chip had been stored.",
+  "source": "Zampini & Spence, 2004 · Potato chip sound study, abstract",
+  "url": "https://onlinelibrary.wiley.com/doi/10.1111/j.1745-459x.2004.080403.x",
+  "links": [
+   "a5",
+   "a0",
+   "m1"
+  ],
+  "bridge": "m1",
+  "why": "Compare experience with measurement",
+  "discovery": false
+ },
+ {
+  "id": "a0",
+  "title": "The laugh track",
+  "q": "Can recorded laughter change how funny a joke seems?",
+  "a": "Yes, for the jokes tested in one study. Adults rated a set of corny jokes funnier with laughter added. Spontaneous laughs had a stronger effect than staged ones.",
+  "detail": "A comedian recorded 40 jokes. Each punchline got two versions of audience laughter, and researchers compared ratings with a baseline. The result leaves room for your own very different verdict on a particular joke.",
+  "source": "UCL · 2019 study of recorded laughter and humor ratings",
+  "url": "https://www.ucl.ac.uk/news/2019/jul/canned-laughter-works-finds-ucl-led-study-dad-jokes",
+  "links": [
+   "b4",
+   "f9",
+   "m2"
+  ],
+  "bridge": "m2",
+  "why": "Test a different effect of context",
+  "discovery": true
+ },
+ {
+  "id": "a1",
+  "title": "Instrument sounds",
+  "q": "Why does the same note sound different on a flute and a piano?",
+  "a": "Two instruments can agree on the fundamental frequency of a note while adding different mixtures of higher frequencies. Your ears use that pattern to tell the instruments apart.",
+  "detail": "Think of a recording of one sustained note. A frequency analysis can reveal several peaks. Even when the main pitch matches, the relative strengths of those peaks can give the instrument away.",
+  "source": "OpenStax · College Physics for AP Courses, 17.6 Hearing, Table 17.7 and timbre",
+  "url": "https://openstax.org/books/college-physics-ap-courses/pages/17-6-hearing",
+  "links": [
+   "a4",
+   "a6",
+   "p5"
+  ],
+  "bridge": "p5",
+  "why": "Connect low notes with long waves",
+  "discovery": true
+ },
+ {
+  "id": "a2",
+  "title": "The checker shadow",
+  "q": "How can two gray squares be identical and look different?",
+  "a": "The surrounding scene changes how we interpret gray. In Edward Adelson’s checkerboard illusion, one square appears to be in shadow, so it looks lighter than a matching patch outside the shadow.",
+  "detail": "Imagine cutting out just the two squares and putting them side by side. With the cylinder, its shadow and the neighboring checks removed, the two identical shades become much easier to compare.",
+  "source": "UC Berkeley, Redwood Center · Lightness perception and 3D scene layout",
+  "url": "https://redwood.berkeley.edu/wp-content/uploads/2024/08/prob-models.pdf",
+  "links": [
+   "a7",
+   "a8",
+   "c8"
+  ],
+  "bridge": "c8",
+  "why": "Compare vision with machine perception",
+  "discovery": true
+ },
+ {
+  "id": "a3",
+  "title": "Color vision",
+  "q": "How can three kinds of cells help us see so many colors?",
+  "a": "In daylight, most people use three kinds of cone cells. Each responds to a different range of wavelengths. Their combined responses give us a way to distinguish colors.",
+  "detail": "A scientific instrument might record hundreds of measurements across a spectrum. Our eyes compress it into three overlapping signals, weighted toward long, medium and short waves. That compression can hide some differences between lights.",
+  "source": "MIT · Foundations of Computer Vision, 8.3.1 The Machinery of the Eye",
+  "url": "https://visionbook.mit.edu/color.html",
+  "links": [
+   "a7",
+   "n3",
+   "s3"
+  ],
+  "bridge": "s3",
+  "why": "Compare eye receptors with a spectrum",
+  "discovery": false
+ },
+ {
+  "id": "a4",
+  "title": "Timbre",
+  "q": "Why might a sound be described as warm or bright?",
+  "a": "These words describe timbre, the distinctive quality of a sound. The shape of its sound wave helps create that quality.",
+  "detail": "A pure tone has one frequency and a simple wave shape. A spoken vowel usually contains many frequencies. How those waves line up affects the resulting shape, giving the ear a more complex signal.",
+  "source": "Forinash & Christian · Physics LibreTexts, 7.1.5 Timbre",
+  "url": "https://phys.libretexts.org/Bookshelves/Waves_and_Acoustics/Sound_-_An_Interactive_eBook_%28Forinash_and_Christian%29/07%3A_Pitch_Loudness_and_Timbre/7.01%3A_Pitch_Loudness_and_Timbre/7.1.05%3A_Timbre_%28the_first_time%29",
+  "links": [
+   "b2",
+   "a9",
+   "p6"
+  ],
+  "bridge": "p6",
+  "why": "Look at how waves combine",
+  "discovery": false
+ },
+ {
+  "id": "a5",
+  "title": "Loudness",
+  "q": "Can equally intense sounds differ in loudness?",
+  "a": "Yes. Our ears respond more strongly to some frequencies than to others. A midrange tone may sound louder than a low tone of equal intensity.",
+  "detail": "Researchers ask listeners to match how loud two tones seem. Plot many such matches and you get an equal-loudness curve, showing how much intensity different frequencies need for the same perceived loudness.",
+  "source": "OpenStax · College Physics for AP Courses, 17.6 Hearing, Figure 17.38",
+  "url": "https://openstax.org/books/college-physics-ap-courses/pages/17-6-hearing",
+  "links": [
+   "f9",
+   "a6",
+   "p0"
+  ],
+  "bridge": "p0",
+  "why": "Hear what happens behind a wall",
+  "discovery": false
+ },
+ {
+  "id": "a6",
+  "title": "Relative pitch",
+  "q": "Can you tell which note is higher without knowing either note’s name?",
+  "a": "Yes. Relative pitch lets you compare two sounds. Identifying an isolated musical note by name without a reference requires a different ability, called absolute pitch.",
+  "detail": "If someone plays two keys on a piano, you might immediately hear that the second note is higher while having no idea what either key is called.",
+  "source": "OpenStax · College Physics for AP Courses, 17.6 Hearing, pitch",
+  "url": "https://openstax.org/books/college-physics-ap-courses/pages/17-6-hearing",
+  "links": [
+   "b7",
+   "b5",
+   "p1"
+  ],
+  "bridge": "p1",
+  "why": "Listen for a shift in pitch",
+  "discovery": false
+ },
+ {
+  "id": "a7",
+  "title": "White balance on Mars",
+  "q": "What happens when NASA changes the white balance on Mars?",
+  "a": "A rover records measurements that scientists can render in several ways. One calibrated version estimates how a scene might look to a person standing on Mars.",
+  "detail": "NASA published three versions of one Curiosity image. Alongside the raw and calibrated views, a white-balanced version estimates how the terrain would look under Earth-like lighting. All three show the same rocks.",
+  "source": "NASA · Raw, natural and white-balanced views of Martian terrain",
+  "url": "https://science.nasa.gov/resource/raw-natural-and-white-balanced-views-of-martian-terrain/",
+  "links": [
+   "a3",
+   "a2",
+   "s0"
+  ],
+  "bridge": "s0",
+  "why": "Explore the physics of a Martian sky",
+  "discovery": false
+ },
+ {
+  "id": "a8",
+  "title": "Color matches",
+  "q": "Can two different mixtures of light look identical?",
+  "a": "Yes. Two lights can contain different amounts of energy at individual wavelengths yet produce matching responses in the viewer’s cone cells. Such matches are called metamers.",
+  "detail": "Picture two lamps that look exactly alike to you. An instrument measuring many separate wavelengths could still distinguish them, because it records differences your three cone signals leave out.",
+  "source": "MIT · Foundations of Computer Vision, 8.3.3 Color Metamerism",
+  "url": "https://visionbook.mit.edu/color.html",
+  "links": [
+   "a3",
+   "f5",
+   "s4"
+  ],
+  "bridge": "s4",
+  "why": "Compare human and camera sensitivity",
+  "discovery": false
+ },
+ {
+  "id": "a9",
+  "title": "Drawing sound",
+  "q": "How can you see a sound that you can’t hear?",
+  "a": "A spectrogram turns a recording into a picture of how frequencies change over time. That lets us inspect bat calls above the range of human hearing.",
+  "detail": "A special microphone captures the calls. On a spectrogram, a series of short chirps leaves a different pattern from a longer call. The same recording can also be slowed down for listening.",
+  "source": "US National Park Service · Echolocation, spectrograms and pallid bat calls",
+  "url": "https://www.nps.gov/subjects/bats/echolocation.htm",
+  "links": [
+   "n7",
+   "a1",
+   "e7"
+  ],
+  "bridge": "e7",
+  "why": "Listen to a long rolling sound",
+  "discovery": false
+ },
+ {
+  "id": "h0",
+  "title": "Footprints in time",
+  "q": "How can researchers estimate the age of a footprint in sediment?",
+  "a": "A footprint leaves a shape. At White Sands, researchers dated plant remains in the same layers and checked their results against the burial ages of sediment grains.",
+  "detail": "The first estimate came from aquatic seeds. Dates from land pollen and a different method using light released by minerals supported an age of roughly 21,000 to 23,000 years for the footprints.",
+  "source": "USGS · White Sands independent age estimates, 2023 abstract",
+  "url": "https://www.usgs.gov/publications/independent-age-estimates-resolve-controversy-ancient-human-footprints-white-sands",
+  "links": [
+   "h3",
+   "h4",
+   "e1"
+  ],
+  "bridge": "e1",
+  "why": "Read another record stored in rock",
+  "discovery": true
+ },
+ {
+  "id": "h1",
+  "title": "The Rosetta Stone",
+  "q": "How can anyone read a language that nobody speaks?",
+  "a": "A text repeated in several scripts can give scholars a foothold. On the Rosetta Stone, readable Greek helped them investigate two unfamiliar ways of writing Egyptian.",
+  "detail": "The inscription records one royal decree. Scholars could search for a king’s name where the Greek version suggested it belonged, compare signs on other monuments and test which sounds those signs represented.",
+  "source": "British Museum · Hieroglyphs guide, The Rosetta Stone and Inspired guesswork",
+  "url": "https://www.britishmuseum.org/sites/default/files/2022-10/Hieroglyphs_unlocking_ancient_Egypt_large_print_guide_The_British_Museum.pdf",
+  "links": [
+   "h5",
+   "h6",
+   "b5"
+  ],
+  "bridge": "b5",
+  "why": "Think about recognition and recall",
+  "discovery": true
+ },
+ {
+  "id": "h2",
+  "title": "Navigation before GPS",
+  "q": "How could sailors find their position before GPS?",
+  "a": "Navigators tracked their course and speed from a known point. They could check latitude by measuring how high the Sun or a guide star appeared above the horizon.",
+  "detail": "These clues answered different questions. A ship’s log gave an estimated position. A sky observation could correct the north–south part of that estimate. Near land, even the depth of the water offered another clue.",
+  "source": "Royal Museums Greenwich · Traditional ways to determine a ship’s position, Dead reckoning",
+  "url": "https://www.rmg.co.uk/stories/maritime-history/traditional-ways-determine-ships-position",
+  "links": [
+   "h7",
+   "h8",
+   "c1"
+  ],
+  "bridge": "c1",
+  "why": "Try navigation with a modern map",
+  "discovery": true
+ },
+ {
+  "id": "h3",
+  "title": "The old carbon puzzle",
+  "q": "Can a seed look older than it really is?",
+  "a": "Yes. An aquatic plant can draw on a reservoir of older carbon. That can push a radiocarbon estimate for its seeds too far into the past.",
+  "detail": "At White Sands, this possibility raised a question about dates derived from pond plants. Researchers checked pollen from land plants in the same layers. Its dates supported the original estimate.",
+  "source": "USGS · White Sands independent age estimates, old carbon reservoir effects",
+  "url": "https://www.usgs.gov/publications/independent-age-estimates-resolve-controversy-ancient-human-footprints-white-sands",
+  "links": [
+   "h0",
+   "h4",
+   "e4"
+  ],
+  "bridge": "e4",
+  "why": "Follow a different record under water",
+  "discovery": false
+ },
+ {
+  "id": "h4",
+  "title": "A clock inside sand",
+  "q": "When did a buried grain of sand last see sunlight?",
+  "a": "Sunlight can reset a mineral grain’s stored radiation signal. Once buried, quartz gradually stores energy again. Light released in a laboratory helps researchers estimate how long it has been underground.",
+  "detail": "Imagine an energy meter that starts at zero. If researchers can estimate both the accumulated dose and the typical dose received each year, they can estimate elapsed time since the signal was reset.",
+  "source": "USGS · Luminescence Dating Laboratory, age equation",
+  "url": "https://www.usgs.gov/labs/luminescence-dating-laboratory/luminescence-dating-laboratory",
+  "links": [
+   "h0",
+   "h3",
+   "e1"
+  ],
+  "formula": "Years since reset ≈ accumulated dose (Gy) ÷ average dose rate (Gy/year).",
+  "bridge": "e1",
+  "why": "Compare two physical records of time",
+  "discovery": false
+ },
+ {
+  "id": "h5",
+  "title": "A lion in two names",
+  "q": "What did the names Cleopatra and Ptolemy reveal about a lion?",
+  "a": "On Egyptian inscriptions, a lion sign appeared in both royal names. Its position in each gave scholars a clue that it could represent the sound of L.",
+  "detail": "The oval frames around royal names are called cartouches. Compare the third letter of Ptolemy with the second of Cleopatra. A sound that fits both positions can be tested against still more names.",
+  "source": "British Museum · Hieroglyphs guide, Ptolemy and Cleopatra cartouches",
+  "url": "https://www.britishmuseum.org/sites/default/files/2022-10/Hieroglyphs_unlocking_ancient_Egypt_large_print_guide_The_British_Museum.pdf",
+  "links": [
+   "h1",
+   "h6",
+   "b1"
+  ],
+  "bridge": "b1",
+  "why": "Explore how people recognize a name",
+  "discovery": false
+ },
+ {
+  "id": "h6",
+  "title": "A language changes script",
+  "q": "Could Egyptian words be written with Greek letters?",
+  "a": "Yes. Coptic writes Egyptian using Greek letters plus signs drawn from an Egyptian script called demotic. The additional signs helped represent sounds that Greek letters could not cover.",
+  "detail": "Changing a writing system can preserve an older language in a new form. Coptic survived in church use, giving scholars another route into the language behind the ancient signs.",
+  "source": "British Museum · Hieroglyphs guide, Towards Coptic and Coptic keepers of knowledge",
+  "url": "https://www.britishmuseum.org/sites/default/files/2022-10/Hieroglyphs_unlocking_ancient_Egypt_large_print_guide_The_British_Museum.pdf",
+  "links": [
+   "h1",
+   "h5",
+   "a9"
+  ],
+  "bridge": "a9",
+  "why": "Explore the visual record of a sound",
+  "discovery": false
+ },
+ {
+  "id": "h7",
+  "title": "Dead reckoning",
+  "q": "How could a ship estimate its position under cloudy skies?",
+  "a": "Start from the last known position. For each leg, estimate the distance traveled and follow the recorded heading on a chart. Sailors called this dead reckoning.",
+  "detail": "Picture an ideal trip of two hours due east at five knots, then one hour due north at three knots. Plot the two legs separately. Adding all thirteen nautical miles along one line would put the ship in the wrong place.",
+  "source": "Royal Museums Greenwich · Traditional ways to determine a ship’s position, Dead reckoning",
+  "url": "https://www.rmg.co.uk/stories/maritime-history/traditional-ways-determine-ships-position",
+  "links": [
+   "h2",
+   "g4",
+   "c4"
+  ],
+  "formula": "Nautical miles = steady speed in knots × hours, ignoring drift.",
+  "bridge": "c4",
+  "why": "Compare ways of estimating a journey",
+  "discovery": false
+ },
+ {
+  "id": "h8",
+  "title": "A deliberate detour",
+  "q": "Why would a navigator deliberately aim to miss an island?",
+  "a": "When longitude was hard to measure, aiming clearly to one side of an island helped sailors know which way to turn once they reached its latitude.",
+  "detail": "Suppose the ship approaches from well west of the island. After reaching the right latitude, the crew can steer east. A more direct approach could leave them unsure which way to search.",
+  "source": "Royal Museums Greenwich · Running down the latitude",
+  "url": "https://www.rmg.co.uk/stories/maritime-history/traditional-ways-determine-ships-position",
+  "links": [
+   "g3",
+   "g8",
+   "c1"
+  ],
+  "bridge": "c1",
+  "why": "Compare an easy route with a fast one",
+  "discovery": false
+ },
+ {
+  "id": "h9",
+  "title": "Seabed samples",
+  "q": "Why put a dab of fat on a sailor’s lead weight?",
+  "a": "Some sounding weights had a hollow base that held tallow. As the weight touched bottom, material from the seabed could stick to the fat.",
+  "detail": "A surviving twenty-pound lead in the Mariners’ Museum has just such a cavity. Imagine bringing up the line and inspecting the grains that clung to it for a sample of the floor below.",
+  "source": "The Mariners’ Museum · 20-pound sounding lead, object CL9263",
+  "url": "https://catalogs.marinersmuseum.org/object/CL9263",
+  "links": [
+   "h2",
+   "h4",
+   "e6"
+  ],
+  "bridge": "e6",
+  "why": "Take a measurement at a distance",
+  "discovery": false
+ },
+ {
+  "id": "g0",
+  "title": "River cities",
+  "q": "Why do so many cities sit on rivers?",
+  "a": "A river could move people and goods efficiently before railways spread. A settlement on a busy waterway could reach suppliers and buyers far beyond its own streets.",
+  "detail": "Look at the United States around 1800. Many urban centers clustered along major waterways. The spread of railways later allowed towns to grow farther inland, changing the geography of trade.",
+  "source": "USGS · Urban land-use change in the United States, historical overview",
+  "url": "https://www.usgs.gov/educational-resources/rates-trends-causes-and-consequences-urban-land-use-change-united-states",
+  "links": [
+   "g9",
+   "m5",
+   "e4"
+  ],
+  "bridge": "e4",
+  "why": "Trace a landscape back through time",
+  "discovery": true
+ },
+ {
+  "id": "g1",
+  "title": "A calendar boundary",
+  "q": "Why can you cross a border and go back a day?",
+  "a": "Cross the international date line eastward and the local calendar moves back one day. The boundary separates places that have chosen different dates for the same moment.",
+  "detail": "Imagine turning around and crossing straight back. Now the calendar jumps ahead again. Your watch can still count the minutes you spent traveling, even while the date changes twice.",
+  "source": "NOAA Ocean Service · What is the international date line?",
+  "url": "https://oceanservice.noaa.gov/facts/international-date-line.html",
+  "links": [
+   "g6",
+   "g5",
+   "b9"
+  ],
+  "bridge": "b9",
+  "why": "Compare calendar time with a body clock",
+  "discovery": true
+ },
+ {
+  "id": "g2",
+  "title": "Mercator distortion",
+  "q": "Why do Greenland and Africa look so similar in size on some maps?",
+  "a": "Mercator maps enlarge regions far from the equator. Greenland sits far north, so it looks enormous beside Africa, which actually has about fourteen times its area.",
+  "detail": "Look at the grid on a globe. Lines of longitude converge near the poles. On a Mercator map they keep the same spacing, so regions at high latitudes stretch both across and up.",
+  "source": "Harvard Natural Sciences Lecture Demonstrations · Mercator Projection",
+  "url": "https://sciencedemonstrations.fas.harvard.edu/presentations/mercator-projection",
+  "links": [
+   "g7",
+   "g3",
+   "a2"
+  ],
+  "bridge": "a2",
+  "why": "Test a visual judgment",
+  "discovery": true
+ },
+ {
+  "id": "g3",
+  "title": "Converging meridians",
+  "q": "Why does one degree of longitude cover less ground near a pole?",
+  "a": "Lines of longitude meet at the poles. As you travel north or south from the equator, the gap between neighboring meridians shrinks.",
+  "detail": "Picture two seams on a globe exactly one degree apart. Trace each seam toward the North Pole. At the pole itself you can touch both with the very same fingertip.",
+  "source": "NOAA Ocean Service · What is longitude?, meridian spacing",
+  "url": "https://oceanservice.noaa.gov/facts/longitude.html",
+  "links": [
+   "g2",
+   "h8",
+   "s7"
+  ],
+  "bridge": "s7",
+  "why": "Look at another feature of a sphere",
+  "discovery": false
+ },
+ {
+  "id": "g4",
+  "title": "Earth’s address system",
+  "q": "Why does just one coordinate leave you lost?",
+  "a": "A latitude tells you how far north or south you are. At most latitudes, that still leaves a whole circle of possibilities. Longitude picks out a place along it.",
+  "detail": "Trace the equator on a globe. Every point on it shares a latitude of zero degrees. Add a longitude of zero and only its intersection with the prime meridian remains.",
+  "source": "NOAA Ocean Service · Nautical charts, What are latitude and longitude?",
+  "url": "https://oceanservice.noaa.gov/education/tutorial_nautical_charts/nautical_charts02_information_2b.html",
+  "links": [
+   "g5",
+   "h7",
+   "c3"
+  ],
+  "bridge": "c3",
+  "why": "Compare coordinates with a network",
+  "discovery": false
+ },
+ {
+  "id": "g5",
+  "title": "The prime meridian",
+  "q": "Why does zero longitude pass through Greenwich?",
+  "a": "Unlike the equator, zero longitude needed an agreed starting point. In 1884, an international conference chose Greenwich, already a reference for many charts and time zones.",
+  "detail": "There is a twist at the observatory. A modern GPS receiver places zero longitude roughly 102 meters east of the historic marker. Satellite measurements use a different reference system.",
+  "source": "NOAA Ocean Service · What is longitude?, Greenwich and the International Reference Meridian",
+  "url": "https://oceanservice.noaa.gov/facts/longitude.html",
+  "links": [
+   "g4",
+   "g1",
+   "b9"
+  ],
+  "bridge": "b9",
+  "why": "Compare a time standard with a biological rhythm",
+  "discovery": false
+ },
+ {
+  "id": "g6",
+  "title": "A zigzag in the Pacific",
+  "q": "Why does the date line bend around islands?",
+  "a": "Countries choose which calendar dates to observe. The international date line bends around political boundaries, so its path can depart from a straight meridian.",
+  "detail": "Trace the boundary near eastern Russia and Alaska’s Aleutian Islands. A ruler would draw a much simpler path, but it would miss the way people organize the calendar on either side.",
+  "source": "NOAA Ocean Service · International date line, political boundaries",
+  "url": "https://oceanservice.noaa.gov/facts/international-date-line.html",
+  "links": [
+   "g1",
+   "g3",
+   "s1"
+  ],
+  "bridge": "s1",
+  "why": "Compare calendar time and daylight",
+  "discovery": false
+ },
+ {
+  "id": "g7",
+  "title": "Equal-area maps",
+  "q": "Which world map would help you compare the size of countries?",
+  "a": "Choose an equal-area projection such as Equal Earth. It keeps areas in proportion, so you can compare how much land two countries occupy on the same map.",
+  "detail": "Every flat world map sacrifices something. Imagine cutting out two regions from one sheet and weighing them. If the paper is uniform, an equal-area map makes that a fair comparison, even if some outlines look unfamiliar.",
+  "source": "University of Tennessee Geography · What is a map projection?, Equal Earth",
+  "url": "https://geography.utk.edu/new-world-map-makes-africa-look-bigger-whats-the-fuss-about-cartographers-explain/",
+  "links": [
+   "g8",
+   "g2",
+   "c4"
+  ],
+  "bridge": "c4",
+  "why": "Ask what a map needs to preserve",
+  "discovery": false
+ },
+ {
+  "id": "g8",
+  "title": "A steady compass course",
+  "q": "What is a Mercator map particularly good at?",
+  "a": "A steady compass bearing traces a straight line on a Mercator map. That made it especially useful for navigators who wanted to plot a course.",
+  "detail": "Imagine drawing a line that crosses each vertical meridian on the map at the same angle. The map makes that direction easy to read, even where comparing the sizes of islands would be misleading.",
+  "source": "University of Tennessee Geography · Is the Mercator projection still useful?",
+  "url": "https://geography.utk.edu/new-world-map-makes-africa-look-bigger-whats-the-fuss-about-cartographers-explain/",
+  "links": [
+   "h8",
+   "g7",
+   "c1"
+  ],
+  "bridge": "c1",
+  "why": "Compare holding a course with optimizing a route",
+  "discovery": false
+ },
+ {
+  "id": "g9",
+  "title": "Railways and cities",
+  "q": "What let towns grow farther from the water’s edge?",
+  "a": "Railways gave people and freight another route inland. In the United States, connections to major waterways became less decisive for where urban growth could occur.",
+  "detail": "Imagine two inland towns, one on a busy rail line. The train can connect that town to distant customers. Other constraints remain, including local terrain and access to fresh water.",
+  "source": "USGS · Urban land-use change in the United States, rail transport",
+  "url": "https://www.usgs.gov/educational-resources/rates-trends-causes-and-consequences-urban-land-use-change-united-states",
+  "links": [
+   "g0",
+   "m9",
+   "c3"
+  ],
+  "bridge": "c3",
+  "why": "Compare railways with roads",
+  "discovery": false
+ },
+ {
+  "id": "r0",
+  "title": "Bending a football",
+  "q": "Why does a spinning football curve?",
+  "a": "A spinning football drags nearby air around with it. When the ball also moves forward, the airflow bends and pressure differs across the ball. That can push it sideways.",
+  "detail": "Imagine a free kick passing around a wall of defenders. The direction of spin helps decide which way the ball turns. Tilt the spin axis and the same principle can make the ball dip instead.",
+  "source": "NASA Glenn · Lift of a Soccer Ball, airflow and spin",
+  "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/lift-of-a-soccer-ball/",
+  "links": [
+   "r5",
+   "r6",
+   "p4"
+  ],
+  "bridge": "p4",
+  "why": "Measure one component of motion",
+  "discovery": true
+ },
+ {
+  "id": "r1",
+  "title": "The birthday puzzle",
+  "q": "How many people does it take to make a shared birthday likely?",
+  "a": "Just 23 people give a little over a 50% chance of at least one match, assuming independent birthdays spread evenly over 365 days.",
+  "detail": "The trick is that any two people count. With 23 people you get 253 possible pairs. Calculating the chance that all birthdays differ, then subtracting it from one, gives about 50.7% for a match.",
+  "source": "Harvey Mudd College · Birthday Problem, The Math Behind the Fact",
+  "url": "https://math.hmc.edu/funfacts/birthday-problem/",
+  "links": [
+   "r7",
+   "r8",
+   "b1"
+  ],
+  "bridge": "b1",
+  "why": "Explore counting and remembering people",
+  "discovery": true
+ },
+ {
+  "id": "r2",
+  "title": "Monty Hall",
+  "q": "Should you switch doors if the host reveals a goat?",
+  "a": "Yes, in the classic game. One of three doors hides a prize. The host knows where it is, always opens an unchosen goat door and always offers a switch.",
+  "detail": "A random first pick misses the prize two times out of three. Whenever you miss, the host has to reveal the other goat, leaving the prize behind the only door you can switch to.",
+  "source": "University of Illinois · Monty Hall Problem, two initial cases",
+  "url": "https://discovery.cs.illinois.edu/guides/Classic-Problems/Monty-Hall-Problem-Interactive-Game-and-Solution/",
+  "links": [
+   "r8",
+   "r3",
+   "c7"
+  ],
+  "formula": "Chance of winning by always switching = 2/3 under the classic rules.",
+  "bridge": "c7",
+  "why": "Explore a decision based on evidence",
+  "discovery": true
+ },
+ {
+  "id": "r3",
+  "title": "Independent events",
+  "q": "Does a six make another six less likely?",
+  "a": "No. With independent rolls of a fair die, the chance of rolling a six next stays at one in six, whatever the first roll showed.",
+  "detail": "Before either roll, getting two sixes has probability one in thirty-six. Once you have seen the first six, only one uncertain roll remains. The two questions use different information.",
+  "source": "OpenStax via LibreTexts · §3.3, Independent Events",
+  "url": "https://stats.libretexts.org/Bookshelves/Introductory_Statistics/Introductory_Statistics_1e_%28OpenStax%29/03%3A_Probability_Topics/3.03%3A_Independent_and_Mutually_Exclusive_Events",
+  "links": [
+   "r9",
+   "r1",
+   "p2"
+  ],
+  "formula": "For independent events, P(A and B) = P(A) × P(B).",
+  "bridge": "p2",
+  "why": "Compare repeated trials with photon counts",
+  "discovery": false
+ },
+ {
+  "id": "r4",
+  "title": "Air resistance",
+  "q": "What happens to drag when a ball doubles its speed?",
+  "a": "In a simple model, doubling speed relative to the air quadruples drag. That prediction assumes the ball’s area, the air density and the drag coefficient stay fixed.",
+  "detail": "Picture the same ball moving at 10 and 20 meters per second. The squared speed term changes from 100 to 400. A real ball can also change the way air flows around it, altering the coefficient.",
+  "source": "NASA Glenn · Drag on a Soccer Ball, drag equation",
+  "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/drag-on-a-soccer-ball/",
+  "links": [
+   "r6",
+   "r5",
+   "n8"
+  ],
+  "formula": "Drag ratio = (speed ratio)² if area, air density and drag coefficient are constant.",
+  "bridge": "n8",
+  "why": "Compare motion through air and water",
+  "discovery": false
+ },
+ {
+  "id": "r5",
+  "title": "Lift and gravity",
+  "q": "Does lift always push a ball upward?",
+  "a": "Lift acts at right angles to motion through the air. Depending on the ball’s spin, it can push sideways or even downward while gravity keeps pulling toward Earth.",
+  "detail": "To sketch a kick in still air, draw weight toward the ground and drag backward along the path. Then draw the sideways or vertical lift component perpendicular to the ball’s path.",
+  "source": "NASA Glenn · Forces on a Soccer Ball, Weight and Lift",
+  "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/forces-on-a-soccer-ball/",
+  "links": [
+   "r0",
+   "r4",
+   "n1"
+  ],
+  "bridge": "n1",
+  "why": "Look at the forces on a perched bird",
+  "discovery": false
+ },
+ {
+  "id": "r6",
+  "title": "Ball seams",
+  "q": "Can the seams on a football change its flight?",
+  "a": "Yes. Seams disturb a thin layer of air next to the surface. They can change the speed at which that layer becomes turbulent, affecting drag.",
+  "detail": "Compare a smooth sphere with a stitched ball of the same size. Air can separate from their surfaces in different places. The resulting wakes behind them help determine the resistance each one feels.",
+  "source": "NASA Glenn · Drag on a Soccer Ball, rough surfaces and wakes",
+  "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/drag-on-a-soccer-ball/",
+  "links": [
+   "r4",
+   "r0",
+   "e5"
+  ],
+  "bridge": "e5",
+  "why": "Investigate another disturbance in air",
+  "discovery": false
+ },
+ {
+  "id": "r7",
+  "title": "Counting pairs",
+  "q": "How many possible handshakes are there in a room of 23 people?",
+  "a": "If each pair shakes hands exactly once, there are 253 handshakes. Each person has 22 possible partners, but counting from both ends counts each handshake twice.",
+  "detail": "That same count explains part of the birthday surprise. Comparing your birthday with everyone else’s gives only 22 chances. Allowing any two people to match gives 253 different comparisons.",
+  "source": "Harvey Mudd College · Birthday Problem, counting pairs",
+  "url": "https://math.hmc.edu/funfacts/birthday-problem/",
+  "links": [
+   "r1",
+   "r3",
+   "c3"
+  ],
+  "formula": "Distinct unordered pairs among n people = n × (n − 1) ÷ 2.",
+  "bridge": "c3",
+  "why": "Imagine the links in a network",
+  "discovery": false
+ },
+ {
+  "id": "r8",
+  "title": "Complementary probability",
+  "q": "Why count the chances of no match first?",
+  "a": "The possibilities “at least one match” and “no matches” cover every outcome without overlap. Sometimes the second probability is much easier to calculate.",
+  "detail": "Take three independent birthdays with 365 equally likely dates. The second birthday avoids the first with chance 364/365. If those differ, the third avoids both with chance 363/365. Multiply, then subtract from one.",
+  "source": "Harvey Mudd College · Birthday Problem, probability of no match",
+  "url": "https://math.hmc.edu/funfacts/birthday-problem/",
+  "links": [
+   "r1",
+   "r9",
+   "c7"
+  ],
+  "formula": "P(at least one match) = 1 − P(no matches).",
+  "bridge": "c7",
+  "why": "Consider missed detections",
+  "discovery": false
+ },
+ {
+  "id": "r9",
+  "title": "Sampling without return",
+  "q": "How does putting a marble back change the odds?",
+  "a": "Imagine a bag with two red marbles and one blue. Draw a red one at random and keep it. Half the remaining marbles are red.",
+  "detail": "Return that first red marble and mix the bag instead. The next random draw now has a two-in-three chance of red. Replacing the marble restores the original odds before you draw again.",
+  "source": "OpenStax via LibreTexts · §3.3, sampling with and without replacement",
+  "url": "https://stats.libretexts.org/Bookshelves/Introductory_Statistics/Introductory_Statistics_1e_%28OpenStax%29/03%3A_Probability_Topics/3.03%3A_Independent_and_Mutually_Exclusive_Events",
+  "links": [
+   "r3",
+   "r2",
+   "c9"
+  ],
+  "bridge": "c9",
+  "why": "Think about what a sample contains",
+  "discovery": false
+ },
+ {
+  "id": "m0",
+  "title": "Airline fares",
+  "q": "Why can two people pay different fares for the same flight?",
+  "a": "An airline can offer several price levels for one flight and limit how many seats are available at each. Two people booking at different times can encounter different prices.",
+  "detail": "Researchers studying a major US airline found that one team set a menu of possible fares. Another used demand forecasts to manage availability. The price a traveler saw depended on both decisions.",
+  "source": "UC Berkeley Haas · Research shows how airline pricing really works, pricing teams",
+  "url": "https://newsroom.haas.berkeley.edu/research/why-the-hunt-for-the-cheapest-plane-ticket-is-a-waste-of-your-time/",
+  "links": [
+   "m9",
+   "m3",
+   "c5"
+  ],
+  "bridge": "c5",
+  "why": "See how travel demand enters a forecast",
+  "discovery": true
+ },
+ {
+  "id": "m1",
+  "title": "Measuring a wait",
+  "q": "How do researchers measure perceived waiting time?",
+  "a": "They ask people how long a wait felt and compare each answer with an independent record of elapsed time. The difference measures how far the estimate was off.",
+  "detail": "In the Minneapolis–St. Paul area, researchers surveyed more than 880 transit riders at 36 locations. They asked passengers just after boarding and compared their estimates with observed waits.",
+  "source": "University of Minnesota · Transit shelters and perceived wait times, study methods",
+  "url": "https://www.cts.umn.edu/news-pubs/news/2015/january/transit",
+  "links": [
+   "m7",
+   "m8",
+   "b5"
+  ],
+  "formula": "Estimation error in minutes = reported minutes − observed minutes.",
+  "bridge": "b5",
+  "why": "Consider what people remember",
+  "discovery": true
+ },
+ {
+  "id": "m2",
+  "title": "The decoy effect",
+  "q": "Can adding a third option change which price people choose?",
+  "a": "Sometimes. A new option that compares poorly with one existing choice can make that choice more popular. Researchers call this the attraction effect.",
+  "detail": "Imagine a small drink at €2 and a large one at €4. Add a medium at €4. The large now looks especially generous beside the medium. This effect depends on context and can disappear when preferences are strong.",
+  "source": "Huber, Payne and Puto · Attraction effect, Journal of Marketing Research, 2014",
+  "url": "https://people.duke.edu/~jch8/bio/Papers/HuberPaynePutoJMR%202014.pdf",
+  "links": [
+   "m6",
+   "m9",
+   "a0"
+  ],
+  "bridge": "a0",
+  "why": "See how context changes another judgment",
+  "discovery": true
+ },
+ {
+  "id": "m3",
+  "title": "Opportunity cost",
+  "q": "Can a free afternoon still cost something?",
+  "a": "If you spend it doing one thing, you give up your next best alternative. The value of that forgone choice is your opportunity cost.",
+  "detail": "Suppose your favorite alternative to visiting a museum is a walk with a friend. The museum’s admission could be free, yet the missed walk still matters when comparing your choices.",
+  "source": "Federal Reserve Bank of St. Louis · A Yen to Trade, lesson 3, step 5",
+  "url": "https://www.stlouisfed.org/education/-/media/project/frbstl/stlouisfed/education/curriculum/pdf/yen_to_trade_lesson_3.pdf",
+  "links": [
+   "m4",
+   "m1",
+   "c4"
+  ],
+  "bridge": "c4",
+  "why": "Look for the cost of choosing a route",
+  "discovery": false
+ },
+ {
+  "id": "m4",
+  "title": "Comparative advantage",
+  "q": "Could a slower teammate still have an advantage?",
+  "a": "Yes. Comparative advantage asks who gives up less of another task to complete this one. Someone slower at both jobs can still have that advantage.",
+  "detail": "Ana takes two minutes to pack a box or one to print a label. Jo takes three minutes to pack or three to print. Packing a box costs Ana two labels but Jo just one, so Jo has the comparative advantage in packing.",
+  "source": "Federal Reserve Bank of St. Louis · A Yen to Trade, lesson 3, comparative advantage",
+  "url": "https://www.stlouisfed.org/education/-/media/project/frbstl/stlouisfed/education/curriculum/pdf/yen_to_trade_lesson_3.pdf",
+  "links": [
+   "m5",
+   "m3",
+   "n9"
+  ],
+  "bridge": "n9",
+  "why": "Explore another way of doing two tasks",
+  "discovery": false
+ },
+ {
+  "id": "m5",
+  "title": "Division of labor",
+  "q": "Does everyone need to do just one job?",
+  "a": "Specializing can improve joint output, yet a strict division of tasks can leave one person idle. Helping with a second task can finish a fixed order sooner.",
+  "detail": "Imagine two people making a fixed batch of cards and envelopes. One finishes all the cards while envelopes remain. If both can fold envelopes and switching takes little time, they can now share the remaining work.",
+  "source": "Federal Reserve Bank of St. Louis · A Yen to Trade, lesson 3, specialization example",
+  "url": "https://www.stlouisfed.org/education/-/media/project/frbstl/stlouisfed/education/curriculum/pdf/yen_to_trade_lesson_3.pdf",
+  "links": [
+   "m4",
+   "g0",
+   "b7"
+  ],
+  "bridge": "b7",
+  "why": "Compare specialization in a sensory system",
+  "discovery": false
+ },
+ {
+  "id": "m6",
+  "title": "Choosing between features",
+  "q": "When might a decoy leave your choice unchanged?",
+  "a": "People who already know how much they value each feature may be less swayed by a third option. The comparison matters more when the original tradeoff feels uncertain.",
+  "detail": "Imagine choosing between a shorter train ride and a lower price. If a meeting makes the later arrival impossible, a third fare that makes the slower train look attractive may change very little.",
+  "source": "Huber, Payne and Puto · Attraction effect, Strong Prior Trade-Offs",
+  "url": "https://people.duke.edu/~jch8/bio/Papers/HuberPaynePutoJMR%202014.pdf",
+  "links": [
+   "m2",
+   "m9",
+   "c1"
+  ],
+  "bridge": "c1",
+  "why": "Try a tradeoff on a map",
+  "discovery": false
+ },
+ {
+  "id": "m7",
+  "title": "Rounded estimates",
+  "q": "Why might so many waits last exactly five minutes in a survey?",
+  "a": "People often report time in round numbers. In a Minnesota transit study, riders favored estimates such as five, ten and fifteen minutes.",
+  "detail": "Consider two people who waited four and six minutes. Both might say five. A peak in reported times can reflect rounding, even when actual arrivals follow a different pattern.",
+  "source": "University of Minnesota · Transit shelters and perceived wait times, round numbers",
+  "url": "https://www.cts.umn.edu/news-pubs/news/2015/january/transit",
+  "links": [
+   "m1",
+   "m8",
+   "b1"
+  ],
+  "bridge": "b1",
+  "why": "Think about testing what people recall",
+  "discovery": false
+ },
+ {
+  "id": "m8",
+  "title": "The waiting environment",
+  "q": "Can the same bus wait feel shorter under a shelter?",
+  "a": "It can. In a Minnesota transit study, riders at sheltered stops tended to report shorter perceived waits, especially when actual waits were under ten minutes.",
+  "detail": "The biggest contrast was between having any shelter and having none. A sign showing real-time arrival information was also associated with shorter perceived waits. Individual trips can feel different from this overall pattern.",
+  "source": "University of Minnesota · Transit shelters and perceived wait times, amenities",
+  "url": "https://www.cts.umn.edu/news-pubs/news/2015/january/transit",
+  "links": [
+   "m1",
+   "g9",
+   "a0"
+  ],
+  "bridge": "a0",
+  "why": "Compare two effects of surroundings",
+  "discovery": false
+ },
+ {
+  "id": "m9",
+  "title": "Substitute choices",
+  "q": "How can the price of one flight matter to passengers on another?",
+  "a": "Travelers can trade convenience for a lower fare. When the preferred departure becomes expensive, some may choose another flight on the same route. Economists call that substitution.",
+  "detail": "Imagine a 9 am flight and one at noon. If the morning fare rises while the noon fare stays fixed, the noon flight can attract more passengers without changing anything about its own offer.",
+  "source": "UC Berkeley Haas · Research shows how airline pricing really works, substitution",
+  "url": "https://newsroom.haas.berkeley.edu/research/why-the-hunt-for-the-cheapest-plane-ticket-is-a-waste-of-your-time/",
+  "links": [
+   "m0",
+   "m6",
+   "f9"
+  ],
+  "bridge": "f9",
+  "why": "Explore why similar products feel different",
+  "discovery": false
+ }
+]
