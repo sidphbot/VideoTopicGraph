@@ -5,7 +5,7 @@ import {geo,geoNote} from './geo.mjs'
 import {draw,core,coreNote,xml} from './visuals.mjs'
 import {sky,skyNote} from './sky.mjs'
 import {life,lifeNote} from './life.mjs'
-export const version=10
+export const version=11
 export const visualCount=12000
 export function visual(n){
  if(!n||n.local||!n.a)return ''

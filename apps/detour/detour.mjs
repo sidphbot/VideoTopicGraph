@@ -1,3 +1,4 @@
+import {layouts,layoutOf,startingPoint,junior,makeWalk,suggestions} from './experiences.mjs'
 import {mountImage,updateMinis} from './open-media.mjs'
 import {miniature,sample,tone,photos} from './portraits.mjs'
 import {levels, level, fits, levelMeaning} from './levels.mjs'
@@ -63,7 +64,7 @@ function syncCustom(){
 syncCustom()
 function checkpoint(){previous=JSON.stringify(book)}
 function chooseProject(id){
- filters=filterDefaults();lastRoutes={};following=[];returnStack=[]
+ revealed='';researchPane='evidence';filters=filterDefaults();lastRoutes={};following=[];returnStack=[]
  state=book.projects.find(p=>p.uid===id)||book.projects[0];book.active=state.uid
  syncCustom()
  current=nodes[state.current]?state.current:'s0';focus=current;zoom=2;panel='saved';save();go('library')
@@ -284,6 +285,7 @@ function validateImport(data){
  if(!Object.hasOwn(presets,f.preset)||!Object.hasOwn(mixes,f.mix)||!['Quick','Guided','In depth'].includes(f.depth))throw Error('Settings')
  for(let key of ['large','learn','history','contrast','still','autoPics'])clean.prefs[key]=!!f[key]
  for(let key of ['preset','mix','depth','fav','exclude'])clean.prefs[key]=checked(f[key])
+ clean.prefs.layout=layoutOf(f)
  clean.prefs.difficulty=[1,2,3].includes(f.difficulty)?f.difficulty:0
  if(['teen','kid'].includes(f.preset))clean.prefs.learn=false
  if([...f.fav+f.exclude].some(t=>!keys.includes(t))||keys.every(t=>f.exclude.includes(t)))throw Error('Settings')
@@ -524,7 +526,7 @@ function navAction(act,k){
  const n=state.changes[current]||nodes[current],s=new SpeechSynthesisUtterance([n.q,n.a,openDetail?n.detail:''].join(' '))
  const voice=speechSynthesis.getVoices().find(v=>v.localService&&v.lang.startsWith('en'))
  if(!voice){toast('An English voice installed on this device is required.');break}
- s.voice=voice;s.rate=P().preset==='calm'?.85:1;speechSynthesis.speak(s);break}
+ s.voice=voice;s.rate=experience()==='senior'?.85:1;speechSynthesis.speak(s);break}
  case 'board':$('#position').innerHTML=chess(nodes[current].board,k==='1');break
  default:return false
  }
@@ -691,7 +693,7 @@ function collectionPicker(area=''){
 }
 document.addEventListener('input',e=>{if(e.target.id==='groupFind')for(let t of $('#glist').children)t.style.display=t.textContent.toLowerCase().includes(e.target.value.toLowerCase())?'':'none'})
 function revisions(){
- modal('Release notes',`<div class="box gap"><h3>1.5 · Personal atlas</h3><p>Private projects, seven route modes, guided navigation and portable backups. Added a more direct route from machine learning to visual detection.</p><h3>1.4 · 12,000 ideas</h3><p>3,600 discovery cards. New chemistry, astronaut biographies, World Cup comparisons and machine-learning examples. Clarified an artwork that shares its name with a food.</p><h3>Previous editions</h3><p>1.3 · 11,000 ideas<br>1.2 · 6,864 ideas<br>1.1 · 1,974 ideas<br>Starter · 120 ideas</p></div><p>Public records have automated source and consistency checks. The expanded atlas still needs editorial review. A connection can suggest a comparison without implying cause.</p><a href="./credits.txt" target="_blank" rel="noopener">Data credits &amp; licenses</a><a href="./media-credits.txt" target="_blank" rel="noopener">Image credits &amp; usage</a><a href="./geo-credits.txt" target="_blank" rel="noopener">Map &amp; flag credits</a>`)
+ modal('Release notes',`<div class="box gap"><h3>1.11 · Five ways to explore</h3><p>Choose your layout from the bar above the card. Play The blind spot in Activities. New discovery choices help you leave loops and visit the whole atlas.</p></div><div class="box gap"><h3>1.5 · Personal atlas</h3><p>Private projects, seven route modes, guided navigation and portable backups. Added a more direct route from machine learning to visual detection.</p><h3>1.4 · 12,000 ideas</h3><p>3,600 discovery cards. New chemistry, astronaut biographies, World Cup comparisons and machine-learning examples. Clarified an artwork that shares its name with a food.</p><h3>Previous editions</h3><p>1.3 · 11,000 ideas<br>1.2 · 6,864 ideas<br>1.1 · 1,974 ideas<br>Starter · 120 ideas</p></div><p>Public records have automated source and consistency checks. The expanded atlas still needs editorial review. A connection can suggest a comparison without implying cause.</p><a href="./credits.txt" target="_blank" rel="noopener">Data credits &amp; licenses</a><a href="./media-credits.txt" target="_blank" rel="noopener">Image credits &amp; usage</a><a href="./geo-credits.txt" target="_blank" rel="noopener">Map &amp; flag credits</a>`)
 }
 function noPath(k){
  const backup=filters.offline||!network
@@ -743,7 +745,7 @@ function definition(id){
  return `<details><summary>Word guide · ${match[1]}</summary><p>${match[2]}</p></details>`
 }
 function storyPrompt(n){
- const example=nodes[n.links[0]]
+ const example=nodes[adjacent(n.id).find(k=>!returnStack.slice(-5).includes(k)&&!nodes[k]?.local)]
  if(!example)return ''
  let lead=P().preset==='kid'?'Look for one thing that changes.':P().preset==='teen'?'Can you explain the link in your own words?':'Make a prediction before the next turn.'
  return `<div class="muted">${lead} ${esc(example.q)}</div>`
@@ -867,6 +869,7 @@ function visit(id,kind='Followed a link',push=true){
  if(kind!=='Back to the fork'&&current!==id&&nodes[id])returnStack=[...returnStack.slice(-80),current]
  depthPage=0;window.speechSynthesis?.cancel();
  if(!nodes[id])return
+ if(current!==id){revealed='';researchPane='evidence'}
  current=id;focus=id;zoom=2;page='discover';openDetail=P().depth==='In depth';why=kind
  if(push)history.pushState({page,id,why},'','#'+id)
  record(id,kind);render()
@@ -895,30 +898,142 @@ function collectionVisual(n){
  const view=example&&visual(example)
  return view?view+'<small>Collection example · '+esc(example.title)+'</small>':''
 }
+let walkCache,walkCount=0,walkStart,walkManifest
+const experience=()=>layoutOf(P()),layoutInfo=()=>layouts[experience()]
+let revealed='',researchPane='evidence'
+const memoKey=()=>state.uid+'_'+current
+function layoutOptions(p,quick=false){
+ return `<div class="layoutChoices">${Object.entries(layouts).map(([id,v])=>{
+ const active=layoutOf(p)===id
+ return btn((quick?'wear:':'look:')+id,`<i class="swatch" aria-hidden="true">${v.palette.map(c=>`<i style="background:${c}"></i>`).join('')}</i><span><b>${v.name}</b><small>${v.hint}</small></span>${active?icon('tick'):''}`,'layoutChoice',`aria-pressed="${active}"`)
+ }).join('')}</div>`
+}
+function layoutsDialog(){
+ modal('Choose a layout',layoutOptions(P(),true)+`<p class="muted">For this project. Switching layouts keeps your interests, difficulty and privacy settings.</p>${small('prefs','Starting point and accessibility','tune')}`)
+}
+function decorate(){
+ const key=experience(),v=layoutInfo()
+ document.documentElement.dataset.layout=key
+ const d=$('#layoutStrip')
+ let other=key==='work'?small('workspace',esc(state.name),'library'):key==='research'?small('near:'+current,neighbors(current).length+' connections','map'):key==='senior'?small('fontToggle',P().large?'Standard text':'Larger text'):key==='learner'?small('panel:known',state.known.length+' understood','tick'):small('lab','Play a mystery','spark')
+ d.innerHTML=btn('layouts',`<i class="dotmark" aria-hidden="true"></i>${v.name} <i aria-hidden="true">⌄</i>`,'layoutTrigger','aria-label="Choose layout · '+v.name+'"')+other
+ document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.documentElement).getPropertyValue('--paper').trim()
+}
+function routeChoices(n){
+ if(n.local)return ''
+ if(!walkCache||walkCount!==lib.length||walkStart!==lib[120]||walkManifest!==manifest){
+ walkCache=makeWalk(lib);walkCount=lib.length;walkStart=lib[120];walkManifest=manifest
+ }
+ const ids=suggestions(nodes[n.id],walkCache,reverse,{prefs:P(),recent:[...state.trail.slice(-6),...returnStack.slice(-4)],allowed:canOpen,known:state.known,level})
+ const rows=ids.map(({id,role})=>{
+ const t=nodes[id]
+ let why=role==='jump'?'Change subject · '+sub[id[0]]:role==='reverse'?'Linked back from '+groupOf(t):role==='tag'||role==='group'?relation(n.id,id):n.bridge===id&&n.why?n.why:relation(n.id,id)
+ if(role==='jump'&&n.id[0]===id[0])why='Elsewhere in '+sub[id[0]]
+ if(experience()==='research')why=levels[level(t)]+' · '+why
+ return branch(id,why,role==='jump'?'jump':'read',!['work','research'].includes(experience()))
+ })
+ return rows.join('')||'<p class="muted">More ideas are available when you reconnect or download another pack.</p>'
+}
+function lab(){
+ const d=$('#dialog')
+ modal('The blind spot',`<iframe class="interactiveLab" src="./blindspot.html" title="The blind spot · interactive trail"></iframe>`)
+ d.classList.add('labOpen')
+ d.addEventListener('close',()=>{d.classList.remove('labOpen');d.querySelector('iframe.interactiveLab')?.remove()},{once:true})
+}
+window.addEventListener('message',e=>{
+ let f=$('#dialog iframe.interactiveLab')
+ if(!f||e.source!==f.contentWindow||e.origin!==location.origin||!['e0','p1','s2','p4'].includes(e.data))return
+ visit(e.data,'The blind spot')
+})
+function readingActions(act,k){
+ const n=nodes[current]
+ switch(act){
+ case 'layouts':layoutsDialog();break
+ case 'wear':
+ if(!Object.hasOwn(layouts,k))return true
+ P().layout=k;revealed='';researchPane='evidence';window.speechSynthesis?.cancel();save();render(true);break
+ case 'look':
+ if(!Object.hasOwn(layouts,k))return true
+ draft.layout=k;prefs(true);break
+ case 'lab':lab();break
+ case 'jump':visit(k,'Atlas detour');break
+ case 'fontToggle':P().large=!P().large;save();render(false);break
+ case 'checkIdea':revealed=memoKey();render(false);break
+ case 'tryAgain':revealed='';if(state.known.includes(current))state.known=change(state.known,current);save();render(false);break
+ case 'gotIt':if(!state.known.includes(current))state.known=change(state.known,current);save();render(false);toast('Marked as understood');break
+ case 'pane':if(['evidence','figure','reference'].includes(k)){researchPane=k;render(false)}break
+ case 'cite':{
+ const ref=n.title+' — '+n.source+'\n'+n.url
+ modal('Reference',`<label>Record and source<textarea readonly id="reference" rows="5">${esc(ref)}</textarea></label>${action('copyRef','Copy reference')}`);break}
+ case 'copyRef':{
+ const el=$('#reference');el.select()
+ if(navigator.clipboard?.writeText)navigator.clipboard.writeText(el.value).then(()=>toast('Reference copied')).catch(()=>toast('Copy the selected reference'))
+ else toast('Copy the selected reference')
+ break}
+ case 'memo':
+ modal('Project takeaway',`<h3>${esc(state.name)} · ${esc(n.title)}</h3><label>What can you use from this idea?<textarea id="takeaway" rows="5" maxlength="4000" placeholder="A possible application, a question or a decision">${esc(state.notes[current]||'')}</textarea></label><small>Saved with your private notes in this project.</small>${action('keepMemo','Save note and bookmark')}`);break
+ case 'keepMemo':{
+ const text=$('#takeaway').value.trim();if(!text){toast('Add a takeaway first.');return true}
+ checkpoint();state.notes[current]=text;state.saved=unique([...state.saved,current]);save();render(false);toast('Saved to '+state.name);break}
+ case 'quickListen':{
+ if(window.speechSynthesis?.speaking){speechSynthesis.cancel();return true}
+ navAction('speak');break}
+ default:return false
+ }
+ return true
+}
+function experienceCard(n,plate,note,saved,detail){
+ const key=experience(),original=nodes[current],title=esc(n.title),q=esc(n.q),sourceName=esc(original.source||'Personal record')
+ const top=`<div class="spread topinfo"><span class="eyebrow">${sub[current[0]]}${n.local?' · Private':' · '+levels[level(original)]}</span>${round('save','bookmark',saved?'Remove bookmark':'Save idea',saved)}</div>`
+ const visual=`${plate?`<div class="visual">${plate}</div>`:`<div class="art"><img alt="" src="${n.id[0]}.webp"></div>`}<div id="imageSlot"></div>`
+ const intro=`${pathNext()}${state.changes[current]?'<small>Personal version · original evidence and diagram</small>':n.local?`<small>Private · ${esc(groupOf(n))}</small>`:''}`
+ const position=n.board?`<details><summary>Try the position</summary><div id="position">${chess(n.board)}</div></details>`:''
+ const a=`<p class="answer">${esc(n.a)}</p>`
+ const detailText=`<div class="more">${n.detail?`<p class="answer">${esc(n.detail)}</p>`:''}${n.formula?`<div class="formula">${esc(n.formula)}</div>`:''}
+ ${note?`<div class="explain"><h3>${esc(note.title)}</h3><p>${esc(note.text)}</p>${note.formula?`<div class="formula">${esc(note.formula)}</div>`:''}</div>`:''}</div>`
+ const clips=state.clips.map((m,i)=>m.ids.includes(current)?small('clip:'+i,esc(m.title)):'').join('')
+ const toggle=small('detail',detail?'Less':(n.formula||note?.formula)?'Example & math':'Go deeper',detail?'minus':'plus')
+ const source=small('source:'+current,'Source','book'),edit=small('options','My idea','more')
+ const tools=`<div class="tools">${toggle+source+edit}</div>`
+ const story=P().depth==='Guided'||junior(P())?storyPrompt(n):''
+ const question=`<h1>${q}</h1>`
+ const summary=detail?a+detailText:a
+ const noteBox=state.notes[current]?`<div class="annotation"><strong>My note</strong><p>${esc(state.notes[current])}</p></div>`:''
+ let body=''
+ if(key==='casual'){
+ body=top+intro+visual+question+position+a+definition(current)+clips+(detail?detailText:'')+tools+story
+ }else if(key==='learner'){
+ const known=state.known.includes(current),open=revealed===memoKey()||known
+ const lead=known?'Review what you know':junior(P())?'What’s your guess?':'Make a prediction'
+ body=top+intro+`<div class="lessoncue">${icon('spark')}${lead}</div>`+question+
+ (open?visual+position+a+definition(current)+(detail?detailText:'')+tools+`<div class="lessonResult">${known?`<strong>${icon('tick')} Understood</strong>`:action('gotIt','I understand')}${small('tryAgain','Try again')}</div>`+clips+noteBox:`<p class="think">Take a moment to guess. Then see how your idea compares.</p>${action('checkIdea','Reveal the answer')}<div class="wrap">${source+edit}</div>`)
+ }else if(key==='research'){
+ const tabs=[['evidence','Evidence'],['figure','Figure'],['reference','Reference']]
+ const pane=researchPane
+ const actions=`<div class="wrap">${small('options','Annotate','note')+small('near:'+current,'All links','map')+(n.local?'':small('cite','Cite','book'))}</div>`
+ const ref=`<div class="citation"><strong>${sourceName}</strong><p>${n.local?'Private project entry.':original.pack?'Derived from a public record. Automated checks only.':'Starter record. No expert sign-off.'}</p>${source}</div>`
+ const content=pane==='evidence'?`<h3>${q}</h3>${a}${original.formula&&!detail?`<div class="formula">${esc(original.formula)}</div>`:''}${detail?detailText:''}<div class="wrap">${toggle+small('pane:figure','View figure')}</div><small>${sourceName}</small>`:pane==='figure'?visual+position+(note?`<p class="answer">${esc(note.text)}</p>${note.formula?`<div class="formula">${esc(note.formula)}</div>`:''}`:'')+source:ref
+ body=top+intro+`<h1>${title}</h1><div class="recordID">${esc(groupOf(n))} · ${esc(n.id)}</div><div class="tabrow">${tabs.map(([k,t])=>btn('pane:'+k,t,'',`aria-pressed="${k===pane}"`)).join('')}</div><div class="paper">${content}</div>`+actions+noteBox+clips
+ }else if(key==='work'){
+ body=top+intro+`<div class="briefTitle"><h1>${title}</h1>${img(current)}</div><p class="briefQuestion">${q}</p>`+a+`<div class="briefActions">${action('memo',state.notes[current]?'Edit takeaway':'Capture takeaway')+small('connect','Connect','map')}</div>`+noteBox+`<details class="fold"><summary>Figure &amp; supporting data</summary>${visual}${position}${detail?'':detailText}</details>`+(detail?detailText:'')+tools+clips
+ }else{
+ body=top+intro+question+`<div class="listenRow">${btn('quickListen','Listen / stop','btn')+btn('save',saved?'Saved ✓':'Save','btn light')}</div>`+summary+`<details class="fold"><summary>View illustration</summary>${visual}${position}</details><div class="wrap seniorTools">${btn('detail',detail?'Shorter version':'Read more','btn light')+small('source:'+current,'Source')+small('options','My notes')}</div>`+clips
+ }
+ return `<section class="activePanel" data-base="${tone(n.id)}" style="--tone:${tone(n.id)}">${body}</section>`
+}
+
 function article(){
  let n=state.changes[current]?{...nodes[current],...state.changes[current]}:nodes[current],saved=state.saved.includes(current),detail=openDetail||P().depth==='In depth'&&openDetail!==false
  if(!n.a)return `<article class="reading">${statusLine()}${loadMessage(n)}<div class="wrap lower">${small('last','Back','back')+small('lead','Lead me to…')}</div></article>`
- const plate=visual(nodes[current])||collectionVisual(nodes[current]),note=extra(nodes[current])
- return `<article class="reading"><section class="activePanel" data-base="${tone(n.id)}" style="--tone:${tone(n.id)}">
- <div class="spread topinfo"><span class="eyebrow">${sub[current[0]]}${n.local?'':' · '+levels[level(nodes[current])]}</span>${round('save','bookmark',saved?'Remove bookmark':'Save idea',saved)}</div>
- ${plate?`<div class="visual">${plate}</div>`:`<div class="art"><img alt="" src="${n.id[0]}.webp"></div>`}
- <div id="imageSlot"></div>
- ${statusLine()}${pathNext()}${state.changes[current]?'<small>Personal version · Original in Source</small>':n.local?`<small>Private · ${esc(groupOf(n))}</small>`:''}<h1>${esc(n.q)}</h1>
- ${n.board?`<details><summary>Try the position</summary><div id="position">${chess(n.board)}</div></details>`:''}
- <p class="answer">${esc(n.a)}</p>
- ${definition(current)}
- ${state.clips.map((m,i)=>m.ids.includes(current)?small('clip:'+i,esc(m.title)):'').join('')}
- ${detail?`<div class="more"><p class="answer">${esc(n.detail)}</p>${n.formula?`<div class="formula">${esc(n.formula)}</div>`:''}
- ${note?`<div class="explain"><h3>${esc(note.title)}</h3><p>${esc(note.text)}</p>${note.formula?`<div class="formula">${esc(note.formula)}</div>`:''}</div>`:''}</div>`:''}
- <div class="tools">${small('detail',detail?'Less':(n.formula||note?.formula)?'Example & math':'Go deeper',detail?'minus':'plus')}${small('source:'+current,'Source','book')}${small('options','My idea','more')}</div>
- ${P().depth==='Guided'||['kid','teen'].includes(P().preset)?storyPrompt(n):''}
-</section>
- ${row('Where next?',small('map','View map','map'))}
- <div class="nextList">${n.links.map((id,i)=>branch(id,i===2?n.why:relation(n.id,id))).join('')}</div>
+ const hidden=experience()==='learner'&&revealed!==memoKey()&&!state.known.includes(current)
+ const plate=hidden?'':visual(nodes[current])||collectionVisual(nodes[current]),note=hidden?null:extra(nodes[current])
+ return `<article class="reading">${experienceCard(n,plate,note,saved,detail)}
+ ${n.local?'':row(layoutInfo().next,small('map','View map','map'))}
+ <div class="nextList">${routeChoices(n)}</div>
  ${syllabus[n.id]?`<details><summary>Background ideas</summary>${syllabus[n.id].map(k=>branch(k,'Prerequisite','read',false)).join('')}</details>`:''}
  ${linksHTML(n.id)}
  <div class="wrap lower">${(state.trail.length>1||returnStack.length)?small('last','Back','back'):''}${small('lead','Lead me to…','map')+small('speak','Listen')+small('saveRoute','Save trail')+small('connect','Connect')}</div>
- <div class="line under"><span>${esc(why)} · ${n.discovery?'Discovery':'Concept'}</span>${small('why','Why this?')}</div>
+ ${statusLine()}<div class="line under"><span>${esc(why)} · ${n.discovery?'Discovery':'Concept'}</span>${small('why','Why this?')}</div>
  </article>`
 }
 const adjacent=neighbors
@@ -954,7 +1069,7 @@ function mapView(side=false){
 function trailHTML(){return state.trail.length>1?`<div class="path">${state.trail.slice(-6).reverse().map(v=>btn('read:'+v,esc(nodes[v].title))).join('')}</div>`:`<p class="muted">${P().history?'Follow a question to start a trail.':'History is paused.'}</p>`}
 function library(){
  const ids=panel==='saved'?state.saved.slice().reverse():panel==='trail'?state.trail.slice().reverse():panel==='notes'?Object.keys(state.notes):state.known
- return `<div class="one gap">${projectHead()}<div class="spread"><h1>My library</h1>${round('search','search','Search atlas')}</div>
+ return `<div class="one gap">${projectHead()}<div class="spread"><h1>${({work:'Project library',research:'Research library',learner:'My progress',senior:'Saved stories'})[experience()]||'My library'}</h1>${round('search','search','Search atlas')}</div>
  <div class="wrap">${['saved','project','routes','trail','notes','known'].map((v,i)=>pill('panel:'+v,['Saved','Graph','Routes','Trail','Notes','Familiar'][i],v===panel)).join('')}</div>
  <div class="muted">${volatile?'Temporary session · storage unavailable':P().history?'Stored in this browser on this device.':'History paused. Explicit saves still work.'}</div>
  <div>${panel==='project'?privatePanel():panel==='routes'?pathsHTML():ids.map(id=>branch(id,panel==='notes'?state.notes[id]:'')).join('')||`<div class="box gap"><h2>${['Keep an idea','Find your way back','Your own words','What do you already know?'][['saved','trail','notes','known'].indexOf(panel)]}</h2><p>${['Use the bookmark on an idea to find it here.','Follow a detour to see your route here.','Open My idea on a card to add a private note.','Choose My idea on a card and mark it familiar.'][['saved','trail','notes','known'].indexOf(panel)]}</p>${action('discover','Discover')}</div>`}</div>
@@ -964,7 +1079,7 @@ const modeData=[['hidden','Hidden connection','Can you find the idea behind thre
 modeData.push(['loop','Round trip','Leave a subject and find a different way home.','g'],['past','No hindsight','Pick a year and predict the final with only the scores available then.','h'],['home','Prove it at home','Test an idea with everyday objects.','a'],['radius','Surprise radius','Find a distant idea within your chosen number of links.','n'])
 const goals=Object.keys(syllabus)
 function modes(){
- if(!mode)return `<div class="one gap"><span class="eyebrow">${['kid','teen'].includes(P().preset)?'Activities':'Pro preview · All modes unlocked'}</span><h1>Choose a detour</h1>${filterUI()}${modeData.map(([key,t,d,k])=>btn('mode:'+key,`<div><span>${t}</span><small>${d}</small><small class="matches">${routeCount(key)}</small></div>${img(k)}`,'mode')).join('')}
+ if(!mode)return `<div class="one gap">${btn('lab',icon('spark')+'<span><b>The blind spot</b><small>Steer rain, follow sound or light and find a planet.</small></span>','labCard')}<span class="eyebrow">${['kid','teen'].includes(P().preset)?'Activities':'Pro preview · All modes unlocked'}</span><h1>Choose a detour</h1>${filterUI()}${modeData.map(([key,t,d,k])=>btn('mode:'+key,`<div><span>${t}</span><small>${d}</small><small class="matches">${routeCount(key)}</small></div>${img(k)}`,'mode')).join('')}
  <p class="muted">Seven ways to explore. All unlocked for testing. No payment or signup.</p></div>`
  const name=modeData.find(x=>x[0]===mode)[1]
  let content=advancedMode()
@@ -1009,16 +1124,22 @@ function compute(){
 function render(reset=true){
  if(dlg.open)dlg.close()
  for(let name of ['large','still','contrast'])document.documentElement.classList.toggle(name,!!P()[name])
+ decorate()
  document.title=(page==='discover'?nodes[current].local?'Private idea':nodes[current].title:page[0].toUpperCase()+page.slice(1))+' · Detour'
- $('#tools').innerHTML=action('surprise',icon('spark')+'<span>Surprise me</span>').replace('data-do','aria-label="Surprise me" data-do')+round('search','search','Search')+round('prefs','tune','Preferences')
- $('#tabs').innerHTML=['discover','map','modes','library'].map((k,i)=>btn(k,icon(k)+['Discover','Map',['kid','teen'].includes(P().preset)?'Play':'Pro','Library'][i],k===page?'active':'',k===page?'aria-current="page"':'')).join('')
+ $('#tools').innerHTML=action('surprise',icon('spark')+'<span>'+layoutInfo().s+'</span>').replace('data-do','aria-label="'+layoutInfo().s+'" data-do')+round('search','search','Search')+round('prefs','tune','Preferences')
+ $('#tabs').innerHTML=['discover','map','modes','library'].map((k,i)=>btn(k,icon(k)+layoutInfo().tabs[i],k===page?'active':'',k===page?'aria-current="page"':'')).join('')
  root.innerHTML=page==='discover'?`<div class="flow">${article()}<aside class="aside">${mapView(true)}</aside></div>`:page==='map'?`<div class="map-layout">${mapView()}</div>`:page==='modes'?modes():library()
  const first=$('.activePanel img.pic,.activePanel .art img')
  if(first)sample(first,$('.activePanel'))
  if(page==='map'&&photos[focus]&&$('.mapPanel')){
  const pic=new Image();pic.src=photos[focus].file;sample(pic,$('.mapPanel'))
  }
- if(page==='discover'||page==='map')mountImage(nodes[current],lib,store,()=>network&&!wifiBlocked()&&navigator.onLine,!!P().autoPics&&!state.changes[current],['kid','teen'].includes(P().preset)).catch(()=>{})
+ const slot=$('#imageSlot')
+ if(slot){
+ const run=()=>mountImage(nodes[current],lib,store,()=>network&&!wifiBlocked()&&navigator.onLine,!!P().autoPics&&!state.changes[current],junior(P())).catch(()=>{})
+ const fold=slot.closest('details')
+ if(fold)fold.addEventListener('toggle',()=>{if(fold.open&&!slot.children.length)run()});else run()
+ }
  updateMinis(lib,store)
  if($('#variable'))compute()
  if(reset)window.scrollTo(0,0)
@@ -1065,6 +1186,7 @@ function prefs(stay=false){
  const muted=keys.map(k=>pill('mute:'+k,sub[k],p.exclude.includes(k))).join('')
  const mix=mixes[p.mix],noFav=!taught(p).length,child=['kid','teen'].includes(p.preset)
  modal('Preferences',`<label><span>Starting point</span><select id="preset">${Object.entries(presets).map(([v,d])=>`<option value="${v}" ${v===p.preset?'selected':''}>${d[0]}</option>`).join('')}</select></label>
+ <details><summary>Layout · ${layouts[layoutOf(p)].name}</summary><p class="muted">A starting point suggests a layout, reading depth and interests. You can adjust each separately. Child and teen privacy settings stay with the starting point.</p>${layoutOptions(p)}</details>
  <div><div class="label">Interests</div><div class="wrap">${topics}</div></div>
  <div><div class="label">Difficulty</div><div class="wrap">${levels.map((t,i)=>pill('level:'+i,t,(p.difficulty||0)===i)).join('')}</div><small>${levelMeaning[p.difficulty||0]} Estimated by topic and question. Applies to Surprise and starts each search. Follow links and explore private ideas at any level.</small></div>
  <div><div class="label">Reading depth</div><div class="wrap">${['Quick','Guided','In depth'].map(k=>pill('depth:'+k,k,k===p.depth)).join('')}</div></div>
@@ -1084,7 +1206,7 @@ document.addEventListener('click',e=>{
  let button=e.target.closest('button[data-do]')
  if(!button)return
  const [act,k]=button.dataset.do.split(':'),p=P()
- if(additionalAction(act,k)||projectAction(act,k)||filesAction(act,k)||navAction(act,k)||routeAction(act,k)||dataAction(act,k))return
+ if(readingActions(act,k)||additionalAction(act,k)||projectAction(act,k)||filesAction(act,k)||navAction(act,k)||routeAction(act,k)||dataAction(act,k))return
  switch(act){
  case 'close':dlg.close();break
  case 'discover':case 'map':case 'library':case 'modes':if(act==='library')panel='saved';go(act);break
@@ -1093,7 +1215,7 @@ document.addEventListener('click',e=>{
  case 'panel':panel=k;render();break
  case 'surprise':surprise();break
  case 'detail':openDetail=!openDetail;render(false);break
- case 'why':modal('Why this idea?',`<h3>${esc(why)}</h3><p>Surprise favors fresh questions. Saved interests and your discovery mix help choose a subject. Following a question takes you directly to its linked idea.</p><p class="muted">Current interests · ${[...taught(p)].map(t=>sub[t]).join(', ')||'Broad mix'}</p>${action('prefs','Edit preferences')}`);break
+ case 'why':modal('Why this idea?',`<h3>${esc(why)}</h3><p>Surprise favors fresh questions. Saved interests and your discovery mix help choose a subject. Suggestions combine direct, incoming and topic links. An atlas detour visits another part of the catalog. Recently visited questions are skipped when exploring. The map keeps the original connections.</p><p class="muted">Current interests · ${[...taught(p)].map(t=>sub[t]).join(', ')||'Broad mix'}</p>${action('prefs','Edit preferences')}`);break
  case 'save':{
  state.saved=change(state.saved,current)
  const on=state.saved.includes(current)
@@ -1122,7 +1244,7 @@ document.addEventListener('click',e=>{
  case 'clear':draft.clear=true;button.textContent='Clears when saved';break
  case 'apply':
  if(!draft.history||draft.clear){state.seen=[];state.history=[];state.trail=[];returnStack=[];state.step=0}
- delete draft.clear;state.prefs=draft;openDetail=draft.depth==='In depth';save();render(false);toast('Preferences updated');break
+ delete draft.clear;revealed='';researchPane='evidence';state.prefs=draft;openDetail=draft.depth==='In depth';save();render(false);toast('Preferences updated');break
  case 'subject':depthPage=0;focus=k+'0';zoom=1;render();break
  case 'focus':depthPage=0;if(page!=='map')go('map');focus=k;zoom=2;render();break
  case 'in':case 'out':depthPage=0;zoom=Math.max(0,Math.min(2,zoom+(act==='in'?1:-1)));render(false);break
@@ -1149,7 +1271,7 @@ document.addEventListener('change',e=>{
  const name=e.target.id
  if(name==='preset'){
  let k=e.target.value,v=presets[k]
- draft={...defaults(),preset:k,fav:v[1],depth:v[2],large:k==='calm'||k==='older',history:!['kid','teen'].includes(k)}
+ draft=startingPoint(draft,k,v)
  prefs()
  }
  if(['large','learn','history','autoPics'].includes(name)){draft[name]=e.target.checked;if(name==='learn')prefs(true)}
@@ -1167,6 +1289,7 @@ root.addEventListener('touchend',e=>{
  start=null
 },{passive:true})
 function restore(){
+ revealed='';researchPane='evidence'
  const [first,second]=location.hash.slice(1).split('/')
  page=['map','library','modes'].includes(first)?first:'discover'
  current=nodes[second]?second:nodes[first]?first:state.current

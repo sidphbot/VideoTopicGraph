@@ -1,0 +1,112 @@
+/* A project can change presentation without altering its reading history. */
+html[data-layout]{--accent:#00745e;--canvas:#fff;--radius:18px;--navbg:#f8faf6}
+html[data-layout=learner]{--paper:#f6f4ff;--ink:#221b4b;--sub:#595276;--sea:#4d37af;--soft:#ece6ff;--dark:#443392;--line:#d5ceeb;--lime:#ffe291;--accent:#6341d8;--navbg:#faf8ff;--radius:23px}
+html[data-layout=research]{--paper:#f1f5fa;--ink:#11263d;--sub:#475e74;--sea:#145783;--soft:#deebf6;--dark:#172f4a;--line:#bfd0de;--lime:#b1e6ff;--accent:#17699e;--navbg:#f9fbfe;--radius:8px}
+html[data-layout=work]{--paper:#f1f7f6;--ink:#102e3d;--sub:#3a5964;--sea:#05615a;--soft:#d9efeb;--dark:#133b49;--line:#bfd6d5;--lime:#83e9ce;--accent:#007b70;--navbg:#f7fbfa;--radius:13px}
+html[data-layout=senior]{--paper:#fff9e9;--ink:#26381d;--sub:#414e37;--sea:#335721;--soft:#ecefd8;--dark:#334922;--line:#b6bca5;--lime:#ffedab;--accent:#536524;--navbg:#fffdf5;--radius:16px;--nav:calc(80px + env(safe-area-inset-bottom));font-size:114%}
+html[data-layout=senior].large{font-size:130%}
+html[data-layout].contrast{--ink:#071414;--paper:#fff;--sub:#10201f;--sea:#003531;--soft:#eee;--dark:#001b1e;--line:#424e4d;--navbg:#fff;--accent:#10201f}
+#layoutStrip,.layoutTrigger,.layoutChoice,.briefTitle,.lessonResult,.briefActions,.listenRow,.lessoncue,.labCard{display:flex;align-items:center;gap:10px}
+#layoutStrip{justify-content:space-between;margin:-4px 0 12px;border-top:1px solid var(--line);min-height:44px}
+#layoutStrip .smallBtn{max-width:54%;overflow-wrap:anywhere;line-height:1.19;text-align:right}
+.layoutTrigger{font-size:.92rem;font-weight:700;color:var(--ink);gap:7px;line-height:1.22}.layoutTrigger i{font-style:normal}.dotmark{width:11px;height:11px;background:var(--accent);border-radius:50%;box-shadow:0 0 0 3px var(--soft);margin:0 3px;flex-shrink:0}
+.layoutChoices{display:grid;gap:9px;margin:12px 0}.layoutChoice{min-height:80px;text-align:left;justify-content:flex-start;border-radius:16px;padding:13px 10px;border:1px solid var(--line);width:100%;background:#fff;gap:14px}
+.layoutChoice[aria-pressed=true]{border:2px solid var(--sea);background:var(--soft);padding:12px 9px}.layoutChoice span{flex:1}
+.layoutChoice small,.labCard small{display:block;line-height:1.35;margin-top:3px}
+.swatch{width:47px;display:grid;grid-template-columns:1fr 1fr;height:50px;border-radius:9px;overflow:hidden}.swatch i:first-child{grid-column:span 2}
+.layoutChoice svg,.labCard svg,.lessoncue svg,.lessonResult svg{width:21px;height:21px;flex:none}.lessonResult svg{vertical-align:middle}
+html[data-layout] nav{background:var(--navbg);border-color:var(--line)}
+html[data-layout] nav button.active,html[data-layout] .badge,html[data-layout] .smallBtn:hover,html[data-layout] .round:hover{background:var(--soft);color:var(--sea)}
+html[data-layout] .btn:not(.light){color:#fff;background:var(--dark)}html[data-layout] .btn.light{background:var(--soft);color:var(--sea)}
+html[data-layout] .box:not(.dark),html[data-layout] .mode{border-radius:var(--radius);border-color:var(--line)}
+html[data-layout] .plot{background-image:radial-gradient(color-mix(in srgb,var(--dark),white 16%) 1px,transparent 1px),radial-gradient(ellipse at center,color-mix(in srgb,var(--dark),white 7%),color-mix(in srgb,var(--dark),black 30%));background-color:var(--dark);border-radius:var(--radius)}
+html[data-layout] .vertex:not(.center,.cross){background:color-mix(in srgb,var(--dark),white 11%);border-color:#ffffff58;color:#fff}
+html[data-layout].contrast .vertex:not(.center,.cross){background:#082125}
+html[data-layout] .branch .hint{color:var(--sea)}
+html[data-layout] .branch span{min-width:0}html[data-layout] .branch>svg{flex:none}
+html[data-layout] .activePanel .answer{color:var(--ink)}
+html[data-layout]:not([data-layout=casual]) .activePanel{--sea:var(--dark);background:color-mix(in srgb,var(--tone) 4%,white);border-radius:var(--radius);--line:color-mix(in srgb,var(--dark) 18%,white);--sub:var(--dark)}
+html[data-layout].contrast .activePanel{background:white;border-color:#263833}
+html[data-layout] .activePanel .topinfo{margin-bottom:4px;line-height:1.25}
+html[data-layout] .nextList{margin-bottom:10px}
+html[data-layout] .nextList .branch:last-child .hint{font-weight:bold}
+html[data-layout] .annotation{padding:13px;background:var(--soft);border-radius:12px;margin:12px 0;overflow-wrap:anywhere;white-space:pre-wrap}
+html[data-layout] .art,html[data-layout] .visual .plate{border-radius:var(--radius)}
+.labCard{padding:14px;background:var(--dark);color:white;justify-content:flex-start;border-radius:var(--radius)}
+.labCard:hover{color:var(--lime)}.labCard svg{color:var(--lime);width:29px;height:29px}.labCard small{color:white}
+dialog.labOpen{background:#071819;color:#fff;border:none;padding:0;max-height:100dvh;height:min(960px,100dvh);width:min(550px,100%);overflow:hidden}
+dialog.labOpen .dialogHead{height:58px;background:#071819;padding:4px 16px;line-height:1.15}
+dialog.labOpen h2{font-size:1.15rem;color:#c5f7ba}.interactiveLab{display:block;width:100%;height:calc(min(960px,100dvh) - 58px);border:0}
+[data-layout=learner] h1,[data-layout=learner] h2,[data-layout=work] h1,[data-layout=work] h2,[data-layout=research] h1,[data-layout=research] h2{font-family:DM,system-ui;font-weight:bold}
+[data-layout=learner] .activePanel{padding:8px 18px 19px;box-shadow:0 5px 0 #dbd3fa}
+[data-layout=learner] .reading h1{font-size:clamp(1.6rem,6.8vw,2.1rem);margin-block:15px}
+.lessoncue{font-weight:700;color:#443079;font-size:.95rem;background:#fff0c4;width:fit-content;padding:6px 12px;border-radius:20px}
+.think{color:var(--sub);margin:14px 0}.lessonResult{flex-wrap:wrap;justify-content:space-between}
+[data-layout=learner] .activePanel>.btn,[data-layout=learner] .lessonResult .btn{min-height:50px;border-radius:16px}
+[data-layout=learner] .activePanel>.btn{width:100%;margin-bottom:4px}
+[data-layout=learner] .nextList{display:grid;gap:10px}
+[data-layout=learner] .nextList .branch{background:white;border:1px solid var(--line);border-radius:17px;padding:10px}
+[data-layout=learner] .nextList .mini{width:76px}
+[data-layout=learner] .activePanel .visual{margin-bottom:14px}
+[data-layout=research] .shell{max-width:1280px}
+[data-layout=research] .flow{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px}
+[data-layout=research] .reading h1,[data-layout=work] .reading h1{font-size:clamp(1.42rem,5vw,1.85rem);line-height:1.16;letter-spacing:-.03em}
+.recordID{font-family:ui-monospace,monospace;font-size:.8rem;color:var(--sub);overflow-wrap:anywhere}
+.tabrow{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:10px 0}
+.tabrow button{padding:5px 8px;flex:1;font-size:.9rem;font-weight:bold;border-bottom:3px solid transparent;text-align:center;min-width:0}
+.tabrow button[aria-pressed=true]{border-color:var(--sea);background:var(--soft)}
+.paper{display:grid;gap:12px;padding:10px 0;overflow-wrap:anywhere;grid-template-columns:minmax(0,1fr)}
+.paper .answer,.paper p{font-size:1rem;line-height:1.62}.paper .formula{font-size:.93rem;font-family:ui-monospace,monospace;border-radius:6px}
+.citation{border-left:3px solid var(--sea);padding-left:12px}.citation p{margin-block:9px}
+[data-layout=research] .nextList .mini{width:60px;border-radius:5px}
+[data-layout=research] nav button,[data-layout=research] .btn{border-radius:7px}
+[data-layout=research] .nextList .branch{padding:9px 0}
+[data-layout=work] .activePanel{border-top:5px solid var(--accent)}
+.briefTitle{justify-content:space-between}.briefTitle .mini{width:86px;height:52px}
+.briefTitle h1{flex:1;min-width:0;overflow-wrap:anywhere}.briefQuestion{color:var(--sub);margin:8px 0 9px;font-weight:bold}
+.briefActions{margin:16px 0 12px;flex-wrap:wrap}.briefActions .btn{border-radius:10px;flex:1}
+.fold{border-block:1px solid var(--line);padding:4px 0;margin-top:12px}.fold summary{min-height:46px;line-height:1.4;padding:10px 0;cursor:pointer}
+.fold .visual{margin-top:8px}
+html[data-layout=senior] .reading h1{font-size:clamp(1.52rem,6vw,1.95rem);line-height:1.24;margin:6px 0 14px}
+[data-layout=senior] .reading .answer{font-size:1.065rem;line-height:1.7}
+[data-layout=senior] .reading button,[data-layout=senior] nav button{min-height:54px}
+[data-layout=senior] .reading .topinfo .round{display:none}
+.listenRow{margin:8px 0 17px;flex-wrap:wrap}.listenRow button{flex:1;font-size:1rem;min-width:118px}
+[data-layout=senior] .seniorTools{margin:12px 0 4px;gap:16px}
+[data-layout=senior] .seniorTools button{font-size:.96rem}
+[data-layout=senior] .nextList button{padding:18px 0;line-height:1.45;font-size:1rem}
+[data-layout=senior] .nextList .mini{width:78px}
+[data-layout=senior] .nextList .branch small{font-size:.86rem}
+[data-layout=senior] nav button{font-size:.85rem;min-height:61px}
+[data-layout=senior] .flow{grid-template-columns:minmax(0,1fr);max-width:720px;margin:auto}
+[data-layout=senior] .aside{display:none}
+[data-layout=senior] .reading .lower,[data-layout=senior] .reading .under{display:none}
+[data-layout=senior] .map-layout .plot{min-height:520px}
+[data-layout=senior] .plot .vertex{font-size:.79rem}
+[data-layout=senior] .reading .fold summary{padding:13px 0}
+#layoutStrip .smallBtn svg{flex:none}
+@media(max-width:500px){
+ [data-layout=senior] .top .btn span,[data-layout=research] .top .btn span,[data-layout=learner] .top .btn span,[data-layout=work] .top .btn span,html.large .top .btn span{display:none}
+ [data-layout=senior] .top .btn,[data-layout=research] .top .btn,[data-layout=learner] .top .btn,[data-layout=work] .top .btn,html.large .top .btn{width:44px;padding:0}
+ [data-layout=senior] #brand{font-size:1.4rem}
+ .large .tabrow button{font-size:.8rem;padding:4px}
+ .large .nextList .mini{width:72px}
+ [data-layout=senior] .top .btn{width:auto;padding-inline:12px}[data-layout=senior] .top .btn span{display:inline}
+ [data-layout=senior] .top .btn svg,[data-layout=senior] #brand img{display:none}
+ [data-layout=senior] .layoutTrigger{font-size:.89rem}
+ [data-layout=senior] nav button{font-size:.74rem;min-width:0;overflow-wrap:anywhere}
+ [data-layout=senior] .map-layout .level1{min-height:590px}
+ [data-layout=senior] .branch svg:last-child{display:none}
+ .activePanel .tools button:last-child{margin-left:0}
+}
+@media(max-width:355px){.layoutTrigger{font-size:.8rem}.top{gap:0}header{gap:1px}[data-layout=senior] .top .btn{font-size:.73rem;padding-inline:7px}[data-layout=senior] nav button{font-size:.68rem}.nextList .branch svg:last-child{display:none}.layoutChoice{gap:9px}.layoutChoice .swatch{width:34px}}
+[data-layout=senior] .activePanel .more{line-height:1.6}
+html[data-layout].still *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+
+#dialog.labOpen .dialogHead+.gap{padding-bottom:0}
+html[data-layout=senior] .reading .lower:has([data-do="last"]){display:flex}
+html[data-layout=senior] .reading .lower button:not([data-do="last"]){display:none}
+@media(max-width:500px){
+ html.large[data-layout=senior] .top .btn span{display:inline}
+ html.large[data-layout=senior] .top .btn{width:auto;padding-inline:8px;font-size:.74rem}
+}
