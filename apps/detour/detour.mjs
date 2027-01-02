@@ -1,3 +1,4 @@
+import {createToday} from './today.mjs'
 import {layouts,layoutOf,startingPoint,junior,makeWalk,suggestions} from './experiences.mjs'
 import {mountImage,updateMinis} from './open-media.mjs'
 import {miniature,sample,tone,photos} from './portraits.mjs'
@@ -8,6 +9,10 @@ const $=q=>document.querySelector(q), root=$('#root'),dlg=$('dialog')
 import {lib,nodes,reverse,loaded,manifest,network,durable,switchNetwork,ensure,ready,pack,refresh,download,remove,rebuild,store} from './packs.mjs'
 const keys=Object.keys(sub)
 const glyph={
+ today:'M4 5H20V21H4ZM4 10H20M8 3V7M16 3V7M9 15H15M12 12V18',
+ trend:'M3 17L10 10L14 14L21 6M14 6H21V13',
+ stars:'M4 16L10 6L20 11L16 20L4 16M2 16A2 2 0 1 0 6 16A2 2 0 1 0 2 16M8 6A2 2 0 1 0 12 6A2 2 0 1 0 8 6M18 11A2 2 0 1 0 22 11A2 2 0 1 0 18 11',
+ flask:'M8 3H16M10 3V9L4 19Q3 21 6 21H18Q21 21 20 19L14 9V3M8 14H16',
  bookmark:'M6 4Q6 3 8 3H16Q18 3 18 5V21L12 17L6 21Z',
  search:'M18 10.5A7.5 7.5 0 1 1 3 10.5A7.5 7.5 0 1 1 18 10.5M16 16L21 21',
  tune:'M3 7H8M12 7H21M3 17H13M17 17H21M12 7A2 2 0 1 1 8 7A2 2 0 1 1 12 7M17 17A2 2 0 1 1 13 17A2 2 0 1 1 17 17',
@@ -49,7 +54,7 @@ book=restoreBook()
 let state=book.projects.find(p=>p.uid===book.active)||book.projects[0]
 function save(){
  try{
-  localStorage.setItem('detour.v1',JSON.stringify({...book,projects:book.projects.map(s=>s.prefs.history?s:{...s,current:'s0',step:0,seen:[],history:[],trail:[]})}))
+  localStorage.setItem('detour.v1',JSON.stringify({...book,projects:book.projects.map(s=>s.prefs.history?s:{...s,current:'s0',step:0,seen:[],history:[],trail:[],stars:[],cases:{}})}))
   volatile=false
  }catch{volatile=true;toast('Storage full. Export before closing this page.')}
 }
@@ -207,6 +212,7 @@ function projectAction(act,k){
 }
 function detach(id){
  for(const p of book.projects){
+ p.stars=p.stars?.filter(k=>k!==id)
  p.edges=p.edges.filter(e=>e.a!==id&&e.b!==id)
  for(let field of ['saved','trail','known','goals'])p[field]=p[field].filter(x=>x!==id)
  delete p.notes[id];if(p.current===id)p.current='s0'
@@ -291,6 +297,14 @@ function validateImport(data){
  if([...f.fav+f.exclude].some(t=>!keys.includes(t))||keys.every(t=>f.exclude.includes(t)))throw Error('Settings')
  clean.goals=clean.goals.filter(k=>Object.hasOwn(syllabus,k))
  if(!clean.prefs.history){clean.trail=[];clean.seen=[]}
+ if(clean.prefs.history){
+  clean.stars=unique((p.stars||clean.trail).filter(exists))
+  clean.cases={}
+  for(const [key,c] of Object.entries(p.cases||{})){
+   if(!/^(?:[0-9]|10|11)$/.test(key)||!Array.isArray(c?.answers)||!c.answers.every(i=>i===0||i===1)||![0,1,2].includes(c.step)||c.answers.length<c.step||c.answers.length>c.step+1)continue
+   clean.cases[key]={answers:c.answers,step:c.step,done:c.step===2&&c.answers.length===3&&!!c.done}
+  }
+ }
  clean.history=(clean.prefs.history?p.history||[]:[]).filter(v=>exists(v.id)).map(v=>({id:v.id,kind:checked(v.kind||'')}))
  clean.step=Math.max(0,Number(p.step)||0)
  for(let k of keys)clean.prefs.weights[k]=Math.min(10,Math.max(0,Number(f.weights?.[k])||0))
@@ -303,7 +317,7 @@ async function backupTask(act){
  try{
  const password=$('#pass').value
  if(act==='exportV1'){
- let data={type:'Detour-1',edition:manifest?.edition,projects:book.projects.map(s=>s.prefs.history?s:{...s,current:'s0',step:0,seen:[],history:[],trail:[]})}
+ let data={type:'Detour-1',edition:manifest?.edition,projects:book.projects.map(s=>s.prefs.history?s:{...s,current:'s0',step:0,seen:[],history:[],trail:[],stars:[],cases:{}})}
  if($('#includeClips')?.checked){
  let size=0;data.files=[]
  for(const key of unique(book.projects.flatMap(p=>p.clips.map(c=>c.file).filter(Boolean)))){
@@ -859,6 +873,7 @@ addEventListener('online',drainQueue)
 function record(id,kind){
  state.current=id
  if(P().history){
+  state.stars=unique([...(state.stars||state.trail),id])
   state.trail=[...state.trail,id].slice(-150)
   if(nodes[id].discovery)state.seen=unique([...state.seen,id])
   if(kind)state.history=[...state.history,{id,kind}].slice(-150)
@@ -915,7 +930,7 @@ function decorate(){
  const key=experience(),v=layoutInfo()
  document.documentElement.dataset.layout=key
  const d=$('#layoutStrip')
- let other=key==='work'?small('workspace',esc(state.name),'library'):key==='research'?small('near:'+current,neighbors(current).length+' connections','map'):key==='senior'?small('fontToggle',P().large?'Standard text':'Larger text'):key==='learner'?small('panel:known',state.known.length+' understood','tick'):small('lab','Play a mystery','spark')
+ let other=key==='work'?small('workspace',esc(state.name),'library'):key==='research'?small('near:'+current,neighbors(current).length+' connections','map'):key==='senior'?small('fontToggle',P().large?'Standard text':'Larger text'):key==='learner'?small('panel:known',state.known.length+' understood','tick'):small('td:trending','Trending','trend')
  d.innerHTML=btn('layouts',`<i class="dotmark" aria-hidden="true"></i>${v.name} <i aria-hidden="true">⌄</i>`,'layoutTrigger','aria-label="Choose layout · '+v.name+'"')+other
  document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.documentElement).getPropertyValue('--paper').trim()
 }
@@ -1070,7 +1085,7 @@ function trailHTML(){return state.trail.length>1?`<div class="path">${state.trai
 function library(){
  const ids=panel==='saved'?state.saved.slice().reverse():panel==='trail'?state.trail.slice().reverse():panel==='notes'?Object.keys(state.notes):state.known
  return `<div class="one gap">${projectHead()}<div class="spread"><h1>${({work:'Project library',research:'Research library',learner:'My progress',senior:'Saved stories'})[experience()]||'My library'}</h1>${round('search','search','Search atlas')}</div>
- <div class="wrap">${['saved','project','routes','trail','notes','known'].map((v,i)=>pill('panel:'+v,['Saved','Graph','Routes','Trail','Notes','Familiar'][i],v===panel)).join('')}</div>
+ <div class="wrap">${small('td:sky','Your constellation','stars')+small('td:trending','Trending','trend')}</div><div class="wrap">${['saved','project','routes','trail','notes','known'].map((v,i)=>pill('panel:'+v,['Saved','Graph','Routes','Trail','Notes','Familiar'][i],v===panel)).join('')}</div>
  <div class="muted">${volatile?'Temporary session · storage unavailable':P().history?'Stored in this browser on this device.':'History paused. Explicit saves still work.'}</div>
  <div>${panel==='project'?privatePanel():panel==='routes'?pathsHTML():ids.map(id=>branch(id,panel==='notes'?state.notes[id]:'')).join('')||`<div class="box gap"><h2>${['Keep an idea','Find your way back','Your own words','What do you already know?'][['saved','trail','notes','known'].indexOf(panel)]}</h2><p>${['Use the bookmark on an idea to find it here.','Follow a detour to see your route here.','Open My idea on a card to add a private note.','Choose My idea on a card and mark it familiar.'][['saved','trail','notes','known'].indexOf(panel)]}</p>${action('discover','Discover')}</div>`}</div>
  <div class="wrap">${action('backups','Backup & restore',true)}${small('prefs','Preferences','tune')}</div>${statusLine()}</div>`
@@ -1079,7 +1094,7 @@ const modeData=[['hidden','Hidden connection','Can you find the idea behind thre
 modeData.push(['loop','Round trip','Leave a subject and find a different way home.','g'],['past','No hindsight','Pick a year and predict the final with only the scores available then.','h'],['home','Prove it at home','Test an idea with everyday objects.','a'],['radius','Surprise radius','Find a distant idea within your chosen number of links.','n'])
 const goals=Object.keys(syllabus)
 function modes(){
- if(!mode)return `<div class="one gap">${btn('lab',icon('spark')+'<span><b>The blind spot</b><small>Steer rain, follow sound or light and find a planet.</small></span>','labCard')}<span class="eyebrow">${['kid','teen'].includes(P().preset)?'Activities':'Pro preview · All modes unlocked'}</span><h1>Choose a detour</h1>${filterUI()}${modeData.map(([key,t,d,k])=>btn('mode:'+key,`<div><span>${t}</span><small>${d}</small><small class="matches">${routeCount(key)}</small></div>${img(k)}`,'mode')).join('')}
+ if(!mode)return `<div class="one gap"><div class="wrap">${small('td:mysteries','Mysteries','spark')+small('td:labs','Experiments','flask')+small('td:bridge','Connect ideas','map')}</div>${btn('lab',icon('spark')+'<span><b>The blind spot</b><small>Steer rain, follow sound or light and find a planet.</small></span>','labCard')}<span class="eyebrow">${['kid','teen'].includes(P().preset)?'Activities':'Pro preview · All modes unlocked'}</span><h1>Choose a detour</h1>${filterUI()}${modeData.map(([key,t,d,k])=>btn('mode:'+key,`<div><span>${t}</span><small>${d}</small><small class="matches">${routeCount(key)}</small></div>${img(k)}`,'mode')).join('')}
  <p class="muted">Seven ways to explore. All unlocked for testing. No payment or signup.</p></div>`
  const name=modeData.find(x=>x[0]===mode)[1]
  let content=advancedMode()
@@ -1121,14 +1136,15 @@ function compute(){
  $('#amount').textContent=d[2]+' · '+v+d[3]
  $('#reading').innerHTML=`<div class="metric">${out}</div><div class="meter"><div style="width:${100*(v-d[4])/(d[5]-d[4])}%"></div></div><div>${note}</div>`
 }
+const today=createToday({refreshImages:()=>updateMinis(lib,store),btn,esc,action,small,img,icon,branch,pill,show:r=>{page='today';render(r)},save,current:()=>current,project:()=>state,relation,neighbors,online:()=>!wifiBlocked(),canOpen,visit,follow:ids=>{following=ids;stepAt=0;visit(ids[0],'Unexpected connection')},toast})
 function render(reset=true){
  if(dlg.open)dlg.close()
  for(let name of ['large','still','contrast'])document.documentElement.classList.toggle(name,!!P()[name])
  decorate()
  document.title=(page==='discover'?nodes[current].local?'Private idea':nodes[current].title:page[0].toUpperCase()+page.slice(1))+' · Detour'
  $('#tools').innerHTML=action('surprise',icon('spark')+'<span>'+layoutInfo().s+'</span>').replace('data-do','aria-label="'+layoutInfo().s+'" data-do')+round('search','search','Search')+round('prefs','tune','Preferences')
- $('#tabs').innerHTML=['discover','map','modes','library'].map((k,i)=>btn(k,icon(k)+layoutInfo().tabs[i],k===page?'active':'',k===page?'aria-current="page"':'')).join('')
- root.innerHTML=page==='discover'?`<div class="flow">${article()}<aside class="aside">${mapView(true)}</aside></div>`:page==='map'?`<div class="map-layout">${mapView()}</div>`:page==='modes'?modes():library()
+ $('#tabs').innerHTML=['discover','today','map','modes','library'].map((k,i)=>btn(k,icon(k)+(i===1?'Today':layoutInfo().tabs[i>1?i-1:i]),k===page?'active':'',k===page?'aria-current="page"':'')).join('')
+ root.innerHTML=page==='today'?today.html():page==='discover'?`<div class="flow">${article()}<aside class="aside">${mapView(true)}</aside></div>`:page==='map'?`<div class="spread">${small('td:sky','Your constellation','stars')+small('td:bridge','Connect ideas','map')}</div><div class="map-layout">${mapView()}</div>`:page==='modes'?modes():library()
  const first=$('.activePanel img.pic,.activePanel .art img')
  if(first)sample(first,$('.activePanel'))
  if(page==='map'&&photos[focus]&&$('.mapPanel')){
@@ -1185,7 +1201,7 @@ function prefs(stay=false){
  const topics=keys.map(k=>pill('fav:'+k,sub[k],p.fav.includes(k))).join('')
  const muted=keys.map(k=>pill('mute:'+k,sub[k],p.exclude.includes(k))).join('')
  const mix=mixes[p.mix],noFav=!taught(p).length,child=['kid','teen'].includes(p.preset)
- modal('Preferences',`<label><span>Starting point</span><select id="preset">${Object.entries(presets).map(([v,d])=>`<option value="${v}" ${v===p.preset?'selected':''}>${d[0]}</option>`).join('')}</select></label>
+ modal('Preferences',`${small('tour','Replay quick tour','spark')}<label><span>Starting point</span><select id="preset">${Object.entries(presets).map(([v,d])=>`<option value="${v}" ${v===p.preset?'selected':''}>${d[0]}</option>`).join('')}</select></label>
  <details><summary>Layout · ${layouts[layoutOf(p)].name}</summary><p class="muted">A starting point suggests a layout, reading depth and interests. You can adjust each separately. Child and teen privacy settings stay with the starting point.</p>${layoutOptions(p)}</details>
  <div><div class="label">Interests</div><div class="wrap">${topics}</div></div>
  <div><div class="label">Difficulty</div><div class="wrap">${levels.map((t,i)=>pill('level:'+i,t,(p.difficulty||0)===i)).join('')}</div><small>${levelMeaning[p.difficulty||0]} Estimated by topic and question. Applies to Surprise and starts each search. Follow links and explore private ideas at any level.</small></div>
@@ -1206,7 +1222,7 @@ document.addEventListener('click',e=>{
  let button=e.target.closest('button[data-do]')
  if(!button)return
  const [act,k]=button.dataset.do.split(':'),p=P()
- if(readingActions(act,k)||additionalAction(act,k)||projectAction(act,k)||filesAction(act,k)||navAction(act,k)||routeAction(act,k)||dataAction(act,k))return
+ if(today.act(act,k)||readingActions(act,k)||additionalAction(act,k)||projectAction(act,k)||filesAction(act,k)||navAction(act,k)||routeAction(act,k)||dataAction(act,k))return
  switch(act){
  case 'close':dlg.close();break
  case 'discover':case 'map':case 'library':case 'modes':if(act==='library')panel='saved';go(act);break
@@ -1243,7 +1259,7 @@ document.addEventListener('click',e=>{
  case 'reset':draft=defaults();prefs();break
  case 'clear':draft.clear=true;button.textContent='Clears when saved';break
  case 'apply':
- if(!draft.history||draft.clear){state.seen=[];state.history=[];state.trail=[];returnStack=[];state.step=0}
+ if(!draft.history||draft.clear){state.seen=[];state.history=[];state.trail=[];state.stars=[];state.cases={};today.reset();returnStack=[];state.step=0}
  delete draft.clear;revealed='';researchPane='evidence';state.prefs=draft;openDetail=draft.depth==='In depth';save();render(false);toast('Preferences updated');break
  case 'subject':depthPage=0;focus=k+'0';zoom=1;render();break
  case 'focus':depthPage=0;if(page!=='map')go('map');focus=k;zoom=2;render();break
@@ -1291,9 +1307,10 @@ root.addEventListener('touchend',e=>{
 function restore(){
  revealed='';researchPane='evidence'
  const [first,second]=location.hash.slice(1).split('/')
- page=['map','library','modes'].includes(first)?first:'discover'
+ page=['map','library','modes','today'].includes(first)?first:'discover'
  current=nodes[second]?second:nodes[first]?first:state.current
  if(!nodes[current])current='s0'
+ if(page==='today')today.parse()
  focus=current;zoom=2;mode='';why=history.state?.why||'Opened from trail';openDetail=P().depth==='In depth';render()
 }
 window.onpopstate=restore
@@ -1302,9 +1319,10 @@ function cachedVersion(){return !!manifest}
 drainQueue()
 if(location.hash)restore()
 else{openDetail=P().depth==='In depth';if(state.trail.length>1)why='Welcome back'}
-history.replaceState({page,id:current,why},'','#'+(page==='discover'?current:page+'/'+current))
+history.replaceState({page,id:current,why},'',page==='today'?location.hash:'#'+(page==='discover'?current:page+'/'+current))
 if(state.trail.at(-1)!==current)record(current,why)
 render()
+today.firstRun()
 if('serviceWorker' in navigator&&window.top===window){
  const hadSW=!!navigator.serviceWorker.controller
  if(hadSW)navigator.serviceWorker.addEventListener('controllerchange',()=>toast('New app ready. Reload to apply.'))
