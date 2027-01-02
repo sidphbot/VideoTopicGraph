@@ -7,8 +7,37 @@ const base=read('atlas.json'),nodes=new Map(base.map(n=>[n.id,n]))
 const catalog=read(read('edition.json').index.file).map(([id,title,q,group,links,discovery,,tags])=>({id,title,q,group,links,discovery,tags}))
 const lib=[...base,...catalog]
 const files=fs.readFileSync(new URL('./sw.js',import.meta.url),'utf8')
-for(let file of ['today.mjs','trails.mjs','today.css'])assert(files.includes("'"+file+"'"))
-assert.equal(mysteries.length,12)
+for(let file of ['today.mjs','trails.mjs','today.css','casebook.mjs'])assert(files.includes("'"+file+"'"))
+const expanded=read('edition.json').packs.flatMap(p=>read(p.file))
+for(let n of expanded)nodes.set(n.id,n)
+import {evidence} from './casebook.mjs'
+assert.equal(mysteries.length,1012)
+assert.equal(new Set(mysteries.map(x=>x.title)).size,1012)
+assert.equal(new Set(mysteries.map(x=>x.steps.map(s=>s.id).sort().join(','))).size,1012)
+for(let [id,[title,credit,url]] of Object.entries(evidence)){
+ const n=nodes.get(id)
+ assert(n&&title===n.title&&credit===n.source&&url===n.url&&url.startsWith('https://'))
+}
+for(let t of mysteries.slice(12)){
+ assert(t.hook.length>20&&t.finish.length>35&&t.collection&&t.level)
+ assert.equal(new Set(t.steps.map(s=>s.id)).size,3)
+ for(let s of t.steps){
+ assert(evidence[s.id]&&s.why?.length>10&&s.q.length>10)
+ if(s.visual?.[0]==='line')assert.deepEqual(s.visual[3],nodes.get(s.id).chart.values)
+ if(s.more)for(let k of s.more)assert(evidence[k])
+ if(s.visual?.[0]==='board')assert.deepEqual(s.visual.slice(1),[nodes.get(s.id).board[0],...nodes.get(s.id).board.slice(2)])
+ if(s.visual?.[0]==='bars')assert(s.visual.slice(3,5).every(n=>Number.isFinite(n)&&n>=0))
+ }
+}
+for(const t of mysteries.filter(t=>t.collection==='Planet shadows')){
+ const [planet,star,dip]=t.steps.map(s=>s.visual)
+ for(const i of [3,4])assert(Math.abs(100*(planet[i]/star[i])**2-dip[i])<=.0000501)
+ for(const [j,v] of [planet,star,dip].entries()){
+ const s=t.steps[j]
+ assert.equal(s.answers[s.correct],v[(j===1?v[3]<v[4]:v[3]>v[4])?1:2])
+ }
+}
+console.log(mysteries.length,'distinct cases',mysteries.length*3,'clues',Object.keys(evidence).length,'linked atlas sources')
 for(let t of mysteries){
  assert.equal(t.steps.length,3)
  for(let s of t.steps){
@@ -26,6 +55,7 @@ for(let d=0;d<366;d++){
  assert.notEqual(run(d).chosen.id,run(d+1).chosen.id)
  assert(!daily(d,{...p,exclude:'apbn'},'gh',lib,'y').pick.steps.some(s=>'apbn'.includes(s.id[0])))
 }
+for(let n of expanded)nodes.delete(n.id)
 const adjacent=id=>[...nodes.get(id).links,...base.filter(n=>n.links.includes(id)).map(n=>n.id)]
 let total=0
 for(const x of Object.keys(subjects))for(const y of Object.keys(subjects))if(x!==y){
@@ -64,7 +94,7 @@ const result=await fetchRanking(lib,async(url,o)=>{
 },Date.UTC(2027,0,2))
 assert.deepEqual(rows,result.rows)
 await assert.rejects(fetchRanking(lib,async()=>({ok:false,status:503})))
-console.log('PASS',total,'starter paths · 12 mysteries · 366 daily rolls · 4 lab sweeps · trends, privacy and fallback')
+console.log('PASS',total,'starter paths · 1,012 mysteries · 366 daily rolls · 4 lab sweeps · trends, privacy and fallback')
 
 import {featuredRanking,bridgeText} from './trails.mjs'
 const featured=await featuredRanking(lib,async(url,o)=>({ok:true,json:async()=>({mostread:{date:'2026-12-31Z',articles:[{title:'Mars',views:204}]}})}),Date.UTC(2027,0,2))

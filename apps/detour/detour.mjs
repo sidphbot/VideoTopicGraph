@@ -301,8 +301,8 @@ function validateImport(data){
   clean.stars=unique((p.stars||clean.trail).filter(exists))
   clean.cases={}
   for(const [key,c] of Object.entries(p.cases||{})){
-   if(!/^(?:[0-9]|10|11)$/.test(key)||!Array.isArray(c?.answers)||!c.answers.every(i=>i===0||i===1)||![0,1,2].includes(c.step)||c.answers.length<c.step||c.answers.length>c.step+1)continue
-   clean.cases[key]={answers:c.answers,step:c.step,done:c.step===2&&c.answers.length===3&&!!c.done}
+   if(!/^\d{1,4}$/.test(key)||Number(key)>1011||!Array.isArray(c?.answers)||!c.answers.every(i=>i===0||i===1)||![0,1,2].includes(c.step)||c.answers.length<c.step||c.answers.length>c.step+1)continue
+   clean.cases[key]={updated:Number.isSafeInteger(c.updated)?c.updated:0,answers:c.answers,step:c.step,done:c.step===2&&c.answers.length===3&&!!c.done}
   }
  }
  clean.history=(clean.prefs.history?p.history||[]:[]).filter(v=>exists(v.id)).map(v=>({id:v.id,kind:checked(v.kind||'')}))
@@ -1136,7 +1136,7 @@ function compute(){
  $('#amount').textContent=d[2]+' · '+v+d[3]
  $('#reading').innerHTML=`<div class="metric">${out}</div><div class="meter"><div style="width:${100*(v-d[4])/(d[5]-d[4])}%"></div></div><div>${note}</div>`
 }
-const today=createToday({refreshImages:()=>updateMinis(lib,store),btn,esc,action,small,img,icon,branch,pill,show:r=>{page='today';render(r)},save,current:()=>current,project:()=>state,relation,neighbors,online:()=>!wifiBlocked(),canOpen,visit,follow:ids=>{following=ids;stepAt=0;visit(ids[0],'Unexpected connection')},toast})
+const today=createToday({modal,refreshImages:()=>updateMinis(lib,store),btn,esc,action,small,img,icon,branch,pill,show:r=>{page='today';render(r)},save,current:()=>current,project:()=>state,relation,neighbors,online:()=>!wifiBlocked(),canOpen,visit,follow:ids=>{following=ids;stepAt=0;visit(ids[0],'Unexpected connection')},toast})
 function render(reset=true){
  if(dlg.open)dlg.close()
  for(let name of ['large','still','contrast'])document.documentElement.classList.toggle(name,!!P()[name])

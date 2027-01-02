@@ -1,3 +1,5 @@
+import {files,evidence} from './casebook.mjs'
+export {evidence}
 // Each prediction has one answer and a plausible alternative. The explanation and
 // source come from the corresponding offline atlas record. Order varies by clue.
 export const mysteries=[
@@ -65,12 +67,24 @@ export const mysteries=[
  const [q,right,other]=s.slice(3).split('|'),correct=(i*3+j+(i>>1)+(j===2?i:0))%2
  return {id:s.slice(0,2),q,correct,answers:correct?[other,right]:[right,other]}
 })}))
+
+for(const t of mysteries){t.subject=t.steps[0].id[0];t.level=1;t.collection='First discoveries'}
+for(const [collection,subject,level,title,hook,clues,finish] of files){
+ const i=mysteries.length
+ const steps=clues.map(([id,q,right,wrong,why,visual,more],j)=>{
+ const correct=(hash(title+' '+j+' '+id)>>>18)&1
+ return {id,q,correct,answers:correct?[wrong,right]:[right,wrong],why,visual,more}
+ })
+ mysteries.push({i,collection,subject,level,title,hook,steps,finish})
+}
+for(const t of mysteries)t.find=[t.title,t.hook,t.collection,...t.steps.flatMap(x=>[x.q,evidence[x.id]?.[0]||''])].join(' ').toLowerCase()
 export const localDay=(now=new Date())=>Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/86400000
 export function hash(txt){let n=17;for(let ch of txt)n=Math.imul(n^ch.charCodeAt(0),16777619);return n>>>0}
 export function daily(day,prefs,fav,pool,uid){
  const offset=hash(uid+'|'+fav+'|'+prefs.difficulty)
  const available=mysteries.filter(t=>!t.steps.some(s=>prefs.exclude.includes(s.id[0])))
- const order=available.slice().sort((a,b)=>hash(offset+a.title)-hash(offset+b.title))
+ const leveled=available.filter(t=>!prefs.difficulty||prefs.difficulty===t.level)
+ const order=(leveled.length?leveled:available).map(t=>[hash(offset+t.title),t]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])
  const interests=order.filter(t=>t.steps.some(x=>fav.includes(x.id[0])))
  const others=order.filter(t=>!interests.includes(t))
  // Alternate preferred subjects with something outside them. Don't repeat a single
